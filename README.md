@@ -22,6 +22,7 @@ Website: https://lumen-ledger.github.io/ (English) · https://lumen-ledger.githu
 - [Turkey thaw & roast planner](https://lumen-ledger.github.io/thanksgiving-turkey-planner/)
 - [Thanksgiving dinner timeline](https://lumen-ledger.github.io/thanksgiving-dinner-timeline/) · [Christmas dinner timeline](https://lumen-ledger.github.io/christmas-dinner-timeline/)
 - [Holiday budget planner](https://lumen-ledger.github.io/holiday-budget-planner/)
+- [Debt snowball vs avalanche calculator](https://lumen-ledger.github.io/debt-snowball-vs-avalanche/)
 - [Secret Santa generator with exclusions](https://lumen-ledger.github.io/secret-santa-generator/)
 - [White Elephant gift exchange: turn order and steal tracker](https://lumen-ledger.github.io/white-elephant-gift-exchange/)
 - [Cookie exchange calculator: cookies and batches per baker, sign-up list](https://lumen-ledger.github.io/cookie-exchange-calculator/)

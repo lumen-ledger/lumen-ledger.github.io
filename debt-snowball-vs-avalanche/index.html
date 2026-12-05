@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Debt snowball vs avalanche calculator: months and interest compared</title>
+<meta name="description" content="Compare debt snowball and avalanche with your own debts: months to debt-free, total interest and the month each debt is paid off. Free, runs in your browser.">
+<link rel="canonical" href="https://lumen-ledger.github.io/debt-snowball-vs-avalanche/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Lumen &amp; Ledger">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Debt snowball vs avalanche calculator: months and interest compared">
+<meta property="og:description" content="Compare debt snowball and avalanche with your own debts: months to debt-free, total interest and the month each debt is paid off. Free, runs in your browser.">
+<meta property="og:url" content="https://lumen-ledger.github.io/debt-snowball-vs-avalanche/">
+<meta name="twitter:card" content="summary">
+<style>
+:root{--navy:#0F2A3D;--sun:#F2B33D;--paper:#F7F5EF;--line:#d9d4c7;--warn:#C2452D}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--paper);color:var(--navy)}
+header{background:var(--navy);color:#fff;padding:32px 20px}
+.wrap{max-width:760px;margin:0 auto}
+header h1{margin:0;font-size:1.7rem}
+header p{margin:8px 0 0;color:#d6dde2}
+nav{font-size:.9rem;margin-bottom:10px}nav a{color:var(--sun)}
+main{padding:24px 20px}
+h2{font-size:1.15rem;margin:28px 0 6px}
+ul,ol{padding-left:20px}
+table{border-collapse:collapse;width:100%;font-size:.93rem;margin:10px 0}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#ece8dc}
+.note{border-left:4px solid var(--warn);background:#fff;padding:10px 14px;font-size:.93rem}
+.box{border:1px solid var(--line);background:#fff;padding:14px 16px}
+.box label{display:block;font-size:.9rem;margin-top:8px}
+.box input,.box select{width:100%;max-width:300px;padding:6px;font:inherit}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+.out{font-size:1.02rem;margin-top:12px}
+.late{color:#C2452D}
+footer{padding:20px;font-size:.82rem;color:#5b6770}
+#debts input{width:100%;min-width:60px;padding:4px;font:inherit}
+#debts td{padding:3px}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is the difference between the debt snowball and the debt avalanche?","acceptedAnswer":{"@type":"Answer","text":"Both pay the minimum on every debt and put all the extra money on one target debt. The snowball targets the smallest balance first; the avalanche targets the highest APR first. When a debt is paid off, its payment moves to the next target, so the monthly budget stays the same."}},
+{"@type":"Question","name":"Which method saves more interest?","acceptedAnswer":{"@type":"Answer","text":"With the same monthly budget, the avalanche normally costs less interest, because extra money goes where the rate is highest. How much it saves depends on your debts: in the first example on this page the gap is $42.72 over 27 months; in the second it is $1,596.87 and 3 months."}},
+{"@type":"Question","name":"When do snowball and avalanche give the same result?","acceptedAnswer":{"@type":"Answer","text":"When the smallest balance also has the highest APR, and so on down the list, both methods follow the same order and the results are identical. The gap grows when a small debt has a low rate and a large debt has a high rate."}},
+{"@type":"Question","name":"How is interest calculated here?","acceptedAnswer":{"@type":"Answer","text":"Each month: balance times APR divided by 12, rounded to the cent, then payments. No promotional rates, fees or new purchases. Card issuers often compute interest on a daily balance, so your statements will differ a little; use the results to compare the two orders, not as a payoff quote."}}
+]}
+</script>
+</head>
+<body>
+<header><div class="wrap">
+  <nav><a href="../">Lumen &amp; Ledger</a> · <a href="#calculator">Calculator</a> · <a href="#how">How it works</a> · <a href="#examples">Examples</a> · <a href="#faq">FAQ</a> · <a href="#spreadsheet">Spreadsheet</a></nav>
+  <h1>Debt snowball vs avalanche calculator</h1>
+  <p>Enter your debts and the extra you can pay each month. The calculator runs both orders, <b>snowball</b> (smallest balance first) and <b>avalanche</b> (highest APR first), and shows months to debt-free, total interest and the month each debt is closed. Pre-filled example: 4 debts, $16,100, $700 a month: both take 27 months; the avalanche costs <b>$42.72</b> less interest.</p>
+</div></header>
+<main class="wrap">
+<p class="note">General information and a planning tool, not financial advice. Interest is estimated as balance × APR / 12 each month, with no promotional rates, fees or new charges; your lender's statements may differ. Nothing you type leaves your browser.</p>
+
+<h2 id="calculator">Your debts</h2>
+<div class="box">
+  <table id="debts"><thead><tr><th>Name</th><th>Balance ($)</th><th>APR (%)</th><th>Minimum ($/month)</th></tr></thead><tbody></tbody></table>
+  <p style="font-size:.9rem">Up to 8 debts. Rows without a balance are ignored.</p>
+  <label>Extra on top of all minimums ($/month)<input id="extra" type="number" min="0" step="10" value="200" inputmode="decimal"></label>
+  <div id="out" class="out" aria-live="polite"></div>
+</div>
+
+<h2 id="how">How the two methods work</h2>
+<ol>
+<li>Every month you pay the minimum on every debt.</li>
+<li>Everything left in your monthly budget goes to <b>one target debt</b>: the smallest balance (snowball) or the highest APR (avalanche). On a tie, the other criterion decides.</li>
+<li>When the target is paid off, its whole payment moves to the next target. The monthly total stays the same until you are debt-free: that roll-over is what makes both methods faster than paying minimums only.</li>
+</ol>
+<p>The avalanche sends extra money where it costs the most, so with the same budget it normally pays less interest than the snowball. The snowball closes a first account sooner when your smallest debt has a low rate, which some people find easier to stick with. The calculator shows both numbers so you can judge what the faster first win costs.</p>
+
+<h2 id="examples">Examples (calculated with this page's engine)</h2>
+<table>
+<tr><th>Debts</th><th>Monthly budget</th><th>Snowball</th><th>Avalanche</th></tr>
+<tr><td>Store card $600 at 26.99% (min $35), card A $4,200 at 22.49% ($120), car loan $9,500 at 6.9% ($290), card B $1,800 at 19.99% ($55)</td><td>$700 (minimums $500 + $200 extra)</td><td>27 months, $2,218.82 interest; first debt closed month 3</td><td>27 months, $2,176.10 interest; first debt closed month 3</td></tr>
+<tr><td>Family loan $900 at 5% (min $30), card $12,000 at 29.99% ($300), personal loan $3,000 at 9% ($90)</td><td>$520 (minimums $420 + $100 extra)</td><td>54 months, $12,102.32 interest; first debt closed month 8</td><td>51 months, $10,505.45 interest; first debt closed month 33</td></tr>
+</table>
+<p>In the first example the store card is both the smallest and the most expensive debt, so the two orders differ only between card A and card B: $42.72 apart. In the second, the small debt is cheap and the big one is at 29.99%: the avalanche saves $1,596.87 and 3 months, but its first account closes at month 33 instead of month 8.</p>
+
+<h2 id="faq">FAQ</h2>
+<h3>What is the difference between the debt snowball and the debt avalanche?</h3>
+<p>Both pay the minimum on every debt and put all the extra money on one target debt. The snowball targets the smallest balance first; the avalanche targets the highest APR first. When a debt is paid off, its payment moves to the next target, so the monthly budget stays the same.</p>
+<h3>Which method saves more interest?</h3>
+<p>With the same monthly budget, the avalanche normally costs less interest, because extra money goes where the rate is highest. How much it saves depends on your debts: in the first example on this page the gap is $42.72 over 27 months; in the second it is $1,596.87 and 3 months.</p>
+<h3>When do snowball and avalanche give the same result?</h3>
+<p>When the smallest balance also has the highest APR, and so on down the list, both methods follow the same order and the results are identical. The gap grows when a small debt has a low rate and a large debt has a high rate.</p>
+<h3>How is interest calculated here?</h3>
+<p>Each month: balance times APR divided by 12, rounded to the cent, then payments. No promotional rates, fees or new purchases. Card issuers often compute interest on a daily balance, so your statements will differ a little; use the results to compare the two orders, not as a payoff quote.</p>
+
+<h2 id="spreadsheet">Prefer a spreadsheet?</h2>
+<p>The free <a href="../download/debt-payoff-planner.xlsx" download>Debt Payoff Planner (.xlsx)</a> uses the same rules for up to 10 debts, with a month-by-month schedule. Also available <a href="https://lumenledger.gumroad.com/l/debt-payoff-planner">on Gumroad, pay what you want</a> (from $0). Related: <a href="../holiday-budget-planner/#card-interest">what holiday spending on a credit card costs in interest</a> · <a href="../download/bill-calendar-2027.xlsx">Bill Calendar &amp; Monthly Budget 2027</a>.</p>
+</main>
+<footer class="wrap">© 2026 Lumen &amp; Ledger · Text CC BY 4.0 · <a href="../">Tools</a> · <a href="../about/">About</a> · <a href="../privacy/">Privacy</a> · Contact: lumenledger.tools@proton.me</footer>
+<script src="../scripts/debt_payoff.js"></script>
+<script>
+(function(){
+  var D=window.DebtPayoff,N=8;
+  var EX=[['Store card',600,26.99,35],['Card A',4200,22.49,120],['Car loan',9500,6.9,290],['Card B',1800,19.99,55]];
+  var tb=document.querySelector('#debts tbody');
+  for(var i=0;i<N;i++){var e=EX[i]||['','','',''],tr=document.createElement('tr');
+    tr.innerHTML='<td><input aria-label="Name '+(i+1)+'" value="'+e[0]+'"></td><td><input type="number" min="0" step="any" inputmode="decimal" aria-label="Balance '+(i+1)+'" value="'+e[1]+'"></td><td><input type="number" min="0" step="any" inputmode="decimal" aria-label="APR '+(i+1)+'" value="'+e[2]+'"></td><td><input type="number" min="0" step="any" inputmode="decimal" aria-label="Minimum '+(i+1)+'" value="'+e[3]+'"></td>';
+    tb.appendChild(tr)}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function money(x){return '$'+x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+  var MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  function when(m){var d=new Date();d.setDate(1);d.setMonth(d.getMonth()+m);return MO[d.getMonth()]+' '+d.getFullYear()}
+  function first(r){return Math.min.apply(null,r.closed)}
+  function calc(){
+    var debts=[],warn=[];
+    tb.querySelectorAll('tr').forEach(function(tr,i){var v=tr.querySelectorAll('input');
+      var b=parseFloat(v[1].value),a=parseFloat(v[2].value),m=parseFloat(v[3].value);
+      if(!(b>0))return;
+      a=a>0?a:0;m=m>0?m:0;
+      var nm=v[0].value.trim()||('Debt '+(i+1)),int1=Math.round(b*a/12)/100;
+      if(m<=int1)warn.push(esc(nm)+': the minimum does not cover the first month of interest ('+money(int1)+').');
+      debts.push({name:nm,bal:b,apr:a,min:m})});
+    var ex=parseFloat(document.getElementById('extra').value);ex=ex>0?ex:0;
+    var o=document.getElementById('out');
+    if(!debts.length){o.textContent='Enter at least one balance.';return}
+    var s=D.run(debts,ex,'snowball'),a=D.run(debts,ex,'avalanche');
+    var h='<p>Monthly budget: <b>'+money(s.budget)+'</b> (minimums + extra).</p>';
+    if(warn.length)h+='<p class="late">'+warn.join('<br>')+'</p>';
+    if(!s.ok||!a.ok){o.innerHTML=h+'<p class="late">At this budget the debts are not paid off within 50 years. Raise the extra amount or check the minimums.</p>';return}
+    function col(r){return r.order.slice().sort(function(x,y){return r.closed[x]-r.closed[y]}).map(function(i,k){return (k+1)+'. '+esc(debts[i].name)+': month '+r.closed[i]}).join('<br>')}
+    h+='<table><tr><th></th><th>Snowball<br><small>smallest balance first</small></th><th>Avalanche<br><small>highest APR first</small></th></tr>'+
+      '<tr><td>Debt-free in</td><td>'+s.months+' months ('+when(s.months)+')</td><td>'+a.months+' months ('+when(a.months)+')</td></tr>'+
+      '<tr><td>Total interest</td><td>'+money(s.interest)+'</td><td>'+money(a.interest)+'</td></tr>'+
+      '<tr><td>Total paid</td><td>'+money(s.paid)+'</td><td>'+money(a.paid)+'</td></tr>'+
+      '<tr><td>First debt closed</td><td>month '+first(s)+'</td><td>month '+first(a)+'</td></tr>'+
+      '<tr><td>Paid off, in order</td><td>'+col(s)+'</td><td>'+col(a)+'</td></tr></table>';
+    var d=Math.round((s.interest-a.interest)*100)/100,dm=s.months-a.months;
+    if(Math.abs(d)<0.01&&dm===0)h+='<p>Both orders give the same result for these debts.</p>';
+    else h+='<p>'+(d>=0?'The avalanche saves <b>'+money(d)+'</b>':'The snowball saves <b>'+money(-d)+'</b>')+' in interest'+(dm!==0?'; debt-free '+Math.abs(dm)+' month'+(Math.abs(dm)>1?'s':'')+' sooner with the '+(dm>0?'avalanche':'snowball'):'')+'. First debt closed: month '+first(s)+' (snowball) vs month '+first(a)+' (avalanche).</p>';
+    o.innerHTML=h}
+  document.querySelector('main').addEventListener('input',calc);
+  calc();
+})();
+</script>
+</body>
+</html>
