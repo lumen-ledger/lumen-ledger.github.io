@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index,follow">
+<title>US federal holidays 2027 and PTO planner</title>
+<meta name="description" content="The 11 federal holidays of 2027 with observed dates (plus Dec 31 for New Year's 2028), and an exact planner that finds the most days off for your PTO.">
+<link rel="canonical" href="https://lumen-ledger.github.io/us-federal-holidays-2027-pto-planner/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Lumen &amp; Ledger">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="US federal holidays 2027 and PTO planner">
+<meta property="og:description" content="The 11 federal holidays of 2027 with observed dates (plus Dec 31 for New Year's 2028), and an exact planner that finds the most days off for your PTO.">
+<meta property="og:url" content="https://lumen-ledger.github.io/us-federal-holidays-2027-pto-planner/">
+<meta name="twitter:card" content="summary">
+<style>
+:root{--navy:#0F2A3D;--sun:#F2B33D;--paper:#F7F5EF;--line:#d9d4c7;--warn:#C2452D}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--paper);color:var(--navy)}
+header{background:var(--navy);color:#fff;padding:32px 20px}
+.wrap{max-width:760px;margin:0 auto}
+header h1{margin:0;font-size:1.7rem}
+header p{margin:8px 0 0;color:#d6dde2}
+nav{font-size:.9rem;margin-bottom:10px}nav a{color:var(--sun)}
+main{padding:24px 20px}
+h2{font-size:1.15rem;margin:28px 0 6px}
+ul,ol{padding-left:20px}
+table{border-collapse:collapse;width:100%;font-size:.93rem;margin:10px 0}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#ece8dc}
+.note{border-left:4px solid var(--warn);background:#fff;padding:10px 14px;font-size:.93rem}
+.box{border:1px solid var(--line);background:#fff;padding:14px 16px}
+.box label{display:block;font-size:.9rem;margin-top:8px}
+.box input[type=number],.box input[type=text],.box select{width:100%;max-width:260px;padding:6px;font:inherit}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+fieldset{border:1px solid var(--line);margin:12px 0 0;padding:6px 12px}
+fieldset label{display:inline-block!important;width:48%;min-width:220px;margin-top:4px!important}
+.out{font-size:1.05rem;margin-top:12px}
+button.act{margin-top:10px;padding:6px 12px;font:inherit;border:1px solid var(--navy);background:var(--sun);border-radius:4px;cursor:pointer}
+button.lnk{padding:2px 8px;font:inherit;font-size:.85rem;border:1px solid var(--line);background:#fff;border-radius:4px;cursor:pointer;margin:4px 6px 0 0}
+.months{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin-top:12px}
+.mon{background:#fff;border:1px solid var(--line);padding:6px;font-size:.78rem}
+.mon b{display:block;margin-bottom:2px}
+.mon table{margin:0;font-size:.75rem}
+.mon td,.mon th{border:0;padding:1px 2px;text-align:center}
+.mon th{background:none;color:#5b6770}
+.w{color:#8a949b}.h{background:#F2B33D;font-weight:bold}.f{background:#0F2A3D;color:#fff}.b{background:#e6e0cf}
+.legend span{display:inline-block;padding:0 6px;margin-right:6px;font-size:.85rem}
+footer{padding:20px;font-size:.82rem;color:#5b6770}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <nav><a href="../">Lumen &amp; Ledger</a> · <a href="#planner">Planner</a> · <a href="#dates">2027 dates</a> · <a href="#breaks">Best breaks</a> · <a href="#working-days">Working days</a> · <a href="#faq">FAQ</a> · <a href="#method">Method</a> · <a href="#sources">Sources</a></nav>
+  <h1>US federal holidays 2027: PTO planner</h1>
+  <p>There are 11 federal holidays in 2027, and four of them fall on a weekend: Juneteenth, Independence Day, Christmas Day and New Year's Day 2028. For most federal employees they are observed on Friday 18 June, Monday 5 July, Friday 24 December and Friday 31 December 2027. With 4 days of PTO (27–30 December) you get 10 days off in a row, from Friday 24 December to Sunday 2 January 2028. The planner below finds the best plan for your own PTO and your own list of paid holidays.</p>
+</div></header>
+<main class="wrap">
+<p class="note">General information, not advice. Federal holidays apply by law to federal employees. Private employers do not have to give them: the US Department of Labor says the Fair Labor Standards Act "does not require payment for time not worked, such as vacations or holidays (federal or otherwise)". Untick the holidays your employer does not give, and add the ones it gives that are not federal (for example the day after Thanksgiving). Your observed dates may also differ from the federal ones.</p>
+
+<h2 id="planner">Planner</h2>
+<div class="box">
+  <div class="grid">
+    <label>Days of PTO to use<input id="n" type="number" min="0" max="60" step="1" value="10"></label>
+    <label>Working week<select id="six"><option value="0">Monday–Friday</option><option value="1">Monday–Saturday</option></select></label>
+    <label>Shortest break (days off in a row)<input id="minl" type="number" min="2" max="30" step="1" value="4"></label>
+    <label>Longest break (days off in a row)<input id="maxl" type="number" min="3" max="40" step="1" value="16"></label>
+  </div>
+  <fieldset id="hl"><legend>Paid holidays you get (federal observed dates)</legend></fieldset>
+  <button class="lnk" type="button" id="all">All 12 dates</button><button class="lnk" type="button" id="none">None</button>
+  <label>Other days you already have off, e.g. the day after Thanksgiving or a company shutdown (mm/dd, comma separated, optional)<input id="cl" type="text" placeholder="e.g. 11/26, 12/23" style="max-width:100%"></label>
+  <div class="out" id="out" aria-live="polite"></div>
+  <ol id="list"></ol>
+  <button class="act" id="ics" type="button">Download the plan as a calendar file (.ics)</button>
+  <p class="legend"><span class="h">holiday</span><span class="f">PTO day</span><span class="b">weekend inside a break</span><span class="w">weekend</span></p>
+  <div class="months" id="cal"></div>
+</div>
+<p>Example (all 12 federal observed dates, Monday–Friday, 10 days of PTO, breaks of 4 to 16 days): the best plan gives <b>40 days off</b> in 10 four-day weekends, one PTO day each: around Washington's Birthday, Memorial Day, Juneteenth, Independence Day, Labor Day, Columbus Day, Veterans Day, Thanksgiving, Christmas and New Year's. If you would rather have fewer, longer breaks, raise the shortest break: with breaks of at least 7 days the same 10 PTO days give 21 days off, Saturday 20 – Sunday 28 November (Thanksgiving week) and Friday 24 December – Tuesday 4 January 2028.</p>
+
+<h2 id="dates">Federal holidays 2027</h2>
+<table>
+<tr><th>Observed date</th><th>Holiday</th><th>Actual date</th></tr>
+<tr><td>Fri 1 January</td><td>New Year's Day</td><td>same</td></tr>
+<tr><td>Mon 18 January</td><td>Birthday of Martin Luther King, Jr.</td><td>third Monday in January</td></tr>
+<tr><td>Mon 15 February</td><td>Washington's Birthday (often called Presidents' Day)</td><td>third Monday in February</td></tr>
+<tr><td>Mon 31 May</td><td>Memorial Day</td><td>last Monday in May</td></tr>
+<tr><td>Fri 18 June</td><td>Juneteenth National Independence Day</td><td>Sat 19 June</td></tr>
+<tr><td>Mon 5 July</td><td>Independence Day</td><td>Sun 4 July</td></tr>
+<tr><td>Mon 6 September</td><td>Labor Day</td><td>first Monday in September</td></tr>
+<tr><td>Mon 11 October</td><td>Columbus Day</td><td>second Monday in October</td></tr>
+<tr><td>Thu 11 November</td><td>Veterans Day</td><td>same</td></tr>
+<tr><td>Thu 25 November</td><td>Thanksgiving Day</td><td>fourth Thursday in November</td></tr>
+<tr><td>Fri 24 December</td><td>Christmas Day</td><td>Sat 25 December</td></tr>
+<tr><td>Fri 31 December</td><td>New Year's Day 2028</td><td>Sat 1 January 2028</td></tr>
+</table>
+<p>So calendar year 2027 contains 12 observed federal holiday dates: the 11 holidays of 2027 (two of them, Juneteenth and Christmas, moved to the Friday before) plus Friday 31 December, the observed New Year's Day of 2028. Because New Year's Day 2028 is a Saturday, there is no federal holiday on 3 January 2028; the next one is Martin Luther King Jr. Day, Monday 17 January 2028.</p>
+
+<h2 id="breaks">Best single breaks in 2027 (Monday–Friday, all federal dates)</h2>
+<table>
+<tr><th>Break</th><th>PTO days</th><th>Days off in a row</th></tr>
+<tr><td>Christmas–New Year: Fri 24 Dec – Sun 2 Jan 2028</td><td>27, 28, 29, 30 Dec (4)</td><td>10</td></tr>
+<tr><td>Thanksgiving week: Sat 20 – Sun 28 Nov</td><td>22, 23, 24, 26 Nov (4)</td><td>9</td></tr>
+<tr><td>Thanksgiving: Thu 25 – Sun 28 Nov</td><td>26 Nov (1)</td><td>4</td></tr>
+<tr><td>Veterans Day: Thu 11 – Sun 14 Nov</td><td>12 Nov (1)</td><td>4</td></tr>
+<tr><td>Juneteenth to Independence Day: Fri 18 Jun – Mon 5 Jul</td><td>21–25 Jun, 28 Jun–2 Jul (10)</td><td>18</td></tr>
+<tr><td>Any Monday holiday</td><td>the Friday before or the Tuesday after (1)</td><td>4</td></tr>
+<tr><td>Juneteenth, Christmas or New Year's (Friday holidays)</td><td>the Thursday before or the Monday after (1)</td><td>4</td></tr>
+</table>
+
+<h2 id="working-days">Working days in 2027</h2>
+<p>2027 has 261 weekdays (Monday–Friday). All 12 observed federal holiday dates fall on a weekday, so a Monday–Friday worker who gets all of them has <b>249 working days</b>.</p>
+<table>
+<tr><th>Month</th><th>Working days</th><th>Federal holidays</th></tr>
+<tr><td>January</td><td>19</td><td>1, 18</td></tr>
+<tr><td>February</td><td>19</td><td>15</td></tr>
+<tr><td>March</td><td>23</td><td>—</td></tr>
+<tr><td>April</td><td>22</td><td>—</td></tr>
+<tr><td>May</td><td>20</td><td>31</td></tr>
+<tr><td>June</td><td>21</td><td>18</td></tr>
+<tr><td>July</td><td>21</td><td>5</td></tr>
+<tr><td>August</td><td>22</td><td>—</td></tr>
+<tr><td>September</td><td>21</td><td>6</td></tr>
+<tr><td>October</td><td>20</td><td>11</td></tr>
+<tr><td>November</td><td>20</td><td>11, 25</td></tr>
+<tr><td>December</td><td>21</td><td>24, 31</td></tr>
+<tr><th>Total</th><th>249</th><th>12</th></tr>
+</table>
+<p>By quarter: 61, 63, 64, 61. If your employer gives fewer holidays, add one working day for each federal holiday you work; subtract any extra paid holidays it gives.</p>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many federal holidays are there in 2027?", "acceptedAnswer": {"@type": "Answer", "text": "Eleven, the legal public holidays of 5 U.S.C. 6103. Four fall on a weekend in 2027 and are observed on another day for most federal employees: Juneteenth on Friday 18 June, Independence Day on Monday 5 July, Christmas Day on Friday 24 December and New Year's Day 2028 on Friday 31 December 2027. So calendar year 2027 contains 12 observed holiday dates."}}, {"@type": "Question", "name": "Is December 31, 2027 a federal holiday?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, for most federal employees. New Year's Day 2028 is a Saturday, so the holiday is observed on the preceding Friday, 31 December 2027 (OPM 2028 holiday schedule). There is no federal holiday on Monday 3 January 2028."}}, {"@type": "Question", "name": "When is Juneteenth observed in 2027?", "acceptedAnswer": {"@type": "Answer", "text": "On Friday 18 June 2027, because 19 June 2027 is a Saturday. Under 5 U.S.C. 6103(b) a holiday falling on a Saturday is observed on the Friday before by employees with a Monday–Friday workweek."}}, {"@type": "Question", "name": "When is Christmas observed in 2027?", "acceptedAnswer": {"@type": "Answer", "text": "Christmas Day 2027 is a Saturday, so the federal holiday is observed on Friday 24 December. With PTO on 27–30 December, a Monday–Friday worker who also gets 31 December off has 10 days off in a row, from 24 December to 2 January 2028."}}, {"@type": "Question", "name": "Do private employers have to give federal holidays off?", "acceptedAnswer": {"@type": "Answer", "text": "No. The Department of Labor says the Fair Labor Standards Act does not require payment for time not worked, such as vacations or holidays (federal or otherwise); these are a matter of agreement between employer and employee. Check your employee handbook for your paid holidays and their observed dates, and tick only those in the planner."}}, {"@type": "Question", "name": "How many days off can I get with 10 days of PTO in 2027?", "acceptedAnswer": {"@type": "Answer", "text": "With all 12 federal observed dates and a Monday–Friday week, 40 days off: ten four-day weekends, one PTO day each. With breaks of at least 7 days, 21 days off: Thanksgiving week (20–28 November, 4 PTO days) and 24 December–4 January 2028 (6 PTO days, two of them in January 2028)."}}, {"@type": "Question", "name": "How many days off can I get with 5 days of PTO in 2027?", "acceptedAnswer": {"@type": "Answer", "text": "With all federal dates, 20 days off in five four-day weekends. Used in one block, 4 PTO days on 27–30 December give the longest single break: 10 days, from Friday 24 December to Sunday 2 January 2028."}}, {"@type": "Question", "name": "How many working days are there in 2027?", "acceptedAnswer": {"@type": "Answer", "text": "261 weekdays. Minus the 12 observed federal holiday dates, all on weekdays, that leaves 249 working days for a Monday–Friday worker who gets every federal holiday. January and February have the fewest (19 each); March has the most (23)."}}]}</script>
+<h2 id="faq">Frequently asked questions</h2>
+<h3>How many federal holidays are there in 2027?</h3>
+<p>Eleven, the legal public holidays of 5 U.S.C. 6103. Four fall on a weekend in 2027 and are observed on another day for most federal employees: Juneteenth on Friday 18 June, Independence Day on Monday 5 July, Christmas Day on Friday 24 December and New Year's Day 2028 on Friday 31 December 2027. So calendar year 2027 contains 12 observed holiday dates.</p>
+<h3>Is December 31, 2027 a federal holiday?</h3>
+<p>Yes, for most federal employees. New Year's Day 2028 is a Saturday, so the holiday is observed on the preceding Friday, 31 December 2027 (OPM 2028 holiday schedule). There is no federal holiday on Monday 3 January 2028.</p>
+<h3>When is Juneteenth observed in 2027?</h3>
+<p>On Friday 18 June 2027, because 19 June 2027 is a Saturday. Under 5 U.S.C. 6103(b) a holiday falling on a Saturday is observed on the Friday before by employees with a Monday–Friday workweek.</p>
+<h3>When is Christmas observed in 2027?</h3>
+<p>Christmas Day 2027 is a Saturday, so the federal holiday is observed on Friday 24 December. With PTO on 27–30 December, a Monday–Friday worker who also gets 31 December off has 10 days off in a row, from 24 December to 2 January 2028.</p>
+<h3>Do private employers have to give federal holidays off?</h3>
+<p>No. The Department of Labor says the Fair Labor Standards Act does not require payment for time not worked, such as vacations or holidays (federal or otherwise); these are a matter of agreement between employer and employee. Check your employee handbook for your paid holidays and their observed dates, and tick only those in the planner.</p>
+<h3>How many days off can I get with 10 days of PTO in 2027?</h3>
+<p>With all 12 federal observed dates and a Monday–Friday week, 40 days off: ten four-day weekends, one PTO day each. With breaks of at least 7 days, 21 days off: Thanksgiving week (20–28 November, 4 PTO days) and 24 December–4 January 2028 (6 PTO days, two of them in January 2028).</p>
+<h3>How many days off can I get with 5 days of PTO in 2027?</h3>
+<p>With all federal dates, 20 days off in five four-day weekends. Used in one block, 4 PTO days on 27–30 December give the longest single break: 10 days, from Friday 24 December to Sunday 2 January 2028.</p>
+<h3>How many working days are there in 2027?</h3>
+<p>261 weekdays. Minus the 12 observed federal holiday dates, all on weekdays, that leaves 249 working days for a Monday–Friday worker who gets every federal holiday. January and February have the fewest (19 each); March has the most (23).</p>
+
+<h2 id="method">How the planner works</h2>
+<ul>
+<li>Days off: Sundays, Saturdays (unless you work Monday–Saturday), the holidays you tick, and any extra days you enter.</li>
+<li>A break is a run of consecutive days off that contains at least one PTO day; its length must be between the shortest and longest break you choose. The shortest break stops the planner from recommending nothing but long weekends.</li>
+<li>The planner checks every combination of breaks (dynamic programming over the days of the year) and returns the one with the most days off in total; on a tie, the one that uses fewer PTO days. The result is the optimum for your settings, not a rule of thumb.</li>
+<li>Breaks must start in 2027; the calendar runs to 6 January 2028, so a Christmas break can end in the new year. PTO taken in January 2028 usually comes out of the next year's balance.</li>
+<li>Code: <a href="../scripts/ponti_ferie.js">ponti_ferie.js</a> (MIT; the same engine as our <a href="../uk-bank-holidays-2027-leave-planner/">UK</a> and <a href="../it/ponti-ferie-2027/">Italian</a> versions). Everything runs in your browser; nothing is sent anywhere.</li>
+</ul>
+
+<h2 id="sources">Sources (checked 14 November 2026)</h2>
+<ul>
+<li>2027 and 2028 holiday dates and observed days: <a href="https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/" rel="noopener">U.S. Office of Personnel Management, Federal Holidays</a> (2028 schedule lists New Year's Day as Friday, December 31, 2027).</li>
+<li>List of legal public holidays and the Saturday/Sunday rule: <a href="https://www.law.cornell.edu/uscode/text/5/6103" rel="noopener">5 U.S.C. § 6103</a> (a) and (b).</li>
+<li>Private employers: <a href="https://www.dol.gov/general/topic/workhours/holidays" rel="noopener">U.S. Department of Labor, Holidays</a> (the FLSA "does not require payment for time not worked, such as vacations or holidays (federal or otherwise)").</li>
+<li>State and local holidays are set by each state or city and are not included: if you get them, add them as extra days off.</li>
+</ul>
+<p>See also: <a href="../holiday-budget-planner/">holiday budget planner</a> · <a href="../thanksgiving-dinner-timeline/">Thanksgiving dinner timeline</a> · <a href="../christmas-dinner-timeline/">Christmas dinner timeline</a> · <a href="../holiday-shipping-deadlines-2026/">USPS holiday shipping deadlines 2026</a>.</p>
+</main>
+<footer class="wrap">© 2026 Lumen &amp; Ledger · Text CC BY 4.0 · <a href="../">Tools</a> · <a href="../about/">About</a> · <a href="../privacy/">Privacy</a> · Contact: lumenledger.tools@proton.me</footer>
+<script src="../scripts/ponti_ferie.js"></script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var P=window.PontiFerie, Y=2027, MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  // OPM federal holidays, observed dates, read 2026-11-14 (2027 + New Year's Day 2028 observed 2027-12-31)
+  var FH=[['2027-01-01',"New Year's Day"],['2027-01-18','Martin Luther King Jr. Day'],['2027-02-15',"Washington's Birthday"],['2027-05-31','Memorial Day'],['2027-06-18','Juneteenth (observed)'],['2027-07-05','Independence Day (observed)'],['2027-09-06','Labor Day'],['2027-10-11','Columbus Day'],['2027-11-11','Veterans Day'],['2027-11-25','Thanksgiving Day'],['2027-12-24','Christmas Day (observed)'],['2027-12-31',"New Year's Day 2028 (observed)"]];
+  var hl=$('hl');FH.forEach(function(h,i){var l=document.createElement('label');var d=new Date(h[0]+'T00:00:00Z');l.innerHTML='<input type="checkbox" id="h'+i+'" checked> '+DOW[d.getUTCDay()]+' '+MON[d.getUTCMonth()].slice(0,3)+' '+d.getUTCDate()+': '+h[1];hl.appendChild(l)});
+  var last=null;
+  function mmdd(s){var m=String(s).trim().match(/^(\d{1,2})[\/\-.](\d{1,2})$/);if(!m)return null;var mo=+m[1],d=+m[2];if(mo<1||mo>12||d<1||d>31)return null;return [mo,d]}
+  function fmt(t){var d=new Date(t);return DOW[d.getUTCDay()]+' '+MON[d.getUTCMonth()].slice(0,3)+' '+d.getUTCDate()+(d.getUTCFullYear()!==Y?', '+d.getUTCFullYear():'')}
+  function calc(){
+    var N=Math.max(0,Math.min(60,parseInt($('n').value,10)||0));
+    var minl=Math.max(2,parseInt($('minl').value,10)||4), maxl=Math.max(minl,parseInt($('maxl').value,10)||16);
+    var closed=[];String($('cl').value).split(',').forEach(function(x){var k=mmdd(x);if(k)closed.push(P.utc(Y,k[0],k[1]))});
+    var hols=[];FH.forEach(function(h,i){if($('h'+i).checked){var p=h[0].split('-');hols.push([P.utc(+p[0],+p[1],+p[2]),h[1]])}});
+    var D=P.days(Y,{sixDay:$('six').value==='1',hols:hols,closed:closed,closedLabel:'your extra day off'});
+    var r=P.optimize(D,N,maxl,minl);last={D:D,r:r};
+    var lv={},inb={};
+    r.blocks.forEach(function(b){for(var i=b.s;i<=b.e;i++){inb[i]=1;if(!D[i].off)lv[i]=1}});
+    $('out').innerHTML=r.blocks.length?'<b>'+r.daysOff+' days off</b> in '+r.blocks.length+' break'+(r.blocks.length>1?'s':'')+' using <b>'+r.used+'</b> PTO day'+(r.used!==1?'s':'')+' ('+(r.daysOff/Math.max(1,r.used)).toFixed(1)+' days off per PTO day).':'No break fits these settings: add PTO days or lower the shortest break.';
+    $('list').innerHTML=r.blocks.map(function(b){var f=[];for(var i=b.s;i<=b.e;i++)if(!D[i].off)f.push(fmt(D[i].t));var h=[];for(i=b.s;i<=b.e;i++)if(D[i].hol)h.push(D[i].hol);
+      return '<li><b>'+fmt(D[b.s].t)+' – '+fmt(D[b.e].t)+'</b>: '+b.len+' days off, PTO: '+f.join(', ')+(h.length?' ('+h.join(', ')+')':'')+'</li>'}).join('');
+    var html='',idx={};D.forEach(function(d,i){idx[d.t]=i});
+    for(var m=0;m<12;m++){
+      var first=P.utc(Y,m+1,1),lead=new Date(first).getUTCDay(),s='<div class="mon"><b>'+MON[m]+' '+Y+'</b><table><tr><th>S</th><th>M</th><th>T</th><th>W</th><th>T</th><th>F</th><th>S</th></tr><tr>';
+      for(var k=0;k<lead;k++)s+='<td></td>';
+      for(var t=first,c=lead;new Date(t).getUTCMonth()===m;t+=864e5,c++){
+        if(c&&c%7===0)s+='</tr><tr>';var i2=idx[t],d=D[i2],cls=lv[i2]?'f':d.hol?'h':(inb[i2]&&d.off)?'b':d.off?'w':'';
+        s+='<td'+(cls?' class="'+cls+'"':'')+(d.hol?' title="'+d.hol.replace(/"/g,'')+'"':'')+'>'+new Date(t).getUTCDate()+'</td>'}
+      html+=s+'</tr></table></div>'}
+    $('cal').innerHTML=html;
+  }
+  function ics(){
+    if(!last||!last.r.blocks.length)return;
+    var D=last.D,p=function(t){return new Date(t).toISOString().slice(0,10).replace(/-/g,'')};
+    var L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Lumen & Ledger//PTO planner//EN','CALSCALE:GREGORIAN'];
+    last.r.blocks.forEach(function(b,i){L.push('BEGIN:VEVENT','UID:pto-'+p(D[b.s].t)+'-'+i+'@lumen-ledger.github.io','DTSTAMP:'+p(Date.now())+'T000000Z','DTSTART;VALUE=DATE:'+p(D[b.s].t),'DTEND;VALUE=DATE:'+p(D[b.e].t+864e5),'SUMMARY:Break ('+b.len+' days off\\, '+b.cost+' PTO days)','END:VEVENT')});
+    L.push('END:VCALENDAR');
+    var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([L.join('\r\n')],{type:'text/calendar'}));a.download='pto-plan-'+Y+'.ics';document.body.appendChild(a);a.click();a.remove();
+  }
+  function setAll(v){FH.forEach(function(h,i){$('h'+i).checked=v});calc()}
+  ['n','six','minl','maxl','cl','hl'].forEach(function(i){$(i).addEventListener('input',calc);$(i).addEventListener('change',calc)});
+  $('all').addEventListener('click',function(){setAll(true)});$('none').addEventListener('click',function(){setAll(false)});
+  $('ics').addEventListener('click',ics);
+  calc();
+})();
+</script>
+</body>
+</html>
