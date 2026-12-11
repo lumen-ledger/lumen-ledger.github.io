@@ -70,4 +70,9 @@
   var st = T.decode(location.hash);
   if (st && st.dishes.length) { $('serve').value = st.serve; load(st.dishes); run(); }
   else { $('serve').value = L.defDate ? L.defDate() + 'T' + L.defServe : nextDec25(); load(exList()); }
+  window.addEventListener('hashchange', function () {
+    var h = T.decode(location.hash); if (!h || !h.dishes.length) return;
+    var hu = /[#&]u=([FC])(?![A-Za-z0-9])/.exec(location.hash); if (hu) setUnit(hu[1]);
+    $('serve').value = h.serve; load(h.dishes); run(); $('editor').scrollIntoView();
+  });
 })();
