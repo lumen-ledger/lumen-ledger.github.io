@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index,follow">
+<title>Turkey cooking time calculator (UK, kg): FSA times and defrost</title>
+<meta name="description" content="Turkey cooking time by kg from the Food Standards Agency, when to move it from freezer to fridge, and what time it goes in the oven for Christmas dinner. Free.">
+<link rel="canonical" href="https://lumen-ledger.github.io/uk-turkey-cooking-time-calculator/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Lumen &amp; Ledger">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Turkey cooking time calculator (UK, kg): FSA times and defrost">
+<meta property="og:description" content="Turkey cooking time by kg from the Food Standards Agency, when to move it from freezer to fridge, and what time it goes in the oven for Christmas dinner. Free.">
+<meta property="og:url" content="https://lumen-ledger.github.io/uk-turkey-cooking-time-calculator/">
+<meta name="twitter:card" content="summary">
+<style>
+:root{--navy:#0F2A3D;--sun:#F2B33D;--paper:#F7F5EF;--line:#d9d4c7;--warn:#C2452D}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--paper);color:var(--navy)}
+header{background:var(--navy);color:#fff;padding:32px 20px}
+.wrap{max-width:760px;margin:0 auto}
+header h1{margin:0;font-size:1.7rem}
+header p{margin:8px 0 0;color:#d6dde2}
+nav{font-size:.9rem;margin-bottom:10px}nav a{color:var(--sun)}
+main{padding:24px 20px}
+h2{font-size:1.15rem;margin:28px 0 6px}
+h3{font-size:1rem;margin:16px 0 4px}
+ul,ol{padding-left:20px}
+table{border-collapse:collapse;width:100%;font-size:.93rem;margin:10px 0}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#ece8dc}
+td input{width:100%;font:inherit;font-size:.8rem;padding:4px}
+.note{border-left:4px solid var(--warn);background:#fff;padding:10px 14px;font-size:.93rem}
+.box{border:1px solid var(--line);background:#fff;padding:14px 16px}
+.box label{display:block;font-size:.9rem;margin-top:8px}
+.box textarea{width:100%;font:inherit;padding:6px;min-height:150px}
+.box input[type=text],.box input[type=date],.box input[type=number]{width:100%;max-width:300px;padding:6px;font:inherit}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+button{font:inherit;padding:8px 14px;margin:10px 8px 0 0;border:1px solid var(--navy);background:var(--navy);color:#fff;cursor:pointer;border-radius:3px}
+button.light{background:#fff;color:var(--navy)}
+.err{color:var(--warn)}
+.big{font-size:1.5rem;font-weight:700}
+td select,td input{font:inherit;font-size:.85rem;padding:4px;width:100%}
+.clash{color:var(--warn);font-weight:600}
+.tl td:first-child{white-space:nowrap;font-weight:600}
+footer{padding:20px;font-size:.82rem;color:#5b6770}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How long does a 5 kg turkey take to cook?", "acceptedAnswer": {"@type": "Answer", "text": "Using the Food Standards Agency fallback times (oven preheated to 180°C, 160°C fan, Gas Mark 4), a 5 kg turkey falls in the 4.5-6.5 kg band at 40 minutes per kg: 3 h 20 min. Check the packaging first: the FSA says the retailer's instructions come first."}}, {"@type": "Question", "name": "How long does a 7 kg turkey take?", "acceptedAnswer": {"@type": "Answer", "text": "Over 6.5 kg the FSA allows 35 minutes per kg, so 7 kg is 4 h 05 min at 180°C (160°C fan)."}}, {"@type": "Question", "name": "Why does a 4.4 kg turkey get a longer time than a 4.5 kg one?", "acceptedAnswer": {"@type": "Answer", "text": "That is how the FSA bands are written: under 4.5 kg it is 45 minutes per kg plus 20 minutes (4.4 kg = 3 h 38 min), from 4.5 kg it is 40 minutes per kg (4.5 kg = 3 h). The times are a starting point; the probe or the 'no pink, juices clear' check decides when it is done."}}, {"@type": "Question", "name": "How long does a turkey take to defrost in the fridge?", "acceptedAnswer": {"@type": "Answer", "text": "The FSA says to allow around 10-12 hours per kg in the fridge, on the bottom shelf, and not to defrost a turkey at room temperature. A whole turkey can take 3 to 5 days; a 6-7 kg bird can take as much as 4 days."}}, {"@type": "Question", "name": "When should I take the turkey out of the freezer for Christmas Day?", "acceptedAnswer": {"@type": "Answer", "text": "Work back from the time it goes in the oven. Example: a 5 kg turkey for a 2 pm Christmas dinner with 30 minutes of resting goes in at 10:10 am; at 12 hours per kg it needs to be in the fridge by Tue 22 Dec, 10:10 pm. The calculator above does this for your weight and time."}}, {"@type": "Question", "name": "What temperature should turkey reach in the middle?", "acceptedAnswer": {"@type": "Answer", "text": "The FSA lists these core temperature and time combinations for the thickest part: 60°C for 45 minutes, 65°C for 10 minutes, 70°C for 2 minutes, 75°C for 30 seconds or 80°C for 6 seconds. Without a probe: cut into the thickest part, no meat should be pink and the juices should run clear."}}, {"@type": "Question", "name": "Should I stuff the turkey?", "acceptedAnswer": {"@type": "Answer", "text": "The FSA advice is to cook the stuffing in a separate roasting tin, not inside the bird: a stuffed turkey takes longer and may not cook through. Also, do not wash raw turkey: it spreads germs around the kitchen."}}, {"@type": "Question", "name": "How long can I keep turkey leftovers?", "acceptedAnswer": {"@type": "Answer", "text": "Cool them and get them into the fridge or freezer within one to two hours, eat chilled leftovers within 48 hours, reheat only once and until steaming hot. Frozen cooked turkey stays safe for a long time, but quality drops after 3 to 6 months (meat is best within 2 to 3 months)."}}]}</script>
+</head>
+<body>
+<header><div class="wrap">
+  <nav><a href="../">Lumen &amp; Ledger</a> · <a href="#calc">Calculator</a> · <a href="#table">Times by kg</a> · <a href="#done">Is it cooked?</a> · <a href="#leftovers">Leftovers</a> · <a href="#faq">FAQ</a></nav>
+  <h1>Turkey cooking time calculator (UK, kg)</h1>
+  <p>Enter the weight and when you eat. You get the oven time from the Food Standards Agency table, the time the turkey goes in, and the window to move a frozen bird from the freezer to the fridge.</p>
+</div></header>
+<main class="wrap">
+<p class="note">Packaging first: the FSA says to check the retailer's cooking instructions. The times below are the FSA fallback for when there are none, in an oven preheated to <strong>180&deg;C (160&deg;C fan, 350&deg;F, Gas Mark 4)</strong>. Source: FSA, <a href="https://www.gov.uk/government/publications/christmas-food-hygiene/christmas-food-hygiene">Christmas food hygiene</a> (updated 18 November 2026, read 11 December 2026). General information, not professional advice.</p>
+
+<h2 id="calc">Calculator</h2>
+<div class="box" id="editor">
+  <div class="grid">
+  <div><label for="kg">Turkey weight (kg, oven-ready)</label><input id="kg" type="number" min="1" max="15" step="0.1" value="5"></div>
+  <div><label for="serve">When do you eat?</label><input id="serve" type="datetime-local" value="2026-12-25T14:00"></div>
+  <div><label for="rest">Minutes out of the oven before carving (your choice)</label><input id="rest" type="number" min="0" max="120" step="5" value="30"></div>
+  <div><label for="frozen">Is the turkey frozen?</label><select id="frozen" style="padding:6px;font:inherit"><option value="1">Yes, frozen</option><option value="0">No, fresh / chilled</option></select></div>
+  </div>
+  <button id="go">Work it out</button>
+</div>
+<div id="out" aria-live="polite"></div>
+<p style="font-size:.9rem">The resting time is not an FSA figure: set what your recipe says (0 is fine). Planning the rest of the meal (potatoes, pigs in blankets, gravy)? Use the <a href="../christmas-dinner-timeline/">Christmas dinner timeline</a> in &deg;C and add the turkey with the minutes from here.</p>
+
+<h2 id="table">Turkey cooking times by weight (FSA)</h2>
+<p>FSA rule: under 4.5 kg, 45 minutes per kg plus 20 minutes; 4.5 to 6.5 kg, 40 minutes per kg; over 6.5 kg, 35 minutes per kg. Defrosting: around 10-12 hours per kg in the fridge. The last four columns assume Christmas Day 2026 and 30 minutes out of the oven before carving; "in the fridge by" uses the slower 12 hours per kg.</p>
+<div style="overflow-x:auto"><table>
+<tr><th>Weight</th><th>Oven time</th><th>Defrost in fridge</th><th>Eat 1 pm: in the oven at</th><th>Eat 1 pm: in the fridge by</th><th>Eat 2 pm: in the oven at</th><th>Eat 2 pm: in the fridge by</th></tr>
+<tr><td>3 kg</td><td>2 h 35 min</td><td>30-36 h</td><td>9:55 am</td><td>Wed 23 Dec, 9:55 pm</td><td>10:55 am</td><td>Wed 23 Dec, 10:55 pm</td></tr>
+<tr><td>4 kg</td><td>3 h 20 min</td><td>40-48 h</td><td>9:10 am</td><td>Wed 23 Dec, 9:10 am</td><td>10:10 am</td><td>Wed 23 Dec, 10:10 am</td></tr>
+<tr><td>4.5 kg</td><td>3 h</td><td>45-54 h</td><td>9:30 am</td><td>Wed 23 Dec, 3:30 am</td><td>10:30 am</td><td>Wed 23 Dec, 4:30 am</td></tr>
+<tr><td>5 kg</td><td>3 h 20 min</td><td>50-60 h</td><td>9:10 am</td><td>Tue 22 Dec, 9:10 pm</td><td>10:10 am</td><td>Tue 22 Dec, 10:10 pm</td></tr>
+<tr><td>5.5 kg</td><td>3 h 40 min</td><td>55-66 h</td><td>8:50 am</td><td>Tue 22 Dec, 2:50 pm</td><td>9:50 am</td><td>Tue 22 Dec, 3:50 pm</td></tr>
+<tr><td>6 kg</td><td>4 h</td><td>60-72 h</td><td>8:30 am</td><td>Tue 22 Dec, 8:30 am</td><td>9:30 am</td><td>Tue 22 Dec, 9:30 am</td></tr>
+<tr><td>6.5 kg</td><td>4 h 20 min</td><td>65-78 h</td><td>8:10 am</td><td>Tue 22 Dec, 2:10 am</td><td>9:10 am</td><td>Tue 22 Dec, 3:10 am</td></tr>
+<tr><td>7 kg</td><td>4 h 05 min</td><td>70-84 h</td><td>8:25 am</td><td>Mon 21 Dec, 8:25 pm</td><td>9:25 am</td><td>Mon 21 Dec, 9:25 pm</td></tr>
+<tr><td>8 kg</td><td>4 h 40 min</td><td>80-96 h</td><td>7:50 am</td><td>Mon 21 Dec, 7:50 am</td><td>8:50 am</td><td>Mon 21 Dec, 8:50 am</td></tr>
+<tr><td>9 kg</td><td>5 h 15 min</td><td>90-108 h</td><td>7:15 am</td><td>Sun 20 Dec, 7:15 pm</td><td>8:15 am</td><td>Sun 20 Dec, 8:15 pm</td></tr>
+<tr><td>10 kg</td><td>5 h 50 min</td><td>100-120 h</td><td>6:40 am</td><td>Sun 20 Dec, 6:40 am</td><td>7:40 am</td><td>Sun 20 Dec, 7:40 am</td></tr>
+</table></div>
+<p style="font-size:.9rem">Fresh (never frozen) turkey: ignore the fridge columns. If the bird does not fit on the bottom shelf, the FSA advice is still the fridge, not room temperature: make space or buy a size that fits.</p>
+
+<h2 id="defrost">Defrosting: what the FSA says</h2>
+<ul>
+<li>Do not defrost a turkey at room temperature: defrost it in the fridge, on the bottom shelf.</li>
+<li>Allow around 10-12 hours per kg; a whole turkey can take 3 to 5 days, and a 6-7 kg bird as much as 4 days.</li>
+<li>It is defrosted when it is thawed all the way to the middle. In its leftovers advice the FSA adds that food, once defrosted, should be cooked and eaten within 24 hours and not refrozen: that is why the calculator gives an earliest time as well as a latest one.</li>
+</ul>
+
+<h2 id="done">Is it cooked?</h2>
+<p>The time is an estimate; the check is what counts. The FSA says the turkey must be steaming hot and cooked all the way through: cut into the thickest part, none of the meat should be pink and any juices should run clear (for a bird, the thickest part is the leg between the drumstick and the breast). With a probe in the thickest part, any one of these combinations is enough:</p>
+<table><tr><th>Core temperature</th><th>Held for</th></tr>
+<tr><td>60&deg;C</td><td>45 minutes</td></tr><tr><td>65&deg;C</td><td>10 minutes</td></tr><tr><td>70&deg;C</td><td>2 minutes</td></tr><tr><td>75&deg;C</td><td>30 seconds</td></tr><tr><td>80&deg;C</td><td>6 seconds</td></tr></table>
+<p>Also from the FSA: cook stuffing in a separate tin (a stuffed bird takes longer and may not cook through) and do not wash raw turkey.</p>
+
+<h2 id="leftovers">Leftovers</h2>
+<ul>
+<li>Cool and refrigerate or freeze within one to two hours.</li>
+<li>Eat chilled leftovers within 48 hours, or freeze them (<a href="https://www.gov.uk/government/publications/cooking-your-food/cooking-your-food">FSA, Cooking your food</a>).</li>
+<li>Reheat only once, until steaming hot throughout.</li>
+<li>Frozen cooked turkey stays safe for a long time, but quality drops after 3 to 6 months; meat is best within 2 to 3 months.</li>
+</ul>
+
+<h2 id="faq">FAQ</h2>
+<h3>How long does a 5 kg turkey take to cook?</h3>
+<p>Using the Food Standards Agency fallback times (oven preheated to 180&deg;C, 160&deg;C fan, Gas Mark 4), a 5 kg turkey falls in the 4.5-6.5 kg band at 40 minutes per kg: 3 h 20 min. Check the packaging first: the FSA says the retailer's instructions come first.</p>
+<h3>How long does a 7 kg turkey take?</h3>
+<p>Over 6.5 kg the FSA allows 35 minutes per kg, so 7 kg is 4 h 05 min at 180&deg;C (160&deg;C fan).</p>
+<h3>Why does a 4.4 kg turkey get a longer time than a 4.5 kg one?</h3>
+<p>That is how the FSA bands are written: under 4.5 kg it is 45 minutes per kg plus 20 minutes (4.4 kg = 3 h 38 min), from 4.5 kg it is 40 minutes per kg (4.5 kg = 3 h). The times are a starting point; the probe or the 'no pink, juices clear' check decides when it is done.</p>
+<h3>How long does a turkey take to defrost in the fridge?</h3>
+<p>The FSA says to allow around 10-12 hours per kg in the fridge, on the bottom shelf, and not to defrost a turkey at room temperature. A whole turkey can take 3 to 5 days; a 6-7 kg bird can take as much as 4 days.</p>
+<h3>When should I take the turkey out of the freezer for Christmas Day?</h3>
+<p>Work back from the time it goes in the oven. Example: a 5 kg turkey for a 2 pm Christmas dinner with 30 minutes of resting goes in at 10:10 am; at 12 hours per kg it needs to be in the fridge by Tue 22 Dec, 10:10 pm. The calculator above does this for your weight and time.</p>
+<h3>What temperature should turkey reach in the middle?</h3>
+<p>The FSA lists these core temperature and time combinations for the thickest part: 60&deg;C for 45 minutes, 65&deg;C for 10 minutes, 70&deg;C for 2 minutes, 75&deg;C for 30 seconds or 80&deg;C for 6 seconds. Without a probe: cut into the thickest part, no meat should be pink and the juices should run clear.</p>
+<h3>Should I stuff the turkey?</h3>
+<p>The FSA advice is to cook the stuffing in a separate roasting tin, not inside the bird: a stuffed turkey takes longer and may not cook through. Also, do not wash raw turkey: it spreads germs around the kitchen.</p>
+<h3>How long can I keep turkey leftovers?</h3>
+<p>Cool them and get them into the fridge or freezer within one to two hours, eat chilled leftovers within 48 hours, reheat only once and until steaming hot. Frozen cooked turkey stays safe for a long time, but quality drops after 3 to 6 months (meat is best within 2 to 3 months).</p>
+
+<h2 id="sources">Sources</h2>
+<ul style="font-size:.9rem">
+<li>Food Standards Agency, <a href="https://www.gov.uk/government/publications/christmas-food-hygiene/christmas-food-hygiene">Christmas food hygiene</a>, updated 18 November 2026 (defrosting, cooking times, core temperatures, stuffing, washing, leftovers). Read 11 December 2026.</li>
+<li>Food Standards Agency, <a href="https://www.gov.uk/government/publications/cooking-your-food/cooking-your-food">Cooking your food</a>, published 18 December 2017 (poultry check, 48-hour leftovers, reheat once). Read 11 December 2026.</li>
+</ul>
+<p style="font-size:.9rem">US cook? The <a href="../thanksgiving-turkey-planner/">turkey thaw &amp; roast planner</a> uses pounds and USDA times. Also for the UK: <a href="../uk-gift-return-deadlines/">gift return deadlines</a>, <a href="../uk-appliance-running-cost/">appliance running cost under the Ofgem cap</a>, <a href="../uk-bank-holidays-2027-leave-planner/">bank holidays 2027 leave planner</a>.</p>
+<!--related-holiday--><p class="related"><strong>More holiday tools:</strong> <a href="../thanksgiving-dinner-timeline/">Thanksgiving dinner timeline</a> · <a href="../thanksgiving-turkey-planner/">Turkey thaw &amp; roast planner</a> · <a href="../christmas-dinner-timeline/">Christmas dinner timeline</a> · <a href="../holiday-budget-planner/">Holiday budget planner</a> · <a href="../secret-santa-generator/">Secret Santa generator</a> · <a href="../white-elephant-gift-exchange/">White Elephant gift exchange</a> · <a href="../cookie-exchange-calculator/">Cookie exchange calculator</a> · <a href="../holiday-shipping-deadlines-2026/">Holiday shipping deadlines 2026</a> · <a href="../gift-card-expiration-rules/">Gift card expiration rules</a> · <a href="../christmas-lights-cost/">Christmas lights cost</a> · <a href="../uk-gift-return-deadlines/">UK gift return deadlines</a></p>
+</main>
+<footer class="wrap">© 2026 Lumen &amp; Ledger · Text CC BY 4.0, code MIT · <a href="../">Tools</a> · <a href="../about/">About</a> · <a href="../privacy/">Privacy</a> · Contact: lumenledger.tools@proton.me</footer>
+<script src="../scripts/uk_turkey.js"></script>
+<script src="../scripts/uk_turkey_ui.js"></script>
+</body>
+</html>
