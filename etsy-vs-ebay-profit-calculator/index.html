@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Etsy vs eBay profit calculator: what you keep per order, and your minimum price</title>
-<meta name="description" content="Type one order (price, shipping, sales tax, your costs) and see Etsy US and eBay US fees side by side, what lands in your account, your real profit and the lowest price that still hits your profit target. Rates from the official fee pages. Free, no sign-up.">
+<title>Etsy vs eBay vs Mercari profit calculator: what you keep per order, and your minimum price</title>
+<meta name="description" content="Type one order (price, shipping, sales tax, your costs) and see Etsy US, eBay US and Mercari US fees side by side, what lands in your account, your real profit and the lowest price that still hits your profit target. Rates from the official fee pages. Free, no sign-up.">
 <link rel="canonical" href="https://lumen-ledger.github.io/etsy-vs-ebay-profit-calculator/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Lumen &amp; Ledger">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Etsy vs eBay profit calculator: what you keep per order, and your minimum price">
-<meta property="og:description" content="Etsy US and eBay US fees side by side for the same order, real profit after your costs, and the lowest price that still hits your profit target. Free, no sign-up.">
+<meta property="og:title" content="Etsy vs eBay vs Mercari profit calculator: what you keep per order, and your minimum price">
+<meta property="og:description" content="Etsy US, eBay US and Mercari US fees side by side for the same order, real profit after your costs, and the lowest price that still hits your profit target. Free, no sign-up.">
 <meta property="og:url" content="https://lumen-ledger.github.io/etsy-vs-ebay-profit-calculator/">
 <meta name="twitter:card" content="summary">
 <style>
@@ -46,6 +46,7 @@ footer{padding:20px;font-size:.82rem;color:#5b6770}
 {"@type": "Question", "name": "How much does Etsy take from a sale in the US?", "acceptedAnswer": {"@type": "Answer", "text": "For a US shop: a $0.20 listing fee for each item sold, a 6.5% transaction fee on the item price plus shipping and gift wrap, and payment processing of 3% plus $0.25 on the order total including sales tax. If the order came from an Offsite Ad, add 15% of the order (12% if you made $10,000 or more on Etsy in the last 365 days), capped at $100 per order. On a $100 item with free shipping and no sales tax that is $9.95."}},
 {"@type": "Question", "name": "How much does eBay take from a sale in the US?", "acceptedAnswer": {"@type": "Answer", "text": "For most categories: a final value fee of 13.6% of the total amount of the sale, which includes shipping, handling and sales tax, up to $7,500 per item and 2.35% above that, plus a per-order fee of $0.30 if the order total is $10 or less, $0.40 if it is more. There is no separate payment processing fee. Some categories have different rates; check the eBay fee page for yours."}},
 {"@type": "Question", "name": "What percentage of a sale do Etsy and eBay take?", "acceptedAnswer": {"@type": "Answer", "text": "With free shipping and 7% sales tax, Etsy takes about 12% of a $20 item ($2.39) and about 10% of a $100 item ($10.16); eBay takes about 17% ($3.31) and 15% ($14.95). If the Etsy order came from an Offsite Ad at 15%, Etsy takes about 27% of a $20 item ($5.39). Fixed per-order fees make the percentage higher on cheap items."}},
+{"@type": "Question", "name": "How much does Mercari take from a sale in the US?", "acceptedAnswer": {"@type": "Answer", "text": "A selling fee of 10% of the item price plus the shipping the buyer pays, for listings created or updated from January 6, 2025. There is no separate payment processing fee and no fee on sales tax. Instant Pay costs $3 per cash-out, not per sale. On a $100 item with free shipping and 7% sales tax, Mercari takes $10.00, Etsy $10.16 and eBay $14.95."}},
 {"@type": "Question", "name": "Is Etsy or eBay cheaper for the same item?", "acceptedAnswer": {"@type": "Answer", "text": "Without Offsite Ads, Etsy usually takes less: on a $100 order with no shipping or tax, Etsy fees are $9.95 and eBay fees are $14.00. With an Offsite Ad at 15%, Etsy takes $24.95 on the same order. Store subscriptions, promoted listings, category rates and how often your sales come from ads change the answer, so run your own numbers."}},
 {"@type": "Question", "name": "How do I work out the minimum price for a profit target?", "acceptedAnswer": {"@type": "Answer", "text": "Add up what one order costs you (materials or purchase cost, the postage label, packaging) and the profit you want to keep. The minimum item price is the lowest price at which the payout after platform fees covers both. Because some fees are a percentage and some are fixed, the calculator finds it to the cent for each platform with your shipping charge and sales tax rate."}}
 ]}
@@ -54,11 +55,11 @@ footer{padding:20px;font-size:.82rem;color:#5b6770}
 <body>
 <header><div class="wrap">
   <nav><a href="../">Lumen &amp; Ledger</a> · <a href="#calc">Calculator</a> · <a href="#fees">Fee table</a> · <a href="#by-price">Fees by price</a> · <a href="#usps-2027">USPS 2027</a> · <a href="#faq">FAQ</a></nav>
-  <h1>Etsy vs eBay profit calculator</h1>
-  <p>One order, both platforms: what each one takes, what lands in your account, what you really keep after your costs, and the lowest price that still hits your profit target.</p>
+  <h1>Etsy vs eBay profit calculator <span style="font-weight:normal">(plus Mercari)</span></h1>
+  <p>One order, three platforms: what each one takes, what lands in your account, what you really keep after your costs, and the lowest price that still hits your profit target.</p>
 </div></header>
 <main class="wrap">
-<p class="note">In short: on a $100 order with no shipping or sales tax, Etsy US takes $9.95 ($0.20 + 6.5% + 3% + $0.25) and eBay US takes $14.00 (13.6% + $0.40). An Etsy Offsite Ad adds 15% (12% for bigger shops), up to $100. Rates read on the official Etsy and eBay help pages on December 12, 2026. General information, not tax or accounting advice.</p>
+<p class="note">In short: on a $100 order with no shipping or sales tax, Etsy US takes $9.95 ($0.20 + 6.5% + 3% + $0.25) eBay US takes $14.00 (13.6% + $0.40) and Mercari US takes $10.00 (10%). An Etsy Offsite Ad adds 15% (12% for bigger shops), up to $100. Rates read on the official Etsy and eBay help pages on December 12, 2026 and on the Mercari help center on December 18, 2026. General information, not tax or accounting advice.</p>
 
 <h2 id="calc">Calculator</h2>
 <div class="box">
@@ -89,30 +90,30 @@ footer{padding:20px;font-size:.82rem;color:#5b6770}
 <p>This box uses the numbers in the calculator above and changes only the postage label you pay. Free shipping listings absorb the whole increase; if you charge shipping, raising what you charge also raises the fees taken on it.</p>
 
 <h2 id="fees">US fee table used by the calculator</h2>
-<table><thead><tr><th>Fee</th><th>Etsy US</th><th>eBay US (most categories)</th></tr></thead><tbody>
-<tr><td>Listing</td><td>$0.20 per item sold (renews every 4 months if unsold)</td><td>250 free listings a month, then $0.35 each (not counted per order here)</td></tr>
-<tr><td>Main fee</td><td>Transaction fee 6.5% of item price + shipping + gift wrap (not sales tax)</td><td>Final value fee 13.6% of the total sale incl. shipping, handling and sales tax, up to $7,500 per item; 2.35% above</td></tr>
-<tr><td>Payment processing</td><td>3% + $0.25 of the order total incl. sales tax</td><td>Included in the final value fee</td></tr>
-<tr><td>Per order</td><td>-</td><td>$0.30 if the order total is $10 or less, $0.40 above</td></tr>
-<tr><td>Ads</td><td>Offsite Ads: 15% (12% at $10,000+ in the last 365 days) of the order, max $100, only on orders from an ad</td><td>Promoted listings: optional, your chosen rate (not included)</td></tr>
+<table><thead><tr><th>Fee</th><th>Etsy US</th><th>eBay US (most categories)</th><th>Mercari US</th></tr></thead><tbody>
+<tr><td>Listing</td><td>$0.20 per item sold (renews every 4 months if unsold)</td><td>250 free listings a month, then $0.35 each (not counted per order here)</td><td>Free</td></tr>
+<tr><td>Main fee</td><td>Transaction fee 6.5% of item price + shipping + gift wrap (not sales tax)</td><td>Final value fee 13.6% of the total sale incl. shipping, handling and sales tax, up to $7,500 per item; 2.35% above</td><td>Selling fee 10% of item price + shipping the buyer pays (not sales tax)</td></tr>
+<tr><td>Payment processing</td><td>3% + $0.25 of the order total incl. sales tax</td><td>Included in the final value fee</td><td>None (no separate processing fee)</td></tr>
+<tr><td>Per order</td><td>-</td><td>$0.30 if the order total is $10 or less, $0.40 above</td><td>-</td></tr>
+<tr><td>Ads</td><td>Offsite Ads: 15% (12% at $10,000+ in the last 365 days) of the order, max $100, only on orders from an ad</td><td>Promoted listings: optional, your chosen rate (not included)</td><td>Promote: optional (not included); Instant Pay $3 per cash-out, not per sale</td></tr>
 </tbody></table>
-<p>Sources, read on December 12, 2026: Etsy Help Center, <a href="https://help.etsy.com/hc/en-us/articles/115014483627">Fees and Payments Policy summary</a> and <a href="https://help.etsy.com/hc/en-us/articles/115015628847">Etsy Payments processing fees</a>, plus <a href="https://help.etsy.com/hc/en-us/articles/360000338367">How Etsy's Offsite Ads Work</a> (re-read December 17, 2026: 15%, or 12% for shops with $10,000 or more in sales over the past 365 days, up to $100 per order, 30-day attribution window); eBay, <a href="https://www.ebay.com/help/selling/fees-credits-invoices/selling-fees?id=4822">Selling fees</a>. Not included: Etsy currency conversion (2.5%) and regulatory operating fees, which apply to non-US shops; eBay category exceptions, store subscriptions, international and below-standard fees. If a platform changes its fees, its own page wins.</p>
-<p>Worked example (the default figures): $28 item + $5 shipping + 7% sales tax ($2.31). Etsy fees $0.20 + $2.15 + $1.31 = $3.65, payout $29.35, profit after $11.10 of costs <b>$18.25</b>. eBay fees $4.80 + $0.40 = $5.20, payout $27.80, profit <b>$16.70</b>. To keep $10 per order the item must be at least $18.87 on Etsy and $20.17 on eBay.</p>
+<p>Sources, read on December 12, 2026: Etsy Help Center, <a href="https://help.etsy.com/hc/en-us/articles/115014483627">Fees and Payments Policy summary</a> and <a href="https://help.etsy.com/hc/en-us/articles/115015628847">Etsy Payments processing fees</a>, plus <a href="https://help.etsy.com/hc/en-us/articles/360000338367">How Etsy's Offsite Ads Work</a> (re-read December 17, 2026: 15%, or 12% for shops with $10,000 or more in sales over the past 365 days, up to $100 per order, 30-day attribution window); eBay, <a href="https://www.ebay.com/help/selling/fees-credits-invoices/selling-fees?id=4822">Selling fees</a>; Mercari, <a href="https://www.mercari.com/us/help_center/article/169">selling fees</a> (page updated October 23, 2026, read December 18, 2026; applies to listings created or updated from January 6, 2025). Not included: Etsy currency conversion (2.5%) and regulatory operating fees, which apply to non-US shops; eBay category exceptions, store subscriptions, international and below-standard fees; Mercari Instant Pay and promotions. If a platform changes its fees, its own page wins.</p>
+<p>Worked example (the default figures): $28 item + $5 shipping + 7% sales tax ($2.31). Etsy fees $0.20 + $2.15 + $1.31 = $3.65, payout $29.35, profit after $11.10 of costs <b>$18.25</b>. eBay fees $4.80 + $0.40 = $5.20, payout $27.80, profit <b>$16.70</b>. Mercari fee $3.30 (10% of $33), payout $29.70, profit <b>$18.60</b>. To keep $10 per order the item must be at least $18.87 on Etsy, $20.17 on eBay and $18.45 on Mercari.</p>
 
 <h2 id="by-price">Fees at common prices (free shipping, 7% sales tax)</h2>
 <p>Total platform fees on one order, computed with the same rules as the calculator. The percentage is of the item price. Sales tax matters because Etsy's processing fee and eBay's final value fee are both charged on the total including tax.</p>
-<table><thead><tr><th>Item price</th><th>Etsy</th><th>Etsy, order from an Offsite Ad (15%)</th><th>eBay (most categories)</th></tr></thead><tbody>
-<tr><td>$10</td><td>$1.42 (14.2%)</td><td>$2.92 (29.2%)</td><td>$1.86 (18.6%)</td></tr>
-<tr><td>$15</td><td>$1.91 (12.7%)</td><td>$4.16 (27.7%)</td><td>$2.58 (17.2%)</td></tr>
-<tr><td>$20</td><td>$2.39 (12.0%)</td><td>$5.39 (27.0%)</td><td>$3.31 (16.6%)</td></tr>
-<tr><td>$25</td><td>$2.88 (11.5%)</td><td>$6.63 (26.5%)</td><td>$4.04 (16.2%)</td></tr>
-<tr><td>$35</td><td>$3.85 (11.0%)</td><td>$9.10 (26.0%)</td><td>$5.49 (15.7%)</td></tr>
-<tr><td>$50</td><td>$5.30 (10.6%)</td><td>$12.80 (25.6%)</td><td>$7.68 (15.4%)</td></tr>
-<tr><td>$75</td><td>$7.73 (10.3%)</td><td>$18.98 (25.3%)</td><td>$11.31 (15.1%)</td></tr>
-<tr><td>$100</td><td>$10.16 (10.2%)</td><td>$25.16 (25.2%)</td><td>$14.95 (15.0%)</td></tr>
-<tr><td>$200</td><td>$19.87 (9.9%)</td><td>$49.87 (24.9%)</td><td>$29.50 (14.8%)</td></tr>
+<table><thead><tr><th>Item price</th><th>Etsy</th><th>Etsy, order from an Offsite Ad (15%)</th><th>eBay (most categories)</th><th>Mercari</th></tr></thead><tbody>
+<tr><td>$10</td><td>$1.42 (14.2%)</td><td>$2.92 (29.2%)</td><td>$1.86 (18.6%)</td><td>$1.00 (10.0%)</td></tr>
+<tr><td>$15</td><td>$1.91 (12.7%)</td><td>$4.16 (27.7%)</td><td>$2.58 (17.2%)</td><td>$1.50 (10.0%)</td></tr>
+<tr><td>$20</td><td>$2.39 (12.0%)</td><td>$5.39 (27.0%)</td><td>$3.31 (16.6%)</td><td>$2.00 (10.0%)</td></tr>
+<tr><td>$25</td><td>$2.88 (11.5%)</td><td>$6.63 (26.5%)</td><td>$4.04 (16.2%)</td><td>$2.50 (10.0%)</td></tr>
+<tr><td>$35</td><td>$3.85 (11.0%)</td><td>$9.10 (26.0%)</td><td>$5.49 (15.7%)</td><td>$3.50 (10.0%)</td></tr>
+<tr><td>$50</td><td>$5.30 (10.6%)</td><td>$12.80 (25.6%)</td><td>$7.68 (15.4%)</td><td>$5.00 (10.0%)</td></tr>
+<tr><td>$75</td><td>$7.73 (10.3%)</td><td>$18.98 (25.3%)</td><td>$11.31 (15.1%)</td><td>$7.50 (10.0%)</td></tr>
+<tr><td>$100</td><td>$10.16 (10.2%)</td><td>$25.16 (25.2%)</td><td>$14.95 (15.0%)</td><td>$10.00 (10.0%)</td></tr>
+<tr><td>$200</td><td>$19.87 (9.9%)</td><td>$49.87 (24.9%)</td><td>$29.50 (14.8%)</td><td>$20.00 (10.0%)</td></tr>
 </tbody></table>
-<p>Read it this way: on a $20 item Etsy keeps $2.39 and eBay $3.31; if that Etsy order came from an Offsite Ad, Etsy keeps $5.39. Fixed fees ($0.20 listing, $0.25 processing, eBay's $0.30-$0.40 per order) weigh more on cheap items, so the percentage drops as the price rises. Charging shipping adds fees on the shipping too: use the calculator for your own numbers.</p>
+<p>Read it this way: on a $20 item Etsy keeps $2.39 and eBay $3.31; if that Etsy order came from an Offsite Ad, Etsy keeps $5.39. Mercari takes a flat 10% ($2.00) at every price, because it has no fixed fee and does not charge on sales tax. Fixed fees ($0.20 listing, $0.25 processing, eBay's $0.30-$0.40 per order) weigh more on cheap items, so the percentage drops as the price rises. Charging shipping adds fees on the shipping too: use the calculator for your own numbers.</p>
 
 <h2 id="faq">FAQ</h2>
 <h3>How much does Etsy take from a sale in the US?</h3>
@@ -121,6 +122,8 @@ footer{padding:20px;font-size:.82rem;color:#5b6770}
 <p>For most categories: a final value fee of 13.6% of the total amount of the sale, which includes shipping, handling and sales tax, up to $7,500 per item and 2.35% above that, plus a per-order fee of $0.30 if the order total is $10 or less, $0.40 if it is more. There is no separate payment processing fee. Some categories have different rates; check the eBay fee page for yours.</p>
 <h3>What percentage of a sale do Etsy and eBay take?</h3>
 <p>With free shipping and 7% sales tax, Etsy takes about 12% of a $20 item ($2.39) and about 10% of a $100 item ($10.16); eBay takes about 17% ($3.31) and 15% ($14.95). If the Etsy order came from an Offsite Ad at 15%, Etsy takes about 27% of a $20 item ($5.39). Fixed per-order fees make the percentage higher on cheap items. See the <a href="#by-price">table of fees at common prices</a>.</p>
+<h3>How much does Mercari take from a sale in the US?</h3>
+<p>A selling fee of 10% of the item price plus the shipping the buyer pays, for listings created or updated from January 6, 2025. There is no separate payment processing fee and no fee on sales tax. Instant Pay costs $3 per cash-out, not per sale. On a $100 item with free shipping and 7% sales tax, Mercari takes $10.00, Etsy $10.16 and eBay $14.95.</p>
 <h3>Is Etsy or eBay cheaper for the same item?</h3>
 <p>Without Offsite Ads, Etsy usually takes less: on a $100 order with no shipping or tax, Etsy fees are $9.95 and eBay fees are $14.00. With an Offsite Ad at 15%, Etsy takes $24.95 on the same order. Store subscriptions, promoted listings, category rates and how often your sales come from ads change the answer, so run your own numbers.</p>
 <h3>How do I work out the minimum price for a profit target?</h3>
@@ -149,27 +152,29 @@ footer{padding:20px;font-size:.82rem;color:#5b6770}
   var ids=['price','shipping','taxPct','target','cogs','postage','packaging','offsiteRate','offsite'];
   function run(){
     var v={};ids.forEach(function(i){var e=el(i);v[i]=e.type==='checkbox'?e.checked:e.value});
-    var r=S.calc(v),E=r.etsy,B=r.ebay;
+    var r=S.calc(v),E=r.etsy,B=r.ebay,M=r.mercari;
     if(!(parseFloat(v.price)>0)){el('out').textContent='Type the item price of one order.';return}
-    function row(l,a,b,bold){return '<tr><td>'+l+'</td><td class="num">'+(bold?'<b>'+a+'</b>':a)+'</td><td class="num">'+(bold?'<b>'+b+'</b>':b)+'</td></tr>'}
+    function row(l,a,b,c,bold){function td(x){return '<td class="num">'+(bold?'<b>'+x+'</b>':x)+'</td>'}return '<tr><td>'+l+'</td>'+td(a)+td(b)+td(c)+'</tr>'}
     function pf(x){return '<span class="'+(x<0?'neg':'pos')+'">'+usd(x)+'</span>'}
-    var h='<table><thead><tr><th>One order</th><th class="num">Etsy US</th><th class="num">eBay US</th></tr></thead><tbody>';
-    h+=row('Listing fee',usd(E.fees.listing),'-');
-    h+=row('Transaction / final value fee',usd(E.fees.transaction),usd(B.fees.finalValue));
-    h+=row('Payment processing',usd(E.fees.processing),'included');
-    h+=row('Offsite Ads',v.offsite?usd(E.fees.offsite):'-','-');
-    h+=row('Per-order fee','-',usd(B.fees.perOrder));
-    h+=row('Total fees',usd(E.fees.total),usd(B.fees.total),true);
-    h+=row('Payout (item + shipping - fees)',usd(E.payout),usd(B.payout));
-    h+=row('Your costs',usd(r.costs),usd(r.costs));
-    h+='<tr><td><b>Profit you keep</b></td><td class="num">'+pf(E.profit)+'</td><td class="num">'+pf(B.profit)+'</td></tr>';
-    h+=row('Profit as % of item + shipping',(E.margin*100).toFixed(1)+'%',(B.margin*100).toFixed(1)+'%');
+    var h='<table><thead><tr><th>One order</th><th class="num">Etsy US</th><th class="num">eBay US</th><th class="num">Mercari US</th></tr></thead><tbody>';
+    h+=row('Listing fee',usd(E.fees.listing),'-','-');
+    h+=row('Transaction / final value / selling fee',usd(E.fees.transaction),usd(B.fees.finalValue),usd(M.fees.selling));
+    h+=row('Payment processing',usd(E.fees.processing),'included','none');
+    h+=row('Offsite Ads',v.offsite?usd(E.fees.offsite):'-','-','-');
+    h+=row('Per-order fee','-',usd(B.fees.perOrder),'-');
+    h+=row('Total fees',usd(E.fees.total),usd(B.fees.total),usd(M.fees.total),true);
+    h+=row('Payout (item + shipping - fees)',usd(E.payout),usd(B.payout),usd(M.payout));
+    h+=row('Your costs',usd(r.costs),usd(r.costs),usd(r.costs));
+    h+='<tr><td><b>Profit you keep</b></td><td class="num">'+pf(E.profit)+'</td><td class="num">'+pf(B.profit)+'</td><td class="num">'+pf(M.profit)+'</td></tr>';
+    h+=row('Profit as % of item + shipping',(E.margin*100).toFixed(1)+'%',(B.margin*100).toFixed(1)+'%',(M.margin*100).toFixed(1)+'%');
     function mp(x){return x===null?'not reachable':usd(x)}
-    h+=row('Minimum item price for '+usd(parseFloat(v.target)||0)+' profit',mp(E.minPrice),mp(B.minPrice),true);
+    h+=row('Minimum item price for '+usd(parseFloat(v.target)||0)+' profit',mp(E.minPrice),mp(B.minPrice),mp(M.minPrice),true);
     h+='</tbody></table>';
-    var d=E.profit-B.profit;
-    if(Math.abs(d)>=0.005)h+='<p>On this order you keep <b>'+usd(Math.abs(d))+' more on '+(d>0?'Etsy':'eBay')+'</b>.</p>';
-    if(E.profit<0||B.profit<0)h+='<p class="neg">At this price the order loses money on '+(E.profit<0&&B.profit<0?'both platforms':(E.profit<0?'Etsy':'eBay'))+'.</p>';
+    var P=[['Etsy',E.profit],['eBay',B.profit],['Mercari',M.profit]].sort(function(a,b){return b[1]-a[1]});
+    if(P[0][1]<=0);else if(P[0][1]-P[1][1]>=0.005)h+='<p>On this order you keep the most on <b>'+P[0][0]+'</b>: '+usd(P[0][1]-P[1][1])+' more than on '+P[1][0]+'.</p>';
+    else if(P[0][1]-P[2][1]>=0.005)h+='<p>On this order '+P[0][0]+' and '+P[1][0]+' leave you the same profit, '+usd(P[0][1]-P[2][1])+' more than '+P[2][0]+'.</p>';
+    var L=P.filter(function(x){return x[1]<0}).map(function(x){return x[0]});
+    if(L.length)h+='<p class="neg">At this price the order loses money on '+(L.length===3?'all three platforms':L.join(' and '))+'.</p>';
     el('out').innerHTML=h;
   }
   ids.forEach(function(i){el(i).addEventListener('input',run);el(i).addEventListener('change',run)});
@@ -183,12 +188,12 @@ footer{padding:20px;font-size:.82rem;color:#5b6770}
     var w={};for(var k in v)w[k]=v[k];w.postage=String(p1);
     var a=S.calc(v),b=S.calc(w);
     function mp(x){return x===null?'not reachable':usd(x)}
-    function row(l,x,y){return '<tr><td>'+l+'</td><td class="num">'+x+'</td><td class="num">'+y+'</td></tr>'}
-    var h='<table><thead><tr><th>Postage '+usd(p0)+' now, '+usd(p1)+' after</th><th class="num">Etsy US</th><th class="num">eBay US</th></tr></thead><tbody>';
-    h+=row('Profit at your price now',usd(a.etsy.profit),usd(a.ebay.profit));
-    h+=row('Profit at your price after',usd(b.etsy.profit),usd(b.ebay.profit));
-    h+=row('Minimum price now',mp(a.etsy.minPrice),mp(a.ebay.minPrice));
-    h+=row('<b>Minimum price after</b>','<b>'+mp(b.etsy.minPrice)+'</b>','<b>'+mp(b.ebay.minPrice)+'</b>');
+    function row(l,x,y,z){return '<tr><td>'+l+'</td><td class="num">'+x+'</td><td class="num">'+y+'</td><td class="num">'+z+'</td></tr>'}
+    var h='<table><thead><tr><th>Postage '+usd(p0)+' now, '+usd(p1)+' after</th><th class="num">Etsy US</th><th class="num">eBay US</th><th class="num">Mercari US</th></tr></thead><tbody>';
+    h+=row('Profit at your price now',usd(a.etsy.profit),usd(a.ebay.profit),usd(a.mercari.profit));
+    h+=row('Profit at your price after',usd(b.etsy.profit),usd(b.ebay.profit),usd(b.mercari.profit));
+    h+=row('Minimum price now',mp(a.etsy.minPrice),mp(a.ebay.minPrice),mp(a.mercari.minPrice));
+    h+=row('<b>Minimum price after</b>','<b>'+mp(b.etsy.minPrice)+'</b>','<b>'+mp(b.ebay.minPrice)+'</b>','<b>'+mp(b.mercari.minPrice)+'</b>');
     h+='</tbody></table>';
     o.innerHTML=h;
   }

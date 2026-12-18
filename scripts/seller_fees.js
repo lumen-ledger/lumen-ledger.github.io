@@ -1,9 +1,11 @@
 /* Etsy US vs eBay US fee and profit per order. Rates read on official help pages 2026-12-12 (Offsite Ads re-read 2026-12-17, help.etsy.com 360000338367):
-   Etsy help.etsy.com 115014483627 / 115015628847; eBay ebay.com/help id=4822 (most categories). */
+   Etsy help.etsy.com 115014483627 / 115015628847; eBay ebay.com/help id=4822 (most categories).
+   Mercari US: mercari.com/us/help_center/article/169 (updated 10/23/2026, read 2026-12-18): 10% of item price + buyer-paid shipping, no processing fee, not on sales tax. */
 (function (root) {
   var R = {
     etsy: { listing: 0.20, transaction: 0.065, procPct: 0.03, procFixed: 0.25, offsiteCap: 100 },
-    ebay: { fvf: 0.136, cap: 7500, above: 0.0235, perOrderLow: 0.30, perOrderHigh: 0.40, threshold: 10 }
+    ebay: { fvf: 0.136, cap: 7500, above: 0.0235, perOrderLow: 0.30, perOrderHigh: 0.40, threshold: 10 },
+    mercari: { selling: 0.10 }
   };
   function num(v) { var x = parseFloat(String(v == null ? '' : v).replace(/[$,\s]/g, '')); return isFinite(x) && x > 0 ? x : 0; }
   function r2(x) { return Math.round(x * 100) / 100; }
@@ -27,8 +29,13 @@
     f.total = f.finalValue + f.perOrder;
     return f;
   }
+  function mercari(p, s) {
+    var f = { selling: R.mercari.selling * (p + s) };
+    f.total = f.selling;
+    return f;
+  }
   function one(which, p, s, t, costs, ads, oar) {
-    var f = which === 'etsy' ? etsy(p, s, t, ads, oar) : ebay(p, s, t);
+    var f = which === 'etsy' ? etsy(p, s, t, ads, oar) : which === 'mercari' ? mercari(p, s) : ebay(p, s, t);
     var payout = p + s - f.total;
     var profit = payout - costs;
     return { fees: f, payout: payout, profit: profit, margin: p + s > 0 ? profit / (p + s) : 0 };
@@ -52,7 +59,7 @@
     var ads = !!inp.offsite, oar = inp.offsiteRate === '12' ? 0.12 : 0.15;
     var target = num(inp.target);
     var out = { costs: costs, tax: (p + s) * t };
-    ['etsy', 'ebay'].forEach(function (w) {
+    ['etsy', 'ebay', 'mercari'].forEach(function (w) {
       var o = one(w, p, s, t, costs, ads && w === 'etsy', oar);
       o.minPrice = minPrice(w, s, t, costs, ads && w === 'etsy', oar, target);
       out[w] = o;
