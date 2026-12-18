@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Irregular income calculator: how much to pay yourself each month (2027)</title>
+<meta name="description" content="Enter your last 12 months of freelance or commission profit. See a steady monthly paycheck by 3 methods, the tax to set aside (self-employment tax with the 2027 wage base of $192,000 plus your income tax rate), and how your buffer would have moved through your own year.">
+<link rel="canonical" href="https://lumen-ledger.github.io/irregular-income-budget-calculator/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Lumen &amp; Ledger">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Irregular income calculator: how much to pay yourself each month (2027)">
+<meta property="og:description" content="Enter your last 12 months of freelance or commission profit. See a steady monthly paycheck by 3 methods, the tax to set aside (self-employment tax with the 2027 wage base of $192,000 plus your income tax rate), and how your buffer would have moved through your own year.">
+<meta property="og:url" content="https://lumen-ledger.github.io/irregular-income-budget-calculator/">
+<meta name="twitter:card" content="summary">
+<style>
+:root{--navy:#0F2A3D;--sun:#F2B33D;--paper:#F7F5EF;--line:#d9d4c7;--warn:#C2452D}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--paper);color:var(--navy)}
+header{background:var(--navy);color:#fff;padding:32px 20px}
+.wrap{max-width:760px;margin:0 auto}
+header h1{margin:0;font-size:1.7rem}
+header p{margin:8px 0 0;color:#d6dde2}
+nav{font-size:.9rem;margin-bottom:10px}nav a{color:var(--sun)}
+main{padding:24px 20px}
+h2{font-size:1.15rem;margin:28px 0 6px}
+ul,ol{padding-left:20px}
+table{border-collapse:collapse;width:100%;font-size:.93rem;margin:10px 0}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#ece8dc}
+.note{border-left:4px solid var(--warn);background:#fff;padding:10px 14px;font-size:.93rem}
+.box{border:1px solid var(--line);background:#fff;padding:14px 16px}
+.box label{display:block;font-size:.9rem;margin-top:8px}
+.box input,.box select{width:100%;max-width:300px;padding:6px;font:inherit}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+.out{font-size:1.02rem;margin-top:12px}
+.late{color:#C2452D}
+footer{padding:20px;font-size:.82rem;color:#5b6770}
+h3{font-size:1rem;margin:18px 0 4px}
+td.num,th.num{text-align:right;white-space:nowrap}
+</style>
+<style>.grid3{display:grid;grid-template-columns:repeat(4,1fr);gap:4px 10px}@media(max-width:600px){.grid3{grid-template-columns:1fr 1fr}}.box .grid3 input{max-width:130px}.ok{color:#2c6e49}</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I pay myself a salary with irregular income?", "acceptedAnswer": {"@type": "Answer", "text": "Send all income to one holding account, move a share aside for taxes every time money comes in, and pay yourself the same amount each month. The amount comes from a low month, not an average one; what is left over in good months stays in the account as a buffer for bad months. The calculator on this page works out that amount from your own last 12 months."}}, {"@type": "Question", "name": "Which months should I base my budget on?", "acceptedAnswer": {"@type": "Answer", "text": "The lowest month is the safest and grows the buffer fastest. The average of your 3 lowest months is a middle ground: it covers a typical slow month and leaves the worst ones to the buffer. The average month only works if you already hold a full buffer, because it leaves nothing to rebuild it."}}, {"@type": "Question", "name": "How much should I set aside for taxes as a freelancer?", "acceptedAnswer": {"@type": "Answer", "text": "Self-employment tax is 15.3% (12.4% Social Security plus 2.9% Medicare) on 92.35% of your net profit, about 14.1% of profit, with the Social Security part stopping at the wage base ($192,000 for 2027, reduced by any W-2 wages). Income tax comes on top and depends on your whole return, so this page asks you for a rate instead of guessing it. Additional Medicare Tax (0.9% above the IRS thresholds) and state tax are not included."}}, {"@type": "Question", "name": "How big should my buffer be?", "acceptedAnswer": {"@type": "Answer", "text": "There is no official number. The calculator replays your last 12 months with the paycheck you chose and shows the smallest starting buffer that would never have gone below zero. That is a floor based on your own history, not a forecast; a margin of one or more extra paychecks on top covers a year worse than the last one."}}, {"@type": "Question", "name": "Do I have to pay estimated taxes?", "acceptedAnswer": {"@type": "Answer", "text": "Generally yes, if you expect to owe $1,000 or more when you file. For 2027 income the IRS payment dates are April 15, June 15 and September 15, 2027, and January 18, 2028 (January 15, 2028 is a Saturday and January 17 is Martin Luther King Jr. Day; a due date on a weekend or legal holiday moves to the next business day). Check the IRS estimated tax pages for your case."}}, {"@type": "Question", "name": "When is the last 2026 estimated tax payment due?", "acceptedAnswer": {"@type": "Answer", "text": "January 15, 2027 for the fourth 2026 installment (IRS Form 1040-ES 2026 and IRS estimated tax FAQ, checked December 17, 2026). You can skip it if you file your 2026 return and pay the full balance by February 1, 2027 (January 31 falls on a Sunday). A mailed payment counts as on time if postmarked by the due date. General information, not tax advice."}}]}
+</script>
+</head>
+<body>
+<header><div class="wrap">
+  <nav><a href="../">Lumen &amp; Ledger</a> · <a href="#calc">Calculator</a> · <a href="#how">How it works</a> · <a href="#tax">Tax set-aside</a> · <a href="#faq">FAQ</a> · <a href="#sources">Sources</a></nav>
+  <h1>Irregular income: how much to pay yourself each month</h1>
+  <p>For freelancers, gig workers, online sellers and commission earners in the US. Enter what you actually earned in the last 12 months; get a steady monthly paycheck, the tax to set aside, and a test of that paycheck against your own year.</p>
+</div></header>
+<main class="wrap">
+<p class="note">In short: base your paycheck on a <b>low</b> month, set aside tax on <b>every</b> payment (self-employment tax is about 14.1% of profit, plus your income tax), and let good months fill a buffer. General information, not tax or financial advice; IRS figures checked on irs.gov 2026-12-12.</p>
+
+<h2 id="calc">Calculator</h2>
+<div class="box">
+<p style="margin:0 0 6px"><b>1. Monthly profit</b> (income minus business expenses, before tax). Leave a month blank if you have no data; at least 3 months needed. The example is made up: replace it.</p>
+<div class="grid3">
+<label>Jan 2026<input class="mo" type="text" inputmode="decimal" value="3000"></label>
+<label>Feb 2026<input class="mo" type="text" inputmode="decimal" value="4500"></label>
+<label>Mar 2026<input class="mo" type="text" inputmode="decimal" value="6000"></label>
+<label>Apr 2026<input class="mo" type="text" inputmode="decimal" value="2500"></label>
+<label>May 2026<input class="mo" type="text" inputmode="decimal" value="5200"></label>
+<label>Jun 2026<input class="mo" type="text" inputmode="decimal" value="4800"></label>
+<label>Jul 2026<input class="mo" type="text" inputmode="decimal" value="7000"></label>
+<label>Aug 2026<input class="mo" type="text" inputmode="decimal" value="3500"></label>
+<label>Sep 2026<input class="mo" type="text" inputmode="decimal" value="4000"></label>
+<label>Oct 2026<input class="mo" type="text" inputmode="decimal" value="6500"></label>
+<label>Nov 2026<input class="mo" type="text" inputmode="decimal" value="3800"></label>
+<label>Dec 2026<input class="mo" type="text" inputmode="decimal" value="4200"></label>
+</div>
+<p style="margin:14px 0 0"><b>2. Your situation</b></p>
+<div class="grid">
+<label>Income tax rate to set aside (%)<input id="rate" type="number" min="0" max="60" step="0.5" inputmode="decimal" value="12"></label>
+<label>W-2 wages this year, if any ($)<input id="w2" type="text" inputmode="decimal" value="0"></label>
+<label>Buffer you have today ($)<input id="buffer" type="text" inputmode="decimal" value="0"></label>
+<label>Round the paycheck down to<select id="step"><option value="1">$1</option><option value="10">$10</option><option value="50" selected>$50</option><option value="100">$100</option></select></label>
+</div>
+<div class="out" id="out" aria-live="polite"></div>
+</div>
+<p>Nothing you type leaves your browser.</p>
+
+<p class="box" style="margin-top:14px"><b>Spreadsheet version:</b> the <a href="https://lumenledger.gumroad.com/l/irregular-income-budget-2027">Irregular Income Budget 2027</a> ($7, Excel / Google Sheets / LibreOffice) starts from the same 12-month history, then tracks 2027 month by month: tax set-aside to date, buffer, a "raise / hold / cut" signal, a budget of essentials vs flexible spending, and the four estimated tax dates.</p>
+
+<h2 id="how">How it works</h2>
+<ol>
+<li><b>Annual profit</b> = the months you entered, scaled to 12 (6 months entered = sum x 2).</li>
+<li><b>Tax set-aside rate</b> = self-employment tax on that annual profit, divided by the profit, plus the income tax rate you enter. The same rate is set aside every month; a loss month gives some of it back.</li>
+<li><b>Paycheck</b> = the base month x (1 - set-aside rate), rounded down. Three bases: your lowest month, the average of your 3 lowest months, your average month.</li>
+<li><b>Replay</b>: starting from the buffer you have today, each month adds profit, minus the set-aside, minus the paycheck. The table shows the lowest point and the starting buffer that would have kept it at zero or above. Your next 12 months will not repeat the last 12: treat this as a stress test, not a forecast.</li>
+</ol>
+
+<h2 id="tax">Self-employment tax in the set-aside</h2>
+<table><thead><tr><th>Item</th><th>Rule used</th></tr></thead><tbody>
+<tr><td>Earnings subject to SE tax</td><td>92.35% of net profit (IRS Topic 554)</td></tr>
+<tr><td>Social Security part</td><td>12.4%, only up to the wage base: <b>$192,000 for 2027</b> (IRS Topic 751), minus your W-2 wages</td></tr>
+<tr><td>Medicare part</td><td>2.9% on all of it</td></tr>
+<tr><td>Under $400</td><td>No SE tax if net earnings from self-employment are less than $400</td></tr>
+<tr><td>Not included</td><td>Additional Medicare Tax (0.9% above the IRS thresholds), the deduction for half of SE tax, income tax brackets, state and local tax. Enter your own income tax rate; your last return or a tax professional can tell you a realistic one.</td></tr>
+</tbody></table>
+<p>Example: $55,000 profit and no W-2 wages: 55,000 x 92.35% x 15.3% = $7,771.25 SE tax, 14.1% of profit. With a 12% income tax rate the set-aside is 26.1% of each month's profit.</p>
+
+<h2 id="faq">FAQ</h2>
+<h3>How do I pay myself a salary with irregular income?</h3>
+<p>Send all income to one holding account, move a share aside for taxes every time money comes in, and pay yourself the same amount each month. The amount comes from a low month, not an average one; what is left over in good months stays in the account as a buffer for bad months. The calculator on this page works out that amount from your own last 12 months.</p>
+<h3>Which months should I base my budget on?</h3>
+<p>The lowest month is the safest and grows the buffer fastest. The average of your 3 lowest months is a middle ground: it covers a typical slow month and leaves the worst ones to the buffer. The average month only works if you already hold a full buffer, because it leaves nothing to rebuild it.</p>
+<h3>How much should I set aside for taxes as a freelancer?</h3>
+<p>Self-employment tax is 15.3% (12.4% Social Security plus 2.9% Medicare) on 92.35% of your net profit, about 14.1% of profit, with the Social Security part stopping at the wage base ($192,000 for 2027, reduced by any W-2 wages). Income tax comes on top and depends on your whole return, so this page asks you for a rate instead of guessing it. Additional Medicare Tax (0.9% above the IRS thresholds) and state tax are not included.</p>
+<h3>How big should my buffer be?</h3>
+<p>There is no official number. The calculator replays your last 12 months with the paycheck you chose and shows the smallest starting buffer that would never have gone below zero. That is a floor based on your own history, not a forecast; a margin of one or more extra paychecks on top covers a year worse than the last one.</p>
+<h3>Do I have to pay estimated taxes?</h3>
+<p>Generally yes, if you expect to owe $1,000 or more when you file. For 2027 income the IRS payment dates are April 15, June 15 and September 15, 2027, and January 18, 2028 (January 15, 2028 is a Saturday and January 17 is Martin Luther King Jr. Day; a due date on a weekend or legal holiday moves to the next business day). Check the IRS estimated tax pages for your case.</p>
+
+<h3>When is the last 2026 estimated tax payment due?</h3>
+<p>January 15, 2027 for the fourth 2026 installment (IRS Form 1040-ES 2026 and IRS estimated tax FAQ, checked December 17, 2026). You can skip it if you file your 2026 return and pay the full balance by February 1, 2027 (January 31 falls on a Sunday). A mailed payment counts as on time if postmarked by the due date. General information, not tax advice.</p>
+
+<h2 id="related">Related</h2>
+<ul>
+<li><a href="../debt-snowball-vs-avalanche/">Debt snowball vs avalanche calculator</a></li>
+<li><a href="../tax-forms-arrival-dates-2027/">When will my tax forms arrive? W-2 and 1099 dates 2027</a></li>
+<li><a href="https://lumenledger.gumroad.com/l/irregular-income-budget-2027">Irregular Income Budget 2027</a> (spreadsheet, $7)</li>
+<li><a href="https://lumenledger.gumroad.com/l/online-seller-profit-tracker">Online Seller Profit &amp; 1099-K Tracker</a> (spreadsheet, for Etsy and eBay sellers)</li>
+</ul>
+
+<h2 id="sources">Sources</h2>
+<ul>
+<li>IRS, <a href="https://www.irs.gov/taxtopics/tc751" rel="noopener">Topic no. 751, Social Security and Medicare withholding rates</a>, updated 2026-12-09: "For earnings in 2027, this base limit is $192,000." Read 2026-12-12.</li>
+<li>IRS, <a href="https://www.irs.gov/taxtopics/tc554" rel="noopener">Topic no. 554, Self-employment tax</a>: 92.35% of net earnings; Medicare part on all net earnings. Read 2026-12-12.</li>
+<li>IRS, <a href="https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes" rel="noopener">Self-employment tax (Social Security and Medicare taxes)</a>: 15.3% = 12.4% + 2.9%; $400 rule; Additional Medicare Tax. Read 2026-12-12.</li>
+<li>IRS, <a href="https://www.irs.gov/businesses/small-businesses-self-employed/estimated-taxes" rel="noopener">Estimated taxes</a> and <a href="https://www.irs.gov/faqs/estimated-tax/individuals/individuals-2" rel="noopener">estimated tax FAQ</a>: $1,000 rule, payment periods, due dates moved off weekends and legal holidays. Read 2026-12-12.</li>
+</ul>
+<p class="note">General information, not tax or financial advice. The calculator estimates a set-aside, not the tax you will owe; if anything here disagrees with irs.gov, follow irs.gov.</p>
+</main>
+<footer class="wrap">© 2026 Lumen &amp; Ledger · Text CC BY 4.0 · <a href="../">Tools</a> · <a href="../about/">About</a> · <a href="../privacy/">Privacy</a> · Contact: lumenledger.tools@proton.me</footer>
+<script src="../scripts/irregular_income.js"></script>
+<script>
+(function(){
+  var I=window.IrregularIncome;function el(id){return document.getElementById(id)}
+  var mos=[].slice.call(document.querySelectorAll('input.mo'));
+  var M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  function n(v){var x=parseFloat(String(v).replace(/[$,\s]/g,''));return isFinite(x)?x:null}
+  function usd(x){return (x<0?'-$':'$')+Math.abs(Math.round(x)).toLocaleString('en-US')}
+  var names={lowest:'Lowest month',low3:'Average of 3 lowest',average:'Average month'};
+  function run(){
+    var vals=mos.map(function(i){return i.value});
+    var labels=[];vals.forEach(function(v,i){if(n(v)!==null)labels.push(M[i])});
+    var p=I.plan(vals,el('rate').value,el('w2').value,el('buffer').value,el('step').value);
+    if(!p){el('out').textContent='Enter at least 3 months.';return}
+    var h='<p>Annual profit '+usd(p.annual)+' ('+p.n+' months entered). SE tax '+usd(p.se)+' = '+(p.seRate*100).toFixed(1)+'% of profit; set aside <b>'+(p.setRate*100).toFixed(1)+'%</b> of every month\'s profit.</p>';
+    h+='<table><thead><tr><th>Paycheck based on</th><th class="num">Base month</th><th class="num">Monthly paycheck</th><th class="num">Lowest buffer in replay</th><th class="num">Starting buffer needed</th></tr></thead><tbody>';
+    ['lowest','low3','average'].forEach(function(k){var x=p.methods[k];
+      var low=x.low<0?'<span class="late">'+usd(x.low)+' ('+labels[x.lowAt-1]+')</span>':'<span class="ok">'+usd(x.low)+'</span>';
+      h+='<tr><td>'+names[k]+'</td><td class="num">'+usd(x.base)+'</td><td class="num"><b>'+usd(x.pay)+'</b></td><td class="num">'+low+'</td><td class="num">'+usd(x.need)+'</td></tr>'});
+    h+='</tbody></table>';
+    var a=p.methods.low3,b0=Math.max(0,n(el('buffer').value)||0);
+    h+='<p>With the middle option you pay yourself <b>'+usd(a.pay)+'</b> a month; '+(a.low<0?'starting with '+usd(b0)+' your buffer would have dropped below zero, so start with at least '+usd(a.need)+' or choose a lower paycheck.':'your buffer would never have gone below zero and would end the period at '+usd(a.end)+'.')+'</p>';
+    if(p.methods.lowest.pay<=0)h+='<p class="late">Your lowest month is zero or a loss: the lowest-month method gives no paycheck. Use the 3-lowest average and a buffer.</p>';
+    el('out').innerHTML=h;
+  }
+  mos.concat([el('rate'),el('w2'),el('buffer'),el('step')]).forEach(function(i){i.addEventListener('input',run);i.addEventListener('change',run)});
+  run();
+})();
+</script>
+</body>
+</html>
