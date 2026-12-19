@@ -82,6 +82,8 @@
       var c = w === 'poshmark' ? poshCosts : costs;
       var o = one(w, p, s, t, c, ads && w === 'etsy', oar);
       o.minPrice = minPrice(w, s, t, c, ads && w === 'etsy', oar, target);
+      // sourcing: most you can pay for the item at this sale price and still keep the target profit
+      o.maxBuy = Math.floor((o.profit + num(inp.cogs) - target) * 100 + 1e-6) / 100;
       out[w] = o;
     });
     return out;
