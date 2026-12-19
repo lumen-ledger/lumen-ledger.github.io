@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wedding cost per guest calculator: how many guests can you afford?</title>
+<meta name="description" content="Split your wedding costs into fixed and per-guest, see the total, the cost per guest and what 10 fewer guests save, the largest guest list your budget fits and how much to save each month. Compare with The Knot's 2025 average ($292 per guest, 117 guests). Free, in your browser.">
+<link rel="canonical" href="https://lumen-ledger.github.io/wedding-cost-per-guest-calculator/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Lumen &amp; Ledger">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Wedding cost per guest calculator: how many guests can you afford?">
+<meta property="og:description" content="Split your wedding costs into fixed and per-guest, see the total, the cost per guest and what 10 fewer guests save, the largest guest list your budget fits and how much to save each month. Compare with The Knot's 2025 average ($292 per guest, 117 guests). Free, in your browser.">
+<meta property="og:url" content="https://lumen-ledger.github.io/wedding-cost-per-guest-calculator/">
+<meta name="twitter:card" content="summary">
+<style>
+:root{--navy:#0F2A3D;--sun:#F2B33D;--paper:#F7F5EF;--line:#d9d4c7;--warn:#C2452D}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--paper);color:var(--navy)}
+header{background:var(--navy);color:#fff;padding:32px 20px}
+.wrap{max-width:760px;margin:0 auto}
+header h1{margin:0;font-size:1.7rem}
+header p{margin:8px 0 0;color:#d6dde2}
+nav{font-size:.9rem;margin-bottom:10px}nav a{color:var(--sun)}
+main{padding:24px 20px}
+h2{font-size:1.15rem;margin:28px 0 6px}
+ul,ol{padding-left:20px}
+table{border-collapse:collapse;width:100%;font-size:.93rem;margin:10px 0}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#ece8dc}
+.note{border-left:4px solid var(--warn);background:#fff;padding:10px 14px;font-size:.93rem}
+.box{border:1px solid var(--line);background:#fff;padding:14px 16px}
+.box label{display:block;font-size:.9rem;margin-top:8px}
+.box input,.box select{width:100%;max-width:300px;padding:6px;font:inherit}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+.out{font-size:1.02rem;margin-top:12px}
+.late{color:#C2452D}
+footer{padding:20px;font-size:.82rem;color:#5b6770}
+h3{font-size:1rem;margin:18px 0 4px}
+td.num,th.num{text-align:right;white-space:nowrap}
+</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the average wedding cost per guest?", "acceptedAnswer": {"@type": "Answer", "text": "The Knot 2026 Real Weddings Study (10,474 US couples married in 2025, self-reported, published 2026-02-18) reports an average of $292 per guest, with an average total cost of $34,000 and an average of 117 guests. It is total spend divided by guests, not catering alone, and averages hide large differences by city and style."}}, {"@type": "Question", "name": "How do I calculate my wedding cost per guest?", "acceptedAnswer": {"@type": "Answer", "text": "Add the fixed costs (venue hire, photographer, attire, music and anything that does not change with the head count) to the per-guest costs multiplied by the number of guests, add a contingency, then divide by the number of guests. Example: $16,800 fixed + $121 per guest x 100 guests = $28,900, plus 5% contingency = $30,345, which is $303.45 per guest."}}, {"@type": "Question", "name": "How much do I save by cutting 10 guests?", "acceptedAnswer": {"@type": "Answer", "text": "Only the per-guest costs go away: 10 x the per-guest amount, plus the contingency on it. With $121 per guest and 5% contingency, 10 fewer guests save $1,270.50. Fixed costs stay the same, so the cost per guest goes up when the list gets shorter (from $303.45 at 100 guests to $347.55 at 80 in the example)."}}, {"@type": "Question", "name": "How many guests can I afford with my budget?", "acceptedAnswer": {"@type": "Answer", "text": "Divide the budget by 1 plus the contingency rate, subtract the fixed costs, then divide by the per-guest cost and round down. With a $30,000 budget, 5% contingency, $16,800 fixed and $121 per guest: 30,000 / 1.05 = 28,571.43; minus 16,800 = 11,771.43; divided by 121 = 97 guests."}}]}
+</script>
+</head>
+<body>
+<header><div class="wrap">
+  <nav><a href="../">Lumen &amp; Ledger</a> · <a href="#calculator">Calculator</a> · <a href="#guests">Guest count table</a> · <a href="#afford">How many guests</a> · <a href="#saving">Monthly saving</a> · <a href="#faq">FAQ</a> · <a href="#sources">Sources</a></nav>
+  <h1>Wedding cost per guest calculator</h1>
+  <p>Just engaged? Split your costs into the ones that grow with the guest list and the ones that do not, and see the total, the cost per guest, what each cut saves and how much to put aside every month until the date.</p>
+</div></header>
+<main class="wrap">
+<p class="note">The prefilled amounts are a made-up example, not averages: replace them with your quotes. Prices vary a lot by city, season and day of the week. Nothing you type leaves your browser.</p>
+
+<h2 id="calculator">Calculator: total and cost per guest</h2>
+<div class="box">
+<h3>Fixed costs (do not change with the head count)</h3>
+<div class="grid">
+<label>Venue hire (room/site fee only) ($)<input id="venue" type="number" min="0" step="1" inputmode="decimal" value="6000"></label>
+<label>Photography &amp; video ($)<input id="photo" type="number" min="0" step="1" inputmode="decimal" value="3400"></label>
+<label>Attire &amp; beauty ($)<input id="attire" type="number" min="0" step="1" inputmode="decimal" value="2500"></label>
+<label>Flowers &amp; decor ($)<input id="flowers" type="number" min="0" step="1" inputmode="decimal" value="2400"></label>
+<label>Music &amp; entertainment ($)<input id="music" type="number" min="0" step="1" inputmode="decimal" value="1600"></label>
+<label>Officiant &amp; license ($)<input id="officiant" type="number" min="0" step="1" inputmode="decimal" value="300"></label>
+<label>Transportation ($)<input id="transport" type="number" min="0" step="1" inputmode="decimal" value="600"></label>
+<label>Other fixed costs ($)<input id="otherF" type="number" min="0" step="1" inputmode="decimal" value="0"></label>
+</div>
+<h3>Per-guest costs</h3>
+<div class="grid">
+<label>Food per person (catering) ($)<input id="food" type="number" min="0" step="1" inputmode="decimal" value="75"></label>
+<label>Bar per person ($)<input id="bar" type="number" min="0" step="1" inputmode="decimal" value="20"></label>
+<label>Cake &amp; desserts per person ($)<input id="cake" type="number" min="0" step="1" inputmode="decimal" value="6"></label>
+<label>Rentals per person (chairs, linens, tableware) ($)<input id="rent" type="number" min="0" step="1" inputmode="decimal" value="12"></label>
+<label>Invitations, favors &amp; stationery per guest ($)<input id="paper" type="number" min="0" step="1" inputmode="decimal" value="8"></label>
+<label>Number of guests<input id="guests" type="number" min="1" step="1" inputmode="numeric" value="100"></label>
+<label>Contingency (% on top)<input id="pct" type="number" min="0" max="50" step="1" inputmode="numeric" value="5"></label>
+</div>
+<div class="out" id="planOut" aria-live="polite"></div>
+</div>
+
+<h2 id="guests">Total and cost per guest by head count</h2>
+<p>Example prefilled above: $16,800 of fixed costs, $121 per guest, 5% contingency. More guests raise the total but lower the cost per guest, because the fixed costs are spread over more people. The table below redraws itself around your guest count when you change the numbers.</p>
+<div id="tableOut"><table><thead><tr><th>Guests</th><th class="num">Total</th><th class="num">Per guest</th></tr></thead><tbody><tr><td>60</td><td class="num">$25,263.00</td><td class="num">$421.05</td></tr><tr><td>80</td><td class="num">$27,804.00</td><td class="num">$347.55</td></tr><tr><td>100</td><td class="num">$30,345.00</td><td class="num">$303.45</td></tr><tr><td>117</td><td class="num">$32,504.85</td><td class="num">$277.82</td></tr><tr><td>120</td><td class="num">$32,886.00</td><td class="num">$274.05</td></tr><tr><td>150</td><td class="num">$36,697.50</td><td class="num">$244.65</td></tr><tr><td>200</td><td class="num">$43,050.00</td><td class="num">$215.25</td></tr></tbody></table></div>
+<p>For comparison: The Knot reports an average of <b>$292 per guest</b>, <b>117 guests</b> and <b>$34,000</b> in total for US weddings in 2025 (self-reported by 10,474 couples; see <a href="#sources">Sources</a>). An average is not a target: $292 per guest can be a 60-guest wedding with expensive fixed costs or a 200-guest one with a simple menu.</p>
+
+<h2 id="afford">How many guests can your budget fit?</h2>
+<div class="box">
+<label>Total budget, contingency included ($)<input id="budget" type="number" min="0" step="100" inputmode="decimal" value="30000"></label>
+<div class="out" id="affordOut" aria-live="polite"></div>
+</div>
+<p>Uses the fixed costs, per-guest costs and contingency from the calculator. Formula: (budget ÷ (1 + contingency) − fixed costs) ÷ per-guest cost, rounded down.</p>
+
+<h2 id="saving">How much to save each month</h2>
+<div class="box">
+<div class="grid">
+<label>Wedding date<input id="wdate" type="date" value="2027-10-09"></label>
+<label>Already set aside ($)<input id="saved" type="number" min="0" step="100" inputmode="decimal" value="5000"></label>
+<label>Money promised by family, still to receive ($)<input id="family" type="number" min="0" step="100" inputmode="decimal" value="0"></label>
+</div>
+<div class="out" id="saveOut" aria-live="polite"></div>
+</div>
+<p>Counts the months from the current one up to the month before the wedding, so the money is ready for the final balances (vendors often ask for them in the last weeks; check each contract). Uses the total from the calculator.</p>
+<p class="box" style="margin-top:14px"><b>Spreadsheet version:</b> the <a href="https://lumenledger.gumroad.com/l/wedding-budget-planner">Wedding Budget Planner</a> ($7, Excel / Google Sheets / LibreOffice) uses the same per-guest logic and adds a 25-category budget split, a vendor deposit and balance log with due dates, a month-by-month cash plan that flags months where payments arrive before the money, and a guest list whose RSVPs feed the head count.</p>
+
+<h2 id="faq">FAQ</h2>
+<h3>What is the average wedding cost per guest?</h3>
+<p>The Knot 2026 Real Weddings Study (10,474 US couples married in 2025, self-reported, published 2026-02-18) reports an average of $292 per guest, with an average total cost of $34,000 and an average of 117 guests. It is total spend divided by guests, not catering alone, and averages hide large differences by city and style.</p>
+<h3>How do I calculate my wedding cost per guest?</h3>
+<p>Add the fixed costs (venue hire, photographer, attire, music and anything that does not change with the head count) to the per-guest costs multiplied by the number of guests, add a contingency, then divide by the number of guests. Example: $16,800 fixed + $121 per guest × 100 guests = $28,900, plus 5% contingency = $30,345, which is $303.45 per guest.</p>
+<h3>How much do I save by cutting 10 guests?</h3>
+<p>Only the per-guest costs go away: 10 × the per-guest amount, plus the contingency on it. With $121 per guest and 5% contingency, 10 fewer guests save $1,270.50. Fixed costs stay the same, so the cost per guest goes up when the list gets shorter (from $303.45 at 100 guests to $347.55 at 80 in the example).</p>
+<h3>How many guests can I afford with my budget?</h3>
+<p>Divide the budget by 1 plus the contingency rate, subtract the fixed costs, then divide by the per-guest cost and round down. With a $30,000 budget, 5% contingency, $16,800 fixed and $121 per guest: 30,000 / 1.05 = 28,571.43; minus 16,800 = 11,771.43; divided by 121 = 97 guests.</p>
+
+<h2 id="related">Related</h2>
+<ul>
+<li><a href="../us-federal-holidays-2027-pto-planner/">US federal holidays 2027: PTO planner</a> (plan the days off for the wedding and honeymoon)</li>
+<li><a href="../debt-snowball-vs-avalanche/">Debt snowball vs avalanche calculator</a></li>
+<li><a href="https://lumenledger.gumroad.com/l/wedding-budget-planner">Wedding Budget Planner</a> (spreadsheet, $7)</li>
+<li><a href="https://lumenledger.gumroad.com/l/sinking-funds-tracker">Sinking Funds Tracker</a> (spreadsheet: save for several goals at once)</li>
+</ul>
+
+<h2 id="sources">Sources (read 2026-12-12)</h2>
+<ul>
+<li>The Knot Worldwide, <a href="https://www.theknotww.com/press-releases/the-knot-worldwide-unveils-2026-real-weddings-study">The Knot Worldwide unveils 2026 Real Weddings Study</a> (press release, 2026-02-18): average 2025 wedding cost $34,000, $292 per guest (up $8 from 2024), 117 guests, 13 vendors; self-reported responses from 10,474 US couples married in 2025, recruited by email among The Knot and WeddingWire members, so not a random sample of all US couples. Lumen &amp; Ledger has no relationship with The Knot.</li>
+<li>The calculator is plain arithmetic on your inputs: total = (fixed + per-guest × guests) × (1 + contingency); cost per guest = total ÷ guests.</li>
+</ul>
+<p style="font-size:.85rem">General information and a planning tool, not financial advice.</p>
+</main>
+<footer class="wrap">© 2026 Lumen &amp; Ledger · Text CC BY 4.0 · <a href="../">Tools</a> · <a href="../about/">About</a> · <a href="../privacy/">Privacy</a> · Contact: lumenledger.tools@proton.me</footer>
+<script src="../scripts/wedding_cost.js"></script>
+<script>
+(function(){
+  var W=window.WeddingCost,FX=["venue", "photo", "attire", "flowers", "music", "officiant", "transport", "otherF"],PH=["food", "bar", "cake", "rent", "paper"];
+  function el(id){return document.getElementById(id)}
+  function v(a){return a.map(function(i){return el(i).value})}
+  function m(x){return '$'+x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+  function run(){
+    var f=v(FX),p=v(PH),pc=el('pct').value,r=W.plan(f,p,el('guests').value,pc);
+    if(!r.guests)el('planOut').textContent='Enter the number of guests.';
+    else el('planOut').innerHTML='Total <b>'+m(r.total)+'</b> ('+m(r.fixed)+' fixed + '+m(r.perHead)+' × '+r.guests+' guests + '+m(r.contingency)+' contingency)<br>Cost per guest <b>'+m(r.perGuest)+'</b> · fixed costs are '+r.fixedShare+'% of the subtotal<br>'+Math.min(10,r.guests)+' fewer guests save <b>'+m(r.save10)+'</b>';
+    var L=[],b=Math.max(10,Math.round((r.guests||100)/10)*10);[-40,-20,0,20,50].forEach(function(d){if(b+d>0)L.push(b+d)});
+    var h='<table><thead><tr><th>Guests</th><th class="num">Total</th><th class="num">Per guest</th></tr></thead><tbody>';
+    W.table(f,p,pc,L).forEach(function(x){h+='<tr><td>'+x.guests+'</td><td class="num">'+m(x.total)+'</td><td class="num">'+m(x.perGuest)+'</td></tr>'});
+    el('tableOut').innerHTML=h+'</tbody></table>';
+    var mg=W.maxGuests(el('budget').value,f,p,pc);
+    el('affordOut').innerHTML=mg===null?'<span class="late">The fixed costs plus contingency are already above this budget.</span>':mg===Infinity?'No per-guest costs entered.':'Up to <b>'+mg+' guests</b> fit this budget'+(r.guests>mg?' <span class="late">('+(r.guests-mg)+' fewer than your current list)</span>':'')+'.';
+    var s=W.monthly(r.total,el('saved').value,el('family').value,new Date(),el('wdate').value+'T12:00:00');
+    el('saveOut').innerHTML=s===null?'Enter the wedding date.':s.need===0?'The money already set aside covers the total.':'Still to find <b>'+m(s.need)+'</b>: save <b>$'+s.perMonth.toLocaleString('en-US')+' a month</b> for '+s.months+' month'+(s.months>1?'s':'')+'.';
+  }
+  FX.concat(PH,['guests','pct','budget','wdate','saved','family']).forEach(function(id){el(id).addEventListener('input',run);el(id).addEventListener('change',run)});
+  run();
+})();
+</script>
+</body>
+</html>
