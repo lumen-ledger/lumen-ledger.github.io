@@ -19,6 +19,9 @@
     ['1098-E', 'Student loan interest paid', 'Loan servicer', '2027-02-01', 'family'],
     ['1098-T', 'Tuition paid', 'College or university', '2027-02-01', 'family'],
     ['1095-A', 'Health Insurance Marketplace coverage', 'HealthCare.gov or state Marketplace', '2027-02-01', 'family'],
+    ['SSA-1099', 'Social Security benefits paid', 'Social Security Administration', '2027-02-01', 'retire'],
+    ['1095-B', 'Health coverage from an insurer or government program', 'Insurer, Medicaid/Medicare or small employer', '2027-03-02', 'family'],
+    ['1095-C', 'Health coverage offered by a large employer', 'Employer with 50+ full-time staff', '2027-03-02', 'work'],
     ['5498', 'IRA contributions and year-end value', 'IRA custodian', '2027-06-01', 'retire']
   ];
   function day(s) { var p = String(s).split('-'); return Date.UTC(+p[0], +p[1] - 1, +p[2]); }
