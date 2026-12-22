@@ -47,7 +47,7 @@ td.num,th.num{text-align:right;white-space:nowrap}
 </head>
 <body>
 <header><div class="wrap">
-  <nav><a href="../">Lumen &amp; Ledger</a> · <a href="#checker">Checker</a> · <a href="#dates">All dates</a> · <a href="#missing">Missing form</a> · <a href="#faq">FAQ</a> · <a href="#sources">Sources</a></nav>
+  <nav><a href="../">Lumen &amp; Ledger</a> · <a href="#checker">Checker</a> · <a href="#dates">All dates</a> · <a href="#missing">Missing form</a> · <a href="#refund">Refund timing</a> · <a href="#faq">FAQ</a> · <a href="#sources">Sources</a></nav>
   <h1>When will my W-2 and tax forms arrive? 2027 dates</h1>
   <p>For tax year 2026 (the return you file in 2027): the last day each W-2, 1099, 1098 and 1095-A must be sent to you, with the weekend and holiday shifts already applied. Tick the forms you expect and see which ones are late.</p>
 </div></header>
@@ -99,6 +99,23 @@ td.num,th.num{text-align:right;white-space:nowrap}
 </ol>
 <p>Source: IRS Tax Topic 154 (read 2026-12-12). It also notes that Form 4852 cannot be used to work out the deduction for qualified overtime or qualified tips; see that page.</p>
 
+<h2 id="refund">Forms in hand: when can you file, and when does the refund come?</h2>
+<ul>
+<li><b>Start of the 2027 filing season:</b> not announced yet. The IRS reminder of Dec. 7, 2026 (IR-2026-149) gives no date (checked 2026-12-22). For comparison, the 2026 season opened on Monday, January 26, 2026, and the IRS announced it on January 8, 2026 (IR-2026-02). We will add the 2027 date here once the IRS publishes it.</li>
+<li><b>Typical wait, per the IRS:</b> e-filed return about 3 weeks from the date you e-file; mailed return 6 or more weeks from the date the IRS receives it.</li>
+<li><b>Where's My Refund</b> shows a status about 24 hours after you e-file a current-year return, or 4 weeks after you mail a paper return.</li>
+<li><b>Earned Income Credit:</b> by law, refunds on returns that include it are held until mid-February, whenever you file.</li>
+<li><b>Direct deposit:</b> the IRS generally stopped issuing paper refund checks to individuals after Sept. 30, 2025, with limited exceptions.</li>
+<li><b>Filing before every form arrives:</b> if a form shows up later with amounts you did not report, you may need to amend with Form 1040-X. The last ordinary deadline in the table above is Tue, Feb 16, 2027 (1099-B, 1099-DA, 1099-S).</li>
+</ul>
+<div class="box">
+<label>Date you e-file (or mail) your return<input id="fdate" type="date"></label>
+<label>How you file<select id="fhow"><option value="e">E-file</option><option value="p">Paper, by mail</option></select></label>
+<label class="chk"><input type="checkbox" id="feic"> My return claims the Earned Income Credit</label>
+<div class="out" id="fout" aria-live="polite"></div>
+</div>
+<p class="note">This is the IRS's typical timing, not a promise: returns with errors, identity checks or offsets take longer. If the season has not opened yet on the date you pick, the IRS will not process the return until it opens.</p>
+
 <h2 id="faq">FAQ</h2>
 <h3>When do W-2s have to be sent out in 2027?</h3>
 <p>For 2026 wages, employers must furnish Form W-2 by February 1, 2027. The usual deadline is January 31, but January 31, 2027 is a Sunday, so it moves to Monday, February 1. Mailed forms can take a few more days to arrive; many employers also post the W-2 in an online payroll portal.</p>
@@ -137,6 +154,8 @@ td.num,th.num{text-align:right;white-space:nowrap}
 <li>IRS, <a href="https://www.irs.gov/instructions/i1095a" rel="noopener">Instructions for Form 1095-A (2026)</a>: on or before January 31, 2027; next business day if it falls on a weekend or legal holiday. Read 2026-12-12.</li>
 <li>IRS, <a href="https://www.irs.gov/businesses/small-businesses-self-employed/am-i-required-to-file-a-form-1099-or-other-information-return" rel="noopener">Am I required to file a Form 1099 or other information return?</a>, page updated 2026-07-10: "For payments made before 2026, the reporting threshold is $600. For payments made in 2026, the reporting threshold is $2,000." Read 2026-12-12.</li>
 <li>IRS, <a href="https://www.irs.gov/businesses/understanding-your-form-1099-k" rel="noopener">Understanding your Form 1099-K</a>, page updated 2026-11-17: "over $20,000 in more than 200 transactions"; card payments reported "no matter how many payments"; "you must report all income". IRS, <a href="https://www.irs.gov/newsroom/irs-issues-faqs-on-form-1099-k-threshold-under-the-one-big-beautiful-bill-dollar-limit-reverts-to-20000" rel="noopener">IR-2025-107</a> (Oct. 23, 2025): threshold "retroactively reinstated". Read 2026-12-18.</li>
+<li>IRS, <a href="https://www.irs.gov/refunds" rel="noopener">Refunds</a>, page updated 2026-10-16: "E-filed return - 3 weeks from the date you e-filed"; "Mailed return - 6 or more weeks"; status "24 hours after you e-file a current year return", "4 weeks after you file a paper return"; Earned Income Credit refunds "held until mid-February". Read 2026-12-22.</li>
+<li>IRS, <a href="https://www.irs.gov/newsroom/irs-announces-first-day-of-2026-filing-season-online-tools-and-resources-help-with-tax-filing" rel="noopener">IR-2026-02</a> (Jan. 8, 2026): 2026 filing season opened Monday, January 26, 2026. IRS, <a href="https://www.irs.gov/node/168356" rel="noopener">IR-2026-149</a> (Dec. 7, 2026), "Get Ready now for 2027 filing season": no start date; paper refund checks generally stopped after Sept. 30, 2025. Read 2026-12-22.</li>
 <li>U.S. Office of Personnel Management, <a href="https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/" rel="noopener">Federal Holidays</a>: Washington's Birthday Monday, February 15, 2027; Memorial Day Monday, May 31, 2027.</li>
 </ul>
 <p class="note">General information, not tax advice. The dates are deadlines for the issuer; if anything here disagrees with irs.gov, follow irs.gov.</p>
@@ -165,6 +184,25 @@ td.num,th.num{text-align:right;white-space:nowrap}
     el('out').innerHTML=(late?'<p><span class="late"><b>'+late+' form'+(late>1?'s':'')+' late.</b></span> See <a href="#missing">what to do if a form is missing</a>.</p>':'<p>Nothing late yet.</p>')+h+'</tbody></table>';
   }
   boxes.concat([el('today'),el('mail')]).forEach(function(i){i.addEventListener('input',run);i.addEventListener('change',run)});
+  run();
+})();
+</script>
+<script>
+(function(){
+  function el(id){return document.getElementById(id)}
+  function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+  function nice(d){return d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'})}
+  el('fdate').value=iso(new Date());
+  function run(){
+    var v=el('fdate').value;if(!v){el('fout').textContent='Enter a date.';return}
+    var p=v.split('-'),d=new Date(+p[0],+p[1]-1,+p[2]),e=el('fhow').value==='e';
+    var r=new Date(d);r.setDate(r.getDate()+(e?21:42));
+    var st=new Date(d);st.setDate(st.getDate()+(e?1:28));
+    var h='Typical refund: around <b>'+nice(r)+'</b>'+(e?' (3 weeks after e-filing)':' or later (6+ weeks after the IRS receives it)')+'.<br>Where&rsquo;s My Refund status from about '+nice(st)+'.';
+    if(el('feic').checked){var m=new Date(d.getFullYear(),1,15);if(d.getMonth()>2){h+='<br>Earned Income Credit hold: only applies to returns filed before mid-February.'}else if(r<=m){h+='<br><b>Earned Income Credit:</b> the refund is held until mid-February by law, so expect it later than the date above.'}else{h+='<br>Earned Income Credit: the mid-February legal hold ends before this typical date, so it should not push it later on its own.'}}
+    el('fout').innerHTML=h;
+  }
+  ['fdate','fhow','feic'].forEach(function(i){el(i).addEventListener('input',run);el(i).addEventListener('change',run)});
   run();
 })();
 </script>
