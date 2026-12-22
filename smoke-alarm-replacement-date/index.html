@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Smoke alarm replacement date checker (and CO alarms): is yours expired?</title>
+<meta name="description" content="Enter the manufacture date printed on the back of each smoke or carbon monoxide alarm and get its replace-by date, which ones are already past it, when the next battery is due, and a calendar file with the reminders. Rule source: U.S. Fire Administration.">
+<link rel="canonical" href="https://lumen-ledger.github.io/smoke-alarm-replacement-date/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Lumen &amp; Ledger">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Smoke alarm replacement date checker (and CO alarms): is yours expired?">
+<meta property="og:description" content="Enter the manufacture date printed on the back of each smoke or carbon monoxide alarm and get its replace-by date, which ones are already past it, when the next battery is due, and a calendar file with the reminders. Rule source: U.S. Fire Administration.">
+<meta property="og:url" content="https://lumen-ledger.github.io/smoke-alarm-replacement-date/">
+<meta name="twitter:card" content="summary">
+<style>
+:root{--navy:#0F2A3D;--sun:#F2B33D;--paper:#F7F5EF;--line:#d9d4c7;--warn:#C2452D}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--paper);color:var(--navy)}
+header{background:var(--navy);color:#fff;padding:32px 20px}
+.wrap{max-width:760px;margin:0 auto}
+header h1{margin:0;font-size:1.7rem}
+header p{margin:8px 0 0;color:#d6dde2}
+nav{font-size:.9rem;margin-bottom:10px}nav a{color:var(--sun)}
+main{padding:24px 20px}
+h2{font-size:1.15rem;margin:28px 0 6px}
+ul,ol{padding-left:20px}
+table{border-collapse:collapse;width:100%;font-size:.93rem;margin:10px 0}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#ece8dc}
+.note{border-left:4px solid var(--warn);background:#fff;padding:10px 14px;font-size:.93rem}
+.box{border:1px solid var(--line);background:#fff;padding:14px 16px}
+.box label{display:block;font-size:.9rem;margin-top:8px}
+.box input,.box select{width:100%;max-width:300px;padding:6px;font:inherit}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+.out{font-size:1.02rem;margin-top:12px}
+.late{color:#C2452D}
+footer{padding:20px;font-size:.82rem;color:#5b6770}
+h3{font-size:1rem;margin:18px 0 4px}
+td.num,th.num{text-align:right;white-space:nowrap}
+</style>
+<style>.al input,.al select{width:100%;box-sizing:border-box}.scroll{overflow-x:auto}</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How long do smoke alarms last?", "acceptedAnswer": {"@type": "Answer", "text": "The U.S. Fire Administration says smoke alarms \"need to be replaced 10 years from the manufacture date\". The 10 years count from the date printed on the alarm, not from the day you bought or installed it, so an alarm that sat in a store or a drawer has fewer years left. Replace the whole unit, not only the battery: this applies to 10-year sealed battery models and hardwired alarms too."}}, {"@type": "Question", "name": "Where is the manufacture date on a smoke alarm?", "acceptedAnswer": {"@type": "Answer", "text": "Take the alarm off its mounting plate (twist it counter-clockwise on most models): the date is usually on a label on the back, sometimes as \"Date of manufacture\" or \"Manufactured\", and some models also print a \"Replace by\" date. For a smart alarm, the app may show the date. Enter the month and year in the checker."}}, {"@type": "Question", "name": "What if there is no date on my smoke alarm?", "acceptedAnswer": {"@type": "Answer", "text": "The checker cannot calculate a date without one. Check the manual or contact the manufacturer with the model number; if you still cannot date it, ask your local fire department. A new alarm costs much less than the risk of relying on one of unknown age."}}, {"@type": "Question", "name": "How long do carbon monoxide alarms last?", "acceptedAnswer": {"@type": "Answer", "text": "There is no single federal figure: the U.S. Fire Administration rule above is for smoke alarms, and the CPSC carbon monoxide pages do not give a lifespan. The service life is set by the maker and printed on the alarm or in its manual; many models show an end-of-life date or chirp at end of life. Enter that life in years in the checker. The same applies to combination smoke and CO alarms: use the life the manufacturer states for the unit."}}, {"@type": "Question", "name": "How often should I test alarms and change batteries?", "acceptedAnswer": {"@type": "Answer", "text": "The U.S. Fire Administration says to test smoke alarms monthly and to replace 9-volt batteries, or the backup battery of hardwired alarms, at least once every year. The CPSC gives the same advice for smoke and CO alarms: \"replace the batteries ... annually and test the alarms monthly\". Alarms with a sealed 10-year battery have no battery to change; you replace the whole alarm. The calendar file adds a monthly test reminder and a yearly battery reminder."}}, {"@type": "Question", "name": "Does the calendar file send anything anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. The .ics file is built in your browser from the dates you entered and saved to your device; open it with Google Calendar, Apple Calendar or Outlook to import the events. Nothing you type is sent to a server."}}]}
+</script>
+</head>
+<body>
+<header><div class="wrap">
+  <nav><a href="../">Lumen &amp; Ledger</a> · <a href="#calc">Checker</a> · <a href="#rules">Rules and sources</a> · <a href="#faq">FAQ</a></nav>
+  <h1>Smoke alarm replacement date checker</h1>
+  <p>Every smoke alarm has a date of manufacture on the back. Enter it for each alarm in your home (carbon monoxide alarms too) and see which ones are past their replace-by date, which battery is due, and download the reminders to your calendar.</p>
+</div></header>
+<main class="wrap">
+<p class="note">In short: a smoke alarm is replaced 10 years after the manufacture date printed on it (U.S. Fire Administration), whatever battery it uses. Test alarms every month and change replaceable batteries at least once a year. For CO alarms, use the life in years stated by the manufacturer. General information, not professional safety advice: follow the manual of your alarm and local rules.</p>
+
+<h2 id="calc">Checker</h2>
+<div class="box">
+<div class="scroll"><table>
+<thead><tr><th>Location</th><th>Type</th><th>Manufacture date</th><th>Life (years)</th><th>Battery</th><th>Last battery change</th></tr></thead>
+<tbody>
+<tr class="al"><td><input class="where" type="text" value="Hallway" aria-label="Location"></td><td><select class="type" aria-label="Type"><option value="smoke" selected>Smoke</option><option value="co">CO</option><option value="combo">Smoke + CO</option></select></td><td><input class="made" type="month" value="2015-03" aria-label="Manufacture date"></td><td><input class="life" type="text" inputmode="decimal" value="" placeholder="10 (smoke)" aria-label="Life in years"></td><td><select class="batt" aria-label="Battery"><option value="sealed">Sealed 10-year / none</option><option value="9v" selected>Replaceable (9 V, AA)</option><option value="backup">Hardwired, backup battery</option></select></td><td><input class="lastb" type="month" value="2025-11" aria-label="Last battery change"></td></tr>
+<tr class="al"><td><input class="where" type="text" value="Main bedroom" aria-label="Location"></td><td><select class="type" aria-label="Type"><option value="smoke" selected>Smoke</option><option value="co">CO</option><option value="combo">Smoke + CO</option></select></td><td><input class="made" type="month" value="2019-08" aria-label="Manufacture date"></td><td><input class="life" type="text" inputmode="decimal" value="" placeholder="10 (smoke)" aria-label="Life in years"></td><td><select class="batt" aria-label="Battery"><option value="sealed">Sealed 10-year / none</option><option value="9v">Replaceable (9 V, AA)</option><option value="backup" selected>Hardwired, backup battery</option></select></td><td><input class="lastb" type="month" value="2026-06" aria-label="Last battery change"></td></tr>
+<tr class="al"><td><input class="where" type="text" value="Kitchen / living room" aria-label="Location"></td><td><select class="type" aria-label="Type"><option value="smoke">Smoke</option><option value="co">CO</option><option value="combo" selected>Smoke + CO</option></select></td><td><input class="made" type="month" value="2022-10" aria-label="Manufacture date"></td><td><input class="life" type="text" inputmode="decimal" value="" placeholder="10 (smoke)" aria-label="Life in years"></td><td><select class="batt" aria-label="Battery"><option value="sealed" selected>Sealed 10-year / none</option><option value="9v">Replaceable (9 V, AA)</option><option value="backup">Hardwired, backup battery</option></select></td><td><input class="lastb" type="month" value="" aria-label="Last battery change"></td></tr>
+<tr class="al"><td><input class="where" type="text" value="" aria-label="Location"></td><td><select class="type" aria-label="Type"><option value="smoke" selected>Smoke</option><option value="co">CO</option><option value="combo">Smoke + CO</option></select></td><td><input class="made" type="month" value="" aria-label="Manufacture date"></td><td><input class="life" type="text" inputmode="decimal" value="" placeholder="10 (smoke)" aria-label="Life in years"></td><td><select class="batt" aria-label="Battery"><option value="sealed" selected>Sealed 10-year / none</option><option value="9v">Replaceable (9 V, AA)</option><option value="backup">Hardwired, backup battery</option></select></td><td><input class="lastb" type="month" value="" aria-label="Last battery change"></td></tr>
+<tr class="al"><td><input class="where" type="text" value="" aria-label="Location"></td><td><select class="type" aria-label="Type"><option value="smoke" selected>Smoke</option><option value="co">CO</option><option value="combo">Smoke + CO</option></select></td><td><input class="made" type="month" value="" aria-label="Manufacture date"></td><td><input class="life" type="text" inputmode="decimal" value="" placeholder="10 (smoke)" aria-label="Life in years"></td><td><select class="batt" aria-label="Battery"><option value="sealed" selected>Sealed 10-year / none</option><option value="9v">Replaceable (9 V, AA)</option><option value="backup">Hardwired, backup battery</option></select></td><td><input class="lastb" type="month" value="" aria-label="Last battery change"></td></tr>
+<tr class="al"><td><input class="where" type="text" value="" aria-label="Location"></td><td><select class="type" aria-label="Type"><option value="smoke" selected>Smoke</option><option value="co">CO</option><option value="combo">Smoke + CO</option></select></td><td><input class="made" type="month" value="" aria-label="Manufacture date"></td><td><input class="life" type="text" inputmode="decimal" value="" placeholder="10 (smoke)" aria-label="Life in years"></td><td><select class="batt" aria-label="Battery"><option value="sealed" selected>Sealed 10-year / none</option><option value="9v">Replaceable (9 V, AA)</option><option value="backup">Hardwired, backup battery</option></select></td><td><input class="lastb" type="month" value="" aria-label="Last battery change"></td></tr>
+</tbody></table></div>
+<p style="font-size:.9rem">Life: leave empty for smoke alarms (10 years). For CO and smoke + CO alarms enter the life from the label or manual. The first three rows are an example: overwrite them. On browsers without a month picker, type the date as 2019-08.</p>
+<div class="out" id="out" aria-live="polite"></div>
+<p><button id="ics" type="button">Download calendar reminders (.ics)</button> Replace-by dates, yearly battery changes and a monthly test reminder. Built in your browser; nothing you type leaves it.</p>
+</div>
+
+<p class="box" style="margin-top:14px"><b>Keep every home date in one place:</b> the <a href="https://lumenledger.gumroad.com/l/home-maintenance-tracker">Home Maintenance &amp; Warranty Tracker</a> ($5, Excel / Google Sheets / LibreOffice) lists 49 recurring jobs (alarm tests and batteries, HVAC filters, gutters, water heater and more) with the next due date worked out from the last time you did each one, plus appliance warranties and a repair fund.</p>
+
+<h2 id="rules">Rules and sources</h2>
+<table><thead><tr><th>What</th><th>How often</th><th>Source</th></tr></thead><tbody>
+<tr><td>Replace smoke alarm</td><td>10 years from the manufacture date</td><td><a href="https://www.usfa.fema.gov/prevention/home-fires/prepare-for-fire/smoke-alarms/">U.S. Fire Administration, Smoke alarms</a> (last reviewed Oct. 13, 2026)</td></tr>
+<tr><td>Test smoke alarms</td><td>Monthly (battery, hardwired and 10-year sealed)</td><td>U.S. Fire Administration</td></tr>
+<tr><td>9 V battery / backup battery of hardwired alarms</td><td>At least once every year</td><td>U.S. Fire Administration</td></tr>
+<tr><td>Smoke and CO alarms: batteries / test</td><td>Annually / monthly</td><td><a href="https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Carbon-Monoxide-Information-Center/CO-Alarms">CPSC, CO Alarms</a></td></tr>
+<tr><td>Where to put CO alarms</td><td>On each level of the home and outside sleeping areas</td><td>CPSC</td></tr>
+<tr><td>Replace CO alarm</td><td>Life stated by the manufacturer (no federal figure found)</td><td>Your alarm's label or manual</td></tr>
+</tbody></table>
+<p>Sources read on December 12, 2026. Worked example (the default rows, checked on December 12, 2026): the hallway alarm made in March 2015 should have been replaced in March 2025; the bedroom alarm made in August 2019 is good until August 2029, and its backup battery is next due in June 2027; the kitchen smoke + CO alarm needs its life from the manual before it can be dated.</p>
+
+<h2 id="faq">FAQ</h2>
+<h3>How long do smoke alarms last?</h3>
+<p>The U.S. Fire Administration says smoke alarms "need to be replaced 10 years from the manufacture date". The 10 years count from the date printed on the alarm, not from the day you bought or installed it, so an alarm that sat in a store or a drawer has fewer years left. Replace the whole unit, not only the battery: this applies to 10-year sealed battery models and hardwired alarms too.</p>
+<h3>Where is the manufacture date on a smoke alarm?</h3>
+<p>Take the alarm off its mounting plate (twist it counter-clockwise on most models): the date is usually on a label on the back, sometimes as "Date of manufacture" or "Manufactured", and some models also print a "Replace by" date. For a smart alarm, the app may show the date. Enter the month and year in the checker.</p>
+<h3>What if there is no date on my smoke alarm?</h3>
+<p>The checker cannot calculate a date without one. Check the manual or contact the manufacturer with the model number; if you still cannot date it, ask your local fire department. A new alarm costs much less than the risk of relying on one of unknown age.</p>
+<h3>How long do carbon monoxide alarms last?</h3>
+<p>There is no single federal figure: the U.S. Fire Administration rule above is for smoke alarms, and the CPSC carbon monoxide pages do not give a lifespan. The service life is set by the maker and printed on the alarm or in its manual; many models show an end-of-life date or chirp at end of life. Enter that life in years in the checker. The same applies to combination smoke and CO alarms: use the life the manufacturer states for the unit.</p>
+<h3>How often should I test alarms and change batteries?</h3>
+<p>The U.S. Fire Administration says to test smoke alarms monthly and to replace 9-volt batteries, or the backup battery of hardwired alarms, at least once every year. The CPSC gives the same advice for smoke and CO alarms: "replace the batteries ... annually and test the alarms monthly". Alarms with a sealed 10-year battery have no battery to change; you replace the whole alarm. The calendar file adds a monthly test reminder and a yearly battery reminder.</p>
+<h3>Does the calendar file send anything anywhere?</h3>
+<p>No. The .ics file is built in your browser from the dates you entered and saved to your device; open it with Google Calendar, Apple Calendar or Outlook to import the events. Nothing you type is sent to a server.</p>
+
+<h2 id="related">Related</h2>
+<ul>
+<li><a href="../christmas-lights-cost/">Christmas lights electricity cost calculator</a></li>
+<li><a href="../heat-pump-vs-space-heater-cost/">Heat pump vs space heater cost</a></li>
+<li><a href="https://lumenledger.gumroad.com/l/home-maintenance-tracker">Home Maintenance &amp; Warranty Tracker</a> (spreadsheet, $5)</li>
+<li><a href="https://lumenledger.gumroad.com/l/sinking-funds-tracker">Sinking Funds Tracker</a> (spreadsheet for yearly home costs, pay what you want)</li>
+</ul>
+<p class="note">General information, not professional safety advice. The checker only adds years to the dates you enter; it does not know your alarm model. If an alarm chirps, sounds without reason or fails the test, follow its manual. In an emergency call 911.</p>
+</main>
+<footer class="wrap">© 2026 Lumen &amp; Ledger · Text CC BY 4.0 · <a href="../">Tools</a> · <a href="../about/">About</a> · <a href="../privacy/">Privacy</a> · Contact: lumenledger.tools@proton.me</footer>
+<script src="../scripts/alarm_dates.js"></script>
+<script>
+(function(){
+  var A=window.AlarmDates;function el(id){return document.getElementById(id)}
+  function rows(){return [].slice.call(document.querySelectorAll('tr.al')).map(function(tr){
+    function v(c){return tr.querySelector('.'+c).value}
+    return {where:v('where'),type:v('type'),made:v('made'),life:v('life'),battery:v('batt'),lastBattery:v('lastb')}}).filter(function(a){return a.where||a.made})}
+  var last=null;
+  function today(){return window.ALARM_TODAY||new Date()}
+  function name(r){return r.where||'Alarm'}
+  function run(){
+    var list=rows();if(!list.length){el('out').textContent='Enter at least one alarm.';last=null;return}
+    var res=A.checkAll(list,today()),s=res.summary;last=res;
+    var h='<table><thead><tr><th>Alarm</th><th>Replace by</th><th>Status</th><th>Battery</th></tr></thead><tbody>';
+    res.rows.forEach(function(r){
+      var st;
+      if(r.status==='replace')st='<b>Replace now</b> (past date by '+(-r.monthsLeft)+' months)';
+      else if(r.status==='soon')st='Replace within a year ('+r.monthsLeft+' months left)';
+      else if(r.status==='ok')st='OK, '+r.monthsLeft+' months left';
+      else if(r.status==='nolife')st='Enter the life in years from the label or manual';
+      else if(r.status==='future')st='Check the date: it is in the future';
+      else st='No date: see the FAQ';
+      if(r.status==='replace'&&r.monthsLeft===0)st='<b>Replace now</b> (this month)';
+      var b=r.batteryLabel?(r.batteryDue?'<b>Change now</b> (was due '+r.batteryLabel+')':'Next change '+r.batteryLabel):(r.batteryUnknown?'Enter last change':'-');
+      h+='<tr><td>'+name(r).replace(/</g,'&lt;')+'</td><td>'+(r.replaceLabel||'-')+'</td><td>'+st+'</td><td>'+b+'</td></tr>';
+    });
+    h+='</tbody></table><p>';
+    h+=s.replace?'<b>'+s.replace+' alarm'+(s.replace>1?'s':'')+' to replace now.</b> ':'No alarm is past its replace-by date. ';
+    if(s.soon)h+=s.soon+' to replace within 12 months. ';
+    if(s.next)h+='Next replacement: '+name(s.next).replace(/</g,'&lt;')+', '+s.next.replaceLabel+'. ';
+    if(s.unknown)h+=s.unknown+' without a date or life. ';
+    if(s.battery)h+=s.battery+' battery change'+(s.battery>1?'s':'')+' due or unknown.';
+    h+='</p>';
+    el('out').innerHTML=h;
+  }
+  el('ics').addEventListener('click',function(){
+    run();if(!last)return;var d=today();
+    var stamp=d.getFullYear()+('0'+(d.getMonth()+1)).slice(-2)+('0'+d.getDate()).slice(-2);
+    var blob=new Blob([A.ics(last.rows,d,stamp)],{type:'text/calendar'});
+    var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='alarm-reminders.ics';document.body.appendChild(a);a.click();a.remove();
+  });
+  [].slice.call(document.querySelectorAll('.box input,.box select')).forEach(function(i){i.addEventListener('input',run);i.addEventListener('change',run)});
+  run();
+})();
+</script>
+</body>
+</html>

@@ -11,6 +11,7 @@ Website: https://lumen-ledger.github.io/ (English) · https://lumen-ledger.githu
 - [Cost per load: washer & dishwasher EnergyGuide calculator](https://lumen-ledger.github.io/cost-per-load/)
 - [EV charging cost at home by state](https://lumen-ledger.github.io/ev-charging-cost/)
 - [Christmas lights cost to run](https://lumen-ledger.github.io/christmas-lights-cost/)
+- [Smoke alarm replacement date checker](https://lumen-ledger.github.io/smoke-alarm-replacement-date/)
 - [Texas Electricity Facts Label explained + plan cost calculator](https://lumen-ledger.github.io/texas-electricity-facts-label/)
 
 ## Plug-in (balcony) solar
