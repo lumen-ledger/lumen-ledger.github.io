@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>First-year dog or cat cost calculator: monthly budget and vet fund</title>
+<meta name="description" content="Add up what a new dog or cat will cost you: one-time setup, monthly and yearly costs, and an emergency vet fund. See the first-year total, the cost of each following year, per month and per day, and how much to set aside every month. Your own prices, nothing assumed.">
+<link rel="canonical" href="https://lumen-ledger.github.io/pet-cost-calculator/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Lumen &amp; Ledger">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="First-year dog or cat cost calculator: monthly budget and vet fund">
+<meta property="og:description" content="Add up what a new dog or cat will cost you: one-time setup, monthly and yearly costs, and an emergency vet fund. See the first-year total, the cost of each following year, per month and per day, and how much to set aside every month. Your own prices, nothing assumed.">
+<meta property="og:url" content="https://lumen-ledger.github.io/pet-cost-calculator/">
+<meta name="twitter:card" content="summary">
+<style>
+:root{--navy:#0F2A3D;--sun:#F2B33D;--paper:#F7F5EF;--line:#d9d4c7;--warn:#C2452D}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--paper);color:var(--navy)}
+header{background:var(--navy);color:#fff;padding:32px 20px}
+.wrap{max-width:760px;margin:0 auto}
+header h1{margin:0;font-size:1.7rem}
+header p{margin:8px 0 0;color:#d6dde2}
+nav{font-size:.9rem;margin-bottom:10px}nav a{color:var(--sun)}
+main{padding:24px 20px}
+h2{font-size:1.15rem;margin:28px 0 6px}
+ul,ol{padding-left:20px}
+table{border-collapse:collapse;width:100%;font-size:.93rem;margin:10px 0}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#ece8dc}
+.note{border-left:4px solid var(--warn);background:#fff;padding:10px 14px;font-size:.93rem}
+.box{border:1px solid var(--line);background:#fff;padding:14px 16px}
+.box label{display:block;font-size:.9rem;margin-top:8px}
+.box input,.box select{width:100%;max-width:300px;padding:6px;font:inherit}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+.out{font-size:1.02rem;margin-top:12px}
+.late{color:#C2452D}
+footer{padding:20px;font-size:.82rem;color:#5b6770}
+h3{font-size:1rem;margin:18px 0 4px}
+td.num,th.num{text-align:right;white-space:nowrap}
+</style>
+<style>.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 10px}@media(max-width:600px){.grid3{grid-template-columns:1fr}}</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much does a dog or cat cost in the first year?", "acceptedAnswer": {"@type": "Answer", "text": "Published estimates differ by thousands of dollars because they assume different breeds, cities and vets, and most come from pet-industry companies. A figure for your own case takes three groups of numbers: one-time setup (adoption fee, spay or neuter, microchip, first vaccines, supplies), monthly costs (food, prevention, insurance, litter) and yearly costs (check-up, licence, boarding). The calculator adds them up; the first year is setup + 12 months + yearly costs."}}, {"@type": "Question", "name": "Where do I find real prices for my area?", "acceptedAnswer": {"@type": "Answer", "text": "Ask the shelter or breeder for the fee and what it already includes (shelter fees often cover spay or neuter, a microchip or first vaccines: enter 0 for those). Ask a local vet clinic for its price list for an exam, vaccines and dental cleaning. Check the licence fee on your city or county website. Price your usual food bag and divide by how long it lasts."}}, {"@type": "Question", "name": "How much should I save for vet emergencies?", "acceptedAnswer": {"@type": "Answer", "text": "There is no official amount. A practical target is the cost of one emergency visit at a vet near you, or your insurance deductible plus the share the policy does not pay back. Enter the target and how many months you want to take: the calculator gives the monthly amount to move, and stops counting once the target is reached."}}, {"@type": "Question", "name": "Is pet insurance cheaper than saving?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the policy and on luck, so this page does not answer it for you. Compare 12 x the monthly premium plus the deductible with the vet fund you could build in the same year; read the policy's waiting periods and exclusions before buying. Enter the premium as a monthly cost to see its effect on the budget."}}, {"@type": "Question", "name": "Why spread yearly costs over 12 months?", "acceptedAnswer": {"@type": "Answer", "text": "A check-up, a licence renewal or boarding during a trip arrive as one bill. Setting aside one twelfth every month (a sinking fund) turns them into a steady monthly amount, so the month of the check-up does not break the budget."}}]}
+</script>
+</head>
+<body>
+<header><div class="wrap">
+  <nav><a href="../">Lumen &amp; Ledger</a> · <a href="#calc">Calculator</a> · <a href="#prices">Finding prices</a> · <a href="#faq">FAQ</a></nav>
+  <h1>First-year dog or cat cost calculator</h1>
+  <p>Adopting or buying a pet? Enter the prices you have found: one-time setup, monthly and yearly costs, and an emergency vet fund. Get the first-year total, the cost of every year after, and one monthly amount to set aside.</p>
+</div></header>
+<main class="wrap">
+<p class="note">In short: first year = setup + 12 x monthly costs + yearly costs. Each month, set aside the monthly costs, one twelfth of the yearly ones and, until it is full, a vet fund. The example figures below are made up: replace them with prices from your shelter, vet and shop. General information, not veterinary or financial advice.</p>
+
+<h2 id="calc">Calculator (one pet)</h2>
+<div class="box">
+<p style="margin:0 0 6px"><b>1. One-time setup</b> (first year only). Enter 0 for anything your shelter already includes.</p>
+<div class="grid3">
+<label>Adoption or purchase fee<input class="once" type="text" inputmode="decimal" value="150"></label>
+<label>Spay / neuter<input class="once" type="text" inputmode="decimal" value=""></label>
+<label>Microchip<input class="once" type="text" inputmode="decimal" value=""></label>
+<label>First vet visits and vaccines<input class="once" type="text" inputmode="decimal" value="250"></label>
+<label>Crate, bed, bowls, leash, carrier<input class="once" type="text" inputmode="decimal" value="200"></label>
+<label>Training class<input class="once" type="text" inputmode="decimal" value="120"></label>
+<label>Other setup<input class="once" type="text" inputmode="decimal" value=""></label>
+</div>
+<p style="margin:14px 0 6px"><b>2. Every month</b></p>
+<div class="grid3">
+<label>Food<input class="mo" type="text" inputmode="decimal" value="60"></label>
+<label>Treats and chews<input class="mo" type="text" inputmode="decimal" value="15"></label>
+<label>Flea, tick and heartworm prevention<input class="mo" type="text" inputmode="decimal" value="25"></label>
+<label>Insurance premium<input class="mo" type="text" inputmode="decimal" value=""></label>
+<label>Grooming<input class="mo" type="text" inputmode="decimal" value=""></label>
+<label>Toys, litter, bedding<input class="mo" type="text" inputmode="decimal" value="15"></label>
+<label>Pet sitting / dog walker<input class="mo" type="text" inputmode="decimal" value=""></label>
+<label>Other monthly<input class="mo" type="text" inputmode="decimal" value=""></label>
+</div>
+<p style="margin:14px 0 6px"><b>3. Once a year</b></p>
+<div class="grid3">
+<label>Annual check-up and boosters<input class="yr" type="text" inputmode="decimal" value="250"></label>
+<label>Licence / registration<input class="yr" type="text" inputmode="decimal" value="20"></label>
+<label>Dental cleaning<input class="yr" type="text" inputmode="decimal" value=""></label>
+<label>Boarding while you travel<input class="yr" type="text" inputmode="decimal" value="200"></label>
+<label>Other yearly<input class="yr" type="text" inputmode="decimal" value=""></label>
+</div>
+<p style="margin:14px 0 6px"><b>4. Emergency vet fund</b> (optional)</p>
+<div class="grid3">
+<label>Target ($)<input id="fund" type="text" inputmode="decimal" value="1200"></label>
+<label>Already saved ($)<input id="have" type="text" inputmode="decimal" value="0"></label>
+<label>Months to build it<input id="months" type="number" min="1" max="60" step="1" value="12"></label>
+</div>
+<div class="out" id="out" aria-live="polite"></div>
+</div>
+<p>Two pets? Run it once per pet and add the results; shared items (a bag of litter for two cats) go in only once. Nothing you type leaves your browser.</p>
+
+<p class="box" style="margin-top:14px"><b>After the first month:</b> the <a href="https://lumenledger.gumroad.com/l/pet-expense-vet-tracker">Pet Expense &amp; Vet Records Tracker</a> ($5, Excel / Google Sheets / LibreOffice) keeps the budget going for up to 6 pets: actual spending by category vs plan, vet bills net of insurance and claims still pending, the vet fund with its target date, and next due dates for vaccines and preventives that you enter from your vet's records.</p>
+
+<h2 id="prices">Finding your own prices</h2>
+<table><thead><tr><th>Cost</th><th>Who to ask</th></tr></thead><tbody>
+<tr><td>Fee and what it includes</td><td>The shelter, rescue or breeder: shelter fees often already cover spay or neuter, microchip or first vaccines</td></tr>
+<tr><td>Exam, vaccines, dental cleaning</td><td>A vet clinic near you: ask for the price list for a new puppy, kitten or adult pet</td></tr>
+<tr><td>Licence</td><td>Your city or county website (rules and fees vary by place and by species)</td></tr>
+<tr><td>Food</td><td>Price of the bag you will buy, divided by the weeks it lasts at the amount on the label, x 4.35 for a month</td></tr>
+<tr><td>Insurance</td><td>Quotes for your pet's age and breed; note the deductible and the reimbursement rate</td></tr>
+<tr><td>Boarding, sitter, walker</td><td>Local rates x the days you expect to be away or at work</td></tr>
+</tbody></table>
+<p>Worked example (the made-up default figures): setup $720 + 12 x $115 + yearly $470 = <b>$2,570</b> in the first year; each following year $1,850, about $154 a month. With a $1,200 vet fund built over 12 months, set aside $254 a month.</p>
+
+<h2 id="faq">FAQ</h2>
+<h3>How much does a dog or cat cost in the first year?</h3>
+<p>Published estimates differ by thousands of dollars because they assume different breeds, cities and vets, and most come from pet-industry companies. A figure for your own case takes three groups of numbers: one-time setup (adoption fee, spay or neuter, microchip, first vaccines, supplies), monthly costs (food, prevention, insurance, litter) and yearly costs (check-up, licence, boarding). The calculator adds them up; the first year is setup + 12 months + yearly costs.</p>
+<h3>Where do I find real prices for my area?</h3>
+<p>Ask the shelter or breeder for the fee and what it already includes (shelter fees often cover spay or neuter, a microchip or first vaccines: enter 0 for those). Ask a local vet clinic for its price list for an exam, vaccines and dental cleaning. Check the licence fee on your city or county website. Price your usual food bag and divide by how long it lasts.</p>
+<h3>How much should I save for vet emergencies?</h3>
+<p>There is no official amount. A practical target is the cost of one emergency visit at a vet near you, or your insurance deductible plus the share the policy does not pay back. Enter the target and how many months you want to take: the calculator gives the monthly amount to move, and stops counting once the target is reached.</p>
+<h3>Is pet insurance cheaper than saving?</h3>
+<p>It depends on the policy and on luck, so this page does not answer it for you. Compare 12 x the monthly premium plus the deductible with the vet fund you could build in the same year; read the policy's waiting periods and exclusions before buying. Enter the premium as a monthly cost to see its effect on the budget.</p>
+<h3>Why spread yearly costs over 12 months?</h3>
+<p>A check-up, a licence renewal or boarding during a trip arrive as one bill. Setting aside one twelfth every month (a sinking fund) turns them into a steady monthly amount, so the month of the check-up does not break the budget.</p>
+
+<h2 id="related">Related</h2>
+<ul>
+<li><a href="../debt-snowball-vs-avalanche/">Debt snowball vs avalanche calculator</a></li>
+<li><a href="../irregular-income-budget-calculator/">Irregular income calculator: how much to pay yourself each month</a></li>
+<li><a href="https://lumenledger.gumroad.com/l/pet-expense-vet-tracker">Pet Expense &amp; Vet Records Tracker</a> (spreadsheet, $5)</li>
+<li><a href="https://lumenledger.gumroad.com/l/sinking-funds-tracker">Sinking Funds Tracker</a> (spreadsheet for yearly costs, pay what you want)</li>
+</ul>
+<p class="note">General information, not veterinary or financial advice. The calculator only adds up the amounts you enter; it suggests no prices, vaccines or treatments. Ask your vet about your pet's care.</p>
+</main>
+<footer class="wrap">© 2026 Lumen &amp; Ledger · Text CC BY 4.0 · <a href="../">Tools</a> · <a href="../about/">About</a> · <a href="../privacy/">Privacy</a> · Contact: lumenledger.tools@proton.me</footer>
+<script src="../scripts/pet_cost.js"></script>
+<script>
+(function(){
+  var C=window.PetCost;function el(id){return document.getElementById(id)}
+  function grab(c){var o={};[].slice.call(document.querySelectorAll('input.'+c)).forEach(function(i,k){o[k]=i.value});return o}
+  function usd(x){return '$'+Math.round(x).toLocaleString('en-US')}
+  function usd2(x){return '$'+x.toFixed(2)}
+  function run(){
+    var p=C.plan(grab('once'),grab('mo'),grab('yr'),el('fund').value,el('have').value,el('months').value);
+    if(p.once+p.monthly+p.yearly===0){el('out').textContent='Enter at least one cost.';return}
+    var h='<table><tbody>';
+    h+='<tr><td>One-time setup</td><td class="num">'+usd(p.once)+'</td></tr>';
+    h+='<tr><td>Monthly costs x 12</td><td class="num">'+usd(p.monthly*12)+'</td></tr>';
+    h+='<tr><td>Yearly costs</td><td class="num">'+usd(p.yearly)+'</td></tr>';
+    h+='<tr><td><b>First year</b></td><td class="num"><b>'+usd(p.first)+'</b> ('+usd(p.firstPerMonth)+'/month)</td></tr>';
+    h+='<tr><td><b>Each following year</b></td><td class="num"><b>'+usd(p.ongoing)+'</b> ('+usd(p.ongoingPerMonth)+'/month, '+usd2(p.perDay)+'/day)</td></tr>';
+    h+='</tbody></table>';
+    h+='<p>Set aside <b>'+usd(p.budgetMonthly)+' a month</b>: '+usd(p.monthly)+' monthly costs + '+usd(p.sinking)+' for yearly costs'+(p.fundMonthly>0?' + '+usd(p.fundMonthly)+' for the vet fund (for '+p.fundMonths+' months)':'')+'.</p>';
+    if(p.fundMonthly>0)h+='<p>Including the vet fund, the first year asks for '+usd(p.firstWithFund)+' in total.</p>';
+    el('out').innerHTML=h;
+  }
+  [].slice.call(document.querySelectorAll('.box input')).forEach(function(i){i.addEventListener('input',run);i.addEventListener('change',run)});
+  run();
+})();
+</script>
+</body>
+</html>
