@@ -206,7 +206,7 @@ td.num,th.num{text-align:right;white-space:nowrap}
       if(x.status==='late')late++;
       h+='<tr><td><b>'+x.form+'</b></td><td>'+x.from+'</td><td>'+nice(x.due)+'</td><td>'+s+'</td></tr>';
     });
-    el('out').innerHTML=(late?'<p><span class="late"><b>'+late+' form'+(late>1?'s':'')+' late.</b></span> See <a href="#missing">what to do if a form is missing</a>.</p>':'<p>Nothing late yet.</p>')+h+'</tbody></table>';
+    el('out').innerHTML=(late?'<p><span class="late"><b>'+late+' form'+(late>1?'s':'')+' late.</b></span> See <a href="#missing">what to do if a form is missing</a>.</p>':'<p>Nothing late yet.</p>')+h+'</tbody></table>'+(sel.length>1?'<p class="note" style="margin-top:10px">Waiting on '+sel.length+' forms from different payers? The <a href="https://lumenledger.gumroad.com/l/tax-document-organizer-2026">Tax Document Organizer 2026</a> ($5 spreadsheet) keeps one row per form and payer, turns a row red when a form is late and logs the date each one arrives.</p>':'');
   }
   boxes.concat([el('today'),el('mail')]).forEach(function(i){i.addEventListener('input',run);i.addEventListener('change',run)});
   run();
