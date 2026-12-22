@@ -16,8 +16,8 @@
     if ((m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2}|\d{4})$/))) { var y = +m[3]; if (y < 100) y += 2000; return mk(y, +m[1], +m[2]); }
     return null;
   }
-  var DT = '(\d{4}-\d{1,2}-\d{1,2}|\d{1,2}\/\d{1,2}\/\d{2,4})';
-  var RE = new RegExp('^\s*' + DT + '(?:\s*(?:to|through|thru|-|\u2013|\u2014)\s*' + DT + ')?\s*(.*)$', 'i');
+  // date: 2027-01-18 or 1/18/2027; regex literal (escapes in a string were lost before R839)
+  var RE = /^\s*(\d{4}-\d{1,2}-\d{1,2}|\d{1,2}\/\d{1,2}\/\d{2,4})(?:\s*(?:to|through|thru|-|–|—)\s*(\d{4}-\d{1,2}-\d{1,2}|\d{1,2}\/\d{1,2}\/\d{2,4}))?\s*(.*)$/i;
   // One day off or range per line: "2026-12-21 to 2027-01-01 Winter break"
   function parseOff(text) {
     var out = [], errors = [];
