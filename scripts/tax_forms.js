@@ -17,6 +17,7 @@
     ['1099-Q', '529 plan or Coverdell distributions', 'Plan manager', '2027-02-01', 'family'],
     ['1098', 'Mortgage interest paid', 'Mortgage servicer', '2027-02-01', 'family'],
     ['1098-E', 'Student loan interest paid', 'Loan servicer', '2027-02-01', 'family'],
+    ['1098-VLI', 'Car loan interest paid (new for 2026)', 'Auto lender', '2027-02-01', 'family'],
     ['1098-T', 'Tuition paid', 'College or university', '2027-02-01', 'family'],
     ['1095-A', 'Health Insurance Marketplace coverage', 'HealthCare.gov or state Marketplace', '2027-02-01', 'family'],
     ['SSA-1099', 'Social Security benefits paid', 'Social Security Administration', '2027-02-01', 'retire'],
