@@ -51,13 +51,14 @@ footer{padding:20px;font-size:.82rem;color:#5b6770}
 {"@type": "Question", "name": "Is Etsy or eBay cheaper for the same item?", "acceptedAnswer": {"@type": "Answer", "text": "Without Offsite Ads, Etsy usually takes less: on a $100 order with no shipping or tax, Etsy fees are $9.95 and eBay fees are $14.00. With an Offsite Ad at 15%, Etsy takes $24.95 on the same order. Store subscriptions, promoted listings, category rates and how often your sales come from ads change the answer, so run your own numbers."}},
 {"@type": "Question", "name": "How do I work out the minimum price for a profit target?", "acceptedAnswer": {"@type": "Answer", "text": "Add up what one order costs you (materials or purchase cost, the postage label, packaging) and the profit you want to keep. The minimum item price is the lowest price at which the payout after platform fees covers both. Because some fees are a percentage and some are fixed, the calculator finds it to the cent for each platform with your shipping charge and sales tax rate."}}
 ,
-{"@type": "Question", "name": "How much can I pay for an item I want to resell?", "acceptedAnswer": {"@type": "Answer", "text": "If you resell, start from the price the item really sells for (sold listings, not asking prices), then take off the platform fees, the postage label, packaging and the profit you want. What is left is the most you can pay for it. Example with a $40 sale, free shipping, 7% sales tax, a $5.00 label, $0.60 packaging and $10 profit: Etsy $20.06, eBay $18.17, Mercari $20.40 and Poshmark $21.40 (the Poshmark buyer pays the label). The calculator shows this for your own numbers in the row 'Most you can pay for the item'."}}
+{"@type": "Question", "name": "How much can I pay for an item I want to resell?", "acceptedAnswer": {"@type": "Answer", "text": "If you resell, start from the price the item really sells for (sold listings, not asking prices), then take off the platform fees, the postage label, packaging and the profit you want. What is left is the most you can pay for it. Example with a $40 sale, free shipping, 7% sales tax, a $5.00 label, $0.60 packaging and $10 profit: Etsy $20.06, eBay $18.17, Mercari $20.40 and Poshmark $21.40 (the Poshmark buyer pays the label). The calculator shows this for your own numbers in the row 'Most you can pay for the item'."}},
+{"@type": "Question", "name": "Does Etsy Share & Save lower my fees?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, on orders that come from links you share yourself. Etsy refunds 4% of the order total (item, shipping and gift wrap, before tax) when the buyer orders within 30 days of clicking your Share & Save link and the last click was not an Offsite Ad. On a $100 order with no shipping or tax, fees drop from $9.95 to $5.95. Source: Etsy Help Center, read December 23, 2026."}}
 ]}
 </script>
 </head>
 <body>
 <header><div class="wrap">
-  <nav><a href="../">Lumen &amp; Ledger</a> · <a href="#calc">Calculator</a> · <a href="#fees">Fee table</a> · <a href="#by-price">Fees by price</a> · <a href="#sourcing">Sourcing</a> · <a href="#usps-2027">USPS 2027</a> · <a href="#faq">FAQ</a></nav>
+  <nav><a href="../">Lumen &amp; Ledger</a> · <a href="#calc">Calculator</a> · <a href="#fees">Fee table</a> · <a href="#by-price">Fees by price</a> · <a href="#sourcing">Sourcing</a> · <a href="#usps-2027">USPS 2027</a> · <a href="#share-save">Share &amp; Save</a> · <a href="#faq">FAQ</a></nav>
   <h1>Etsy vs eBay profit calculator <span style="font-weight:normal">(plus Mercari and Poshmark)</span></h1>
   <p>One order, three platforms: what each one takes, what lands in your account, what you really keep after your costs, and the lowest price that still hits your profit target.</p>
 </div></header>
@@ -77,6 +78,7 @@ footer{padding:20px;font-size:.82rem;color:#5b6770}
 <label>Etsy Offsite Ads rate<select id="offsiteRate"><option value="15">15% (under $10,000 a year on Etsy)</option><option value="12">12% ($10,000 or more)</option></select></label>
 </div>
 <label style="margin-top:12px"><input id="offsite" type="checkbox"> This Etsy order came from an Offsite Ad</label>
+<label style="margin-top:8px"><input id="shareSave" type="checkbox"> This Etsy order came from your own Share &amp; Save link (4% back; <a href="#share-save">how it works</a>)</label>
 <div class="out" id="out" aria-live="polite"></div>
 </div>
 <p>Nothing you type leaves your browser. The default numbers are an example (a $28 item with $5 shipping): replace them with one of your own orders. Sales tax is collected and paid over by the platform; it is not your income, but both platforms charge part of their fee on it, so it changes what you keep.</p>
@@ -97,6 +99,11 @@ footer{padding:20px;font-size:.82rem;color:#5b6770}
 <div class="out" id="uspsOut" aria-live="polite"></div>
 </div>
 <p>This box uses the numbers in the calculator above and changes only the postage label you pay. Free shipping listings absorb the whole increase; if you charge shipping, raising what you charge also raises the fees taken on it.</p>
+
+<h2 id="share-save">Etsy Share &amp; Save: 4% back on orders from your own links</h2>
+<p>If your shop is enrolled in Etsy&rsquo;s Share &amp; Save program and a buyer places an order within 30 days of clicking a link you shared (your shop, a listing, a coupon code; in the <code>yourshopname.etsy.com</code> format), Etsy refunds <b>4% of the order total</b> to your Payment account. The 4% is calculated the same way as the transaction fee: item price plus shipping and gift wrap, before sales tax. It does not count if the buyer&rsquo;s last click before buying was an Offsite Ad, or if the link was sent through Etsy Messages or placed in a listing description.</p>
+<p>On a $100 order with no shipping or tax, Etsy&rsquo;s fees go from $9.95 to <b>$5.95</b> with the refund, against $14.00 on eBay. On the example order above ($28 item, $5 shipping) the refund is $1.32 and the minimum price for a $10 profit on Etsy drops from $18.87 to $17.86. Tick the Share &amp; Save box in the calculator to see your own order. Etsy&rsquo;s help article also says that from October 20 to January 4 enrolled sellers earn 6.5% back instead of 4%; the calculator uses the regular 4%.</p>
+<p class="note">Source: Etsy Help Center, <a href="https://help.etsy.com/hc/en-us/articles/16981332744087-How-to-Save-on-Etsy-Fees-with-the-Share-Save-Program">How to Save on Etsy Fees with the Share &amp; Save Program</a> (read December 23, 2026). Pinterest pins and your own website count as links you share, so traffic you bring yourself costs less than traffic Etsy brings through Offsite Ads.</p>
 
 <h2 id="fees">US fee table used by the calculator</h2>
 <table><thead><tr><th>Fee</th><th>Etsy US</th><th>eBay US (most categories)</th><th>Mercari US</th><th>Poshmark US</th></tr></thead><tbody>
@@ -145,6 +152,8 @@ footer{padding:20px;font-size:.82rem;color:#5b6770}
 <p>Both platforms take their percentage on shipping as well as on the item. If you charge $5 shipping and pay $4.50 for the label, the fees on that $5 still come out of your payout. The calculator keeps shipping charged and postage paid separate so you can see it.</p>
 <h3>Do I have to report this income?</h3>
 <p>Yes, sales and profits are reportable whether or not you get a Form 1099-K. For 2026 payments the federal 1099-K threshold for platforms is more than $20,000 and more than 200 transactions, and some states use lower thresholds (IRS Fact Sheet FS-2025-08 and <a href="https://www.irs.gov/businesses/understanding-your-form-1099-k">Understanding your Form 1099-K</a>). Keep your own record of fees and costs: the 1099-K gross is before fees and refunds.</p>
+<h3>Does Etsy Share &amp; Save lower my fees?</h3>
+<p>Yes, on orders that come from links you share yourself. Etsy refunds 4% of the order total (item, shipping and gift wrap, before tax) when the buyer orders within 30 days of clicking your Share &amp; Save link and the last click was not an Offsite Ad. On a $100 order with no shipping or tax, fees drop from $9.95 to $5.95. Source: Etsy Help Center, read December 23, 2026. <a href="#share-save">Details</a>.</p>
 
 <h2 id="related">Related</h2>
 <ul>
@@ -163,7 +172,7 @@ footer{padding:20px;font-size:.82rem;color:#5b6770}
 (function(){
   var S=window.SellerFees;function el(id){return document.getElementById(id)}
   function usd(x){var s=Math.abs(x).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});return (x<0?'-$':'$')+s}
-  var ids=['price','shipping','taxPct','target','cogs','postage','packaging','offsiteRate','offsite'];
+  var ids=['price','shipping','taxPct','target','cogs','postage','packaging','offsiteRate','offsite','shareSave'];
   function run(){
     var v={};ids.forEach(function(i){var e=el(i);v[i]=e.type==='checkbox'?e.checked:e.value});
     var r=S.calc(v),E=r.etsy,B=r.ebay,M=r.mercari,Q=r.poshmark;
@@ -175,6 +184,7 @@ footer{padding:20px;font-size:.82rem;color:#5b6770}
     h+=row('Transaction / final value / selling fee',usd(E.fees.transaction),usd(B.fees.finalValue),usd(M.fees.selling),usd(Q.fees.commission));
     h+=row('Payment processing',usd(E.fees.processing),'included','none','none');
     h+=row('Offsite Ads',v.offsite?usd(E.fees.offsite):'-','-','-','-');
+    if(v.shareSave)h+=row('Share &amp; Save refund',v.offsite?'- (Offsite Ad order)':usd(-E.fees.shareSave),'-','-','-');
     h+=row('Per-order fee','-',usd(B.fees.perOrder),'-','-');
     h+=row('Total fees',usd(E.fees.total),usd(B.fees.total),usd(M.fees.total),usd(Q.fees.total),true);
     h+=row('Payout (item + shipping - fees)',usd(E.payout),usd(B.payout),usd(M.payout),usd(Q.payout)+'*');
