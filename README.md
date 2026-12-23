@@ -64,18 +64,19 @@ Spreadsheet templates (Excel / Google Sheets) from the store at https://lumenled
 - [Plug-in Solar Buyer's Checklist for Renters (US, 2026)](https://lumenledger.gumroad.com/l/plugin-solar-renters) - $7
 - [RMD & QCD Tracker 2027: every IRA, 401(k), 403(b) in one sheet (Excel / Google Sheets)](https://lumenledger.gumroad.com/l/rmd-qcd-tracker-2027) - $7
 - [Seed Starting Planner 2027: Start Dates for 34 Vegetables from Your Frost Date (Excel / Google Sheets)](https://lumenledger.gumroad.com/l/seed-starting-planner-2027) - $5
+- [Seller Tax Season Kit 2027: Etsy/eBay Profit, 1099-NEC & Tax Forms (Excel / Google Sheets)](https://lumenledger.gumroad.com/l/seller-tax-season-kit-2027) - $12
 - [Subscription Audit 2027: Find What to Cancel and the Last Day to Cancel It (Excel / Google Sheets)](https://lumenledger.gumroad.com/l/subscription-audit-2027) - $4
 - [Tax Document Organizer 2026 (US): Know Which W-2s & 1099s Are Late + Printable Checklist](https://lumenledger.gumroad.com/l/tax-document-organizer-2026) - $5
 - [Wedding Budget Planner 2027: Monthly Savings, Vendor Deposits & Guest Cost (Excel / Google Sheets)](https://lumenledger.gumroad.com/l/wedding-budget-planner) - $7
 - [Bill Calendar 2027: Dashboard + Printable PDF - every due date, paid vs unpaid (Excel/Sheets)](https://lumenledger.gumroad.com/l/bill-calendar-2027) - free / pay what you want
 - [Christmas Dinner Planner (Excel / Google Sheets)](https://lumenledger.gumroad.com/l/christmas-dinner-planner) - free / pay what you want
 - [Cookie Exchange Planner (Excel / Google Sheets)](https://lumenledger.gumroad.com/l/cookie-exchange-planner) - free / pay what you want
-- [Debt Payoff Planner: Snowball vs Avalanche (Excel / Google Sheets)](https://lumenledger.gumroad.com/l/debt-payoff-planner) - free / pay what you want
+- [Debt Payoff Planner 2027: Snowball vs Avalanche - Debt-Free Date & Total Interest (Excel / Google Sheets)](https://lumenledger.gumroad.com/l/debt-payoff-planner) - free / pay what you want
 - [Electric & Gas Bill Tracker + Plan Comparison (Excel, US)](https://lumenledger.gumroad.com/l/utility-bill-tracker) - free / pay what you want
 - [Etsy vs eBay Fee & Minimum Price Calculator 2027 (free Excel / Google Sheets)](https://lumenledger.gumroad.com/l/etsy-ebay-fee-calculator) - free / pay what you want
 - [Holiday Budget Planner (Excel template)](https://lumenledger.gumroad.com/l/holiday-budget-planner) - free / pay what you want
 - [Secret Santa Organizer Kit (Excel template)](https://lumenledger.gumroad.com/l/secret-santa-organizer-kit) - free / pay what you want
-- [Sinking Funds Tracker (Excel / Google Sheets)](https://lumenledger.gumroad.com/l/sinking-funds-tracker) - free / pay what you want
+- [Sinking Funds Tracker 2027: How Much to Save Each Month for Every Non-Monthly Bill (Excel / Google Sheets)](https://lumenledger.gumroad.com/l/sinking-funds-tracker) - free / pay what you want
 - [Thanksgiving Dinner Planner (Excel)](https://lumenledger.gumroad.com/l/thanksgiving-dinner-planner) - free / pay what you want
 - [White Elephant Party Kit (Excel: number slips, rules card, steal tracker)](https://lumenledger.gumroad.com/l/white-elephant-party-kit) - free / pay what you want
 
