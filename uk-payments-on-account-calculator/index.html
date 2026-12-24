@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Payments on account calculator: what you pay on 31 January and 31 July 2027</title>
+<meta name="description" content="UK Self Assessment payments on account calculator: balancing payment for 2025-26, the two 2026-27 instalments, the total due by 31 January 2027, the £1,000 and 80% exceptions, and the interest risk if you reduce with SA303. Rules from gov.uk. Free, in your browser.">
+<link rel="canonical" href="https://lumen-ledger.github.io/uk-payments-on-account-calculator/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Lumen &amp; Ledger">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Payments on account calculator: what you pay on 31 January and 31 July 2027">
+<meta property="og:description" content="UK Self Assessment payments on account calculator: balancing payment for 2025-26, the two 2026-27 instalments, the total due by 31 January 2027, the £1,000 and 80% exceptions, and the interest risk if you reduce with SA303. Rules from gov.uk. Free, in your browser.">
+<meta property="og:url" content="https://lumen-ledger.github.io/uk-payments-on-account-calculator/">
+<meta name="twitter:card" content="summary">
+<style>
+:root{--navy:#0F2A3D;--sun:#F2B33D;--paper:#F7F5EF;--line:#d9d4c7;--warn:#C2452D}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--paper);color:var(--navy)}
+header{background:var(--navy);color:#fff;padding:32px 20px}
+.wrap{max-width:760px;margin:0 auto}
+header h1{margin:0;font-size:1.7rem}
+header p{margin:8px 0 0;color:#d6dde2}
+nav{font-size:.9rem;margin-bottom:10px}nav a{color:var(--sun)}
+main{padding:24px 20px}
+h2{font-size:1.15rem;margin:28px 0 6px}
+ul,ol{padding-left:20px}
+table{border-collapse:collapse;width:100%;font-size:.93rem;margin:10px 0}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#ece8dc}
+.note{border-left:4px solid var(--warn);background:#fff;padding:10px 14px;font-size:.93rem}
+.box{border:1px solid var(--line);background:#fff;padding:14px 16px}
+.box label{display:block;font-size:.9rem;margin-top:8px}
+.box input,.box select{width:100%;max-width:300px;padding:6px;font:inherit}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+.out{font-size:1.02rem;margin-top:12px}
+.late{color:#C2452D}
+footer{padding:20px;font-size:.82rem;color:#5b6770}
+h3{font-size:1rem;margin:18px 0 4px}
+td.num,th.num{text-align:right;white-space:nowrap}
+</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How are payments on account calculated?", "acceptedAnswer": {"@type": "Answer", "text": "Each payment is usually half of the tax you owed through Self Assessment the previous year, including Class 4 National Insurance. If your 2025-26 Self Assessment tax was £3,000, you pay £1,500 by 31 January 2027 and £1,500 by 31 July 2027 towards 2026-27."}}, {"@type": "Question", "name": "Why is my 31 January bill so high in my first year?", "acceptedAnswer": {"@type": "Answer", "text": "With no payments on account made the year before, 31 January covers the whole of last year's bill plus the first payment on account for the current year. On gov.uk's £3,000 example that is £3,000 + £1,500 = £4,500 by 31 January, then £1,500 in July."}}, {"@type": "Question", "name": "Do I have to make payments on account?", "acceptedAnswer": {"@type": "Answer", "text": "Not if the tax you owed through Self Assessment last year was less than £1,000, or if more than 80% of last year's tax was paid outside Self Assessment, for example through your tax code. Otherwise yes."}}, {"@type": "Question", "name": "Are Capital Gains Tax and student loan repayments included in payments on account?", "acceptedAnswer": {"@type": "Answer", "text": "No. On gov.uk they are part of the balancing payment due on 31 January, not of the payments on account. Enter them separately in the calculator and they are added to the 31 January total only."}}, {"@type": "Question", "name": "What happens if I reduce my payments on account and earn more?", "acceptedAnswer": {"@type": "Answer", "text": "HMRC charges interest on the difference. At the 8.00% late payment rate from 24 November 2026, a shortfall of £500 on each 2026-27 instalment paid on 31 January 2028 costs about £60.16 (£40.00 on the January instalment for 365 days, £20.16 on the July one for 184 days), assuming the rate does not change."}}, {"@type": "Question", "name": "Does Making Tax Digital change payments on account?", "acceptedAnswer": {"@type": "Answer", "text": "No. Making Tax Digital for Income Tax, compulsory from 6 April 2027 for sole traders and landlords with qualifying income over £30,000 on their 2025-26 return, changes record keeping and adds quarterly updates (due 7 August, 7 November, 7 February and 7 May). Payments on account are still due on 31 January and 31 July."}}]}
+</script>
+</head>
+<body>
+<header><div class="wrap">
+  <nav><a href="../">Lumen &amp; Ledger</a> · <a href="#calculator">Calculator</a> · <a href="#rules">Rules</a> · <a href="#reduce">Reducing (SA303)</a> · <a href="#faq">FAQ</a> · <a href="#sources">Sources</a></nav>
+  <h1>Payments on account calculator: what you pay on 31 January and 31 July 2027</h1>
+  <p>Enter your 2025 to 2026 Self Assessment figures and see the balancing payment, the two payments on account for 2026 to 2027, the total due by 31 January 2027 and the July 2027 instalment. Optional: what it costs in interest if you reduce your payments on account and the bill turns out higher.</p>
+</div></header>
+<main class="wrap">
+<p class="note">General information, not tax advice. The calculator applies the rules published on gov.uk (read 11 December 2026) to the numbers you type; it does not work out your tax. Take the figures from your 2025 to 2026 tax calculation (SA302 or the online return). Nothing you type leaves your browser.</p>
+
+<h2 id="calculator">Calculator</h2>
+<div class="box">
+<div class="grid">
+<label>2025-26 Income Tax + Class 4 NI, total (£)<input id="total" type="number" min="0" step="1" inputmode="decimal" value="3000"></label>
+<label>Of which already paid outside Self Assessment: PAYE tax code, tax taken from interest (£)<input id="deducted" type="number" min="0" step="1" inputmode="decimal" value="0"></label>
+<label>Payments on account already made for 2025-26 (31 Jan 2026 + 31 Jul 2026) (£)<input id="paid" type="number" min="0" step="1" inputmode="decimal" value="1800"></label>
+<label>Capital Gains Tax for 2025-26 (£, optional)<input id="cgt" type="number" min="0" step="1" inputmode="decimal" value="0"></label>
+<label>Student loan repayment due through Self Assessment (£, optional)<input id="sl" type="number" min="0" step="1" inputmode="decimal" value="0"></label>
+</div>
+<div class="out" id="out" aria-live="polite"></div>
+</div>
+<p>The default figures reproduce the gov.uk example: a £3,000 bill with £1,800 already paid on account gives a £1,200 balancing payment plus a £1,500 first payment on account, £2,700 by 31 January.</p>
+
+<h2 id="rules">How payments on account work (gov.uk rules)</h2>
+<ul>
+<li><b>Who pays them:</b> everyone in Self Assessment, unless the tax owed last year was less than £1,000, or more than 80% of last year's tax was paid outside Self Assessment (for example through a tax code or tax already taken from savings interest).</li>
+<li><b>How much:</b> each payment is usually half of the tax owed the previous year, including Class 4 National Insurance if you are self-employed.</li>
+<li><b>When:</b> by midnight on 31 January and 31 July.</li>
+<li><b>Balancing payment:</b> total tax owed minus the payments on account already made, due by 31 January after the end of the tax year. Capital Gains Tax and student loan repayments go into the balancing payment, not into the payments on account.</li>
+</ul>
+<table><thead><tr><th>Due by</th><th>What</th></tr></thead><tbody>
+<tr><td>31 January 2027</td><td>Balancing payment for 2025-26 + 1st payment on account for 2026-27 (and the 2025-26 online return)</td></tr>
+<tr><td>31 July 2027</td><td>2nd payment on account for 2026-27</td></tr>
+<tr><td>31 January 2028</td><td>Balancing payment for 2026-27 + 1st payment on account for 2027-28</td></tr>
+</tbody></table>
+<p><b>The first-year jump.</b> If you made no payments on account last year (your first year with a Self Assessment bill of £1,000 or more), 31 January asks for the whole of last year's bill plus half of it again: 150% of the bill. With the gov.uk figure of £3,000 that is £4,500, then £1,500 more in July.</p>
+
+<h2 id="reduce">Reducing payments on account (SA303) and the interest risk</h2>
+<p>If you know your 2026-27 tax will be lower than 2025-26, you can ask HMRC to reduce your payments on account, online or by post with form SA303. If you reduce them and the bill turns out higher, HMRC charges interest on the difference. The late payment interest rate is 8.00% a year from 24 November 2026 (Bank of England base rate + 4%); it changes when the base rate changes. The Bank of England held Bank Rate at 4% on 17 December 2026; its next decision is due on 4 February 2027, so check the rate again after that date.</p>
+<div class="box">
+<div class="grid">
+<label>Your estimate of 2026-27 tax through Self Assessment (£)<input id="est" type="number" min="0" step="1" inputmode="decimal" value="2000"></label>
+<label>What 2026-27 tax actually turns out to be (£, a "what if")<input id="act" type="number" min="0" step="1" inputmode="decimal" value="3000"></label>
+</div>
+<div class="out" id="redOut" aria-live="polite"></div>
+</div>
+<p>Estimate only: interest is worked out as simple daily interest at a constant 8.00% on the shortfall of each instalment (compared with the lower of the original payment and half the actual tax), from 31 January and 31 July 2027 until 31 January 2028. HMRC's own figure on your statement is the one that counts.</p>
+
+<h2 id="july">Saving for the July payment</h2>
+<p>The 31 July instalment arrives when many people have forgotten it. Setting aside one sixth of it every month from February to July covers it; the calculator shows the monthly amount. The free sinking funds tracker spreadsheet in the downloads on the <a href="../">home page</a> keeps it next to your other yearly costs.</p>
+
+<h2 id="mtd">Making Tax Digital from April 2027: does it change these payments?</h2>
+<p>Making Tax Digital for Income Tax changes how you keep records and report, not how payments on account are worked out: the 31 January and 31 July payments described above stay as they are (see gov.uk below for any later change).</p>
+<ul>
+<li><strong>Who joins on 6 April 2027:</strong> sole traders and landlords whose qualifying income on their 2025-26 tax return is over £30,000. Qualifying income is self-employment plus property income <em>before</em> expenses (turnover); employment wages, dividends and pensions do not count. gov.uk's example: £25,000 rent + £27,000 self-employment = £52,000. Over £50,000 for 2024-25 meant starting on 6 April 2026; over £20,000 for 2026-27 means 6 April 2028.</li>
+<li><strong>Quarterly updates:</strong> totals for each income and expense category, cumulative from 6 April, sent with compatible software by 7 August, 7 November, 7 February and 7 May. They are summaries, not tax returns.</li>
+<li><strong>Penalties:</strong> HMRC will not apply penalty points for late quarterly updates in the 2026-27 tax year. After that, each late update gets a point and 4 points mean a £200 penalty.</li>
+</ul>
+<p>HMRC writes to people who need to join after reviewing their return. Check exemptions and your own position on gov.uk; this page is general information, not tax advice.</p>
+
+<h2 id="faq">FAQ</h2>
+<h3>How are payments on account calculated?</h3>
+<p>Each payment is usually half of the tax you owed through Self Assessment the previous year, including Class 4 National Insurance. If your 2025-26 Self Assessment tax was £3,000, you pay £1,500 by 31 January 2027 and £1,500 by 31 July 2027 towards 2026-27.</p>
+<h3>Why is my 31 January bill so high in my first year?</h3>
+<p>With no payments on account made the year before, 31 January covers the whole of last year's bill plus the first payment on account for the current year. On gov.uk's £3,000 example that is £3,000 + £1,500 = £4,500 by 31 January, then £1,500 in July.</p>
+<h3>Do I have to make payments on account?</h3>
+<p>Not if the tax you owed through Self Assessment last year was less than £1,000, or if more than 80% of last year's tax was paid outside Self Assessment, for example through your tax code. Otherwise yes.</p>
+<h3>Are Capital Gains Tax and student loan repayments included in payments on account?</h3>
+<p>No. On gov.uk they are part of the balancing payment due on 31 January, not of the payments on account. Enter them separately in the calculator and they are added to the 31 January total only.</p>
+<h3>What happens if I reduce my payments on account and earn more?</h3>
+<p>HMRC charges interest on the difference. At the 8.00% late payment rate from 24 November 2026, a shortfall of £500 on each 2026-27 instalment paid on 31 January 2028 costs about £60.16 (£40.00 on the January instalment for 365 days, £20.16 on the July one for 184 days), assuming the rate does not change.</p>
+
+<h3>Does Making Tax Digital change payments on account?</h3>
+<p>No. Making Tax Digital for Income Tax, compulsory from 6 April 2027 for sole traders and landlords with qualifying income over £30,000 on their 2025-26 return, changes record keeping and adds quarterly updates (due 7 August, 7 November, 7 February and 7 May). Payments on account are still due on 31 January and 31 July.</p>
+
+<h2 id="related">Related</h2>
+<ul>
+<li><a href="../uk-bank-holidays-2027-leave-planner/">UK bank holidays 2027: annual leave planner</a></li>
+<li><a href="../debt-snowball-vs-avalanche/">Debt snowball vs avalanche calculator</a></li>
+<li><a href="https://lumenledger.gumroad.com/l/money-reset-bundle">2027 Money Reset bundle</a> (bill calendar, debt payoff planner and sinking funds tracker spreadsheets, $7)</li>
+</ul>
+
+<h2 id="sources">Sources (read 2026-12-11)</h2>
+<ul>
+<li>GOV.UK, <a href="https://www.gov.uk/understand-self-assessment-statement/payments-on-account">Understand your Self Assessment tax bill: payments on account</a>: who pays, £1,000 and 80% exceptions, half of last year's tax, 31 January and 31 July, balancing payment including capital gains and student loans, reducing payments on account (online or SA303) and interest if reduced too much, worked examples £3,000/£1,800/£1,200 and £4,500.</li>
+<li>GOV.UK, <a href="https://www.gov.uk/government/publications/rates-and-allowances-hmrc-interest-rates-for-late-and-early-payments/rates-and-allowances-hmrc-interest-rates">Rates and allowances: HMRC interest rates</a> (updated 6 November 2026): late payment interest 8.00% from 24 November 2026 (7.75% from 9 January 2026), set at base rate + 4% from 6 April 2025.</li>
+<li>Bank of England, <a href="https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/december-2026">Bank Rate maintained at 4% - December 2026 Monetary Policy Summary</a> (announced 17 December 2026, checked 23 December 2026).</li>
+<li>GOV.UK, <a href="https://www.gov.uk/guidance/find-out-if-and-when-you-need-to-use-making-tax-digital-for-income-tax">Find out if and when you need to use Making Tax Digital for Income Tax</a> (updated 26 March 2026; read 2026-12-18): £50,000/£30,000/£20,000 thresholds and start dates, HMRC letters.</li>
+<li>GOV.UK, <a href="https://www.gov.uk/guidance/work-out-your-qualifying-income-for-making-tax-digital-for-income-tax">Work out your qualifying income</a> (updated 11 September 2026; read 2026-12-18): turnover before expenses, excluded income, £52,000 example.</li>
+<li>GOV.UK, <a href="https://www.gov.uk/guidance/use-making-tax-digital-for-income-tax/send-quarterly-updates">Send quarterly updates</a> (updated 18 November 2026; read 2026-12-18): cumulative category totals, deadlines 7 August/7 November/7 February/7 May, no penalty points in 2026-27, 4 points = £200.</li>
+</ul>
+</main>
+<footer class="wrap">© 2026 Lumen &amp; Ledger · Text CC BY 4.0 · <a href="../">Tools</a> · <a href="../about/">About</a> · <a href="../privacy/">Privacy</a> · Contact: lumenledger.tools@proton.me</footer>
+<script src="../scripts/uk_poa.js"></script>
+<script>
+(function(){
+  var P=window.UkPoa;
+  function el(id){return document.getElementById(id)}
+  function m(x){return '£'+x.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2})}
+  function run(){
+    var r=P.plan({total:el('total').value,deducted:el('deducted').value,poaPaid:el('paid').value,cgt:el('cgt').value,studentLoan:el('sl').value}),h;
+    if(r.test.reason==='under1000')h='Tax owed through Self Assessment for 2025-26: <b>'+m(r.test.sa)+'</b>, under £1,000: <b>no payments on account</b> for 2026-27.';
+    else if(r.test.reason==='over80')h='More than 80% of your 2025-26 tax ('+(r.test.share*100).toFixed(1)+'%) was paid outside Self Assessment: <b>no payments on account</b> for 2026-27.';
+    else h='Tax owed through Self Assessment for 2025-26: <b>'+m(r.test.sa)+'</b>. Payments on account for 2026-27: <b>2 × '+m(r.poa)+'</b>.';
+    h+='<br>Balancing payment for 2025-26: <b>'+(r.credit?'none: payments on account were '+m(r.credit)+' more than the tax (here deducted from the 31 January total; check how it shows on your HMRC statement)':m(r.balancing))+'</b>.';
+    h+='<br><b>Due by 31 January 2027: '+m(r.jan)+'</b>';
+    h+='<br><b>Due by 31 July 2027: '+m(r.jul)+'</b>'+(r.jul?' (set aside '+m(r.monthlyForJuly)+' a month from February)':'');
+    el('out').innerHTML=h;
+    var orig=r.poa,o=el('redOut');
+    if(!orig){o.textContent='No payments on account to reduce with these figures.';return}
+    if(el('est').value===''||Number(el('est').value)>=orig*2){o.textContent='Your 2026-27 estimate is not lower than the 2025-26 figure: nothing to reduce.';return}
+    var x=P.reduction(orig,el('est').value,el('act').value);
+    var t='Reduced payments on account: <b>2 × '+m(x.reduced)+'</b> instead of 2 × '+m(orig)+' ('+m(x.saved*2)+' less paid in 2027).';
+    t+=x.shortfall?'<br>If the actual tax is the figure above: shortfall '+m(x.shortfall)+' on each instalment, estimated interest <b>'+m(x.interest)+'</b> if paid on 31 January 2028.':'<br>With that actual tax the reduction was not too large: no interest from the reduction.';
+    o.innerHTML=t;
+  }
+  ['total','deducted','paid','cgt','sl','est','act'].forEach(function(id){el(id).addEventListener('input',run)});
+  run();
+})();
+</script>
+</body>
+</html>
