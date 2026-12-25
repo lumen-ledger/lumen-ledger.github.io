@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index,follow">
+<title>W-2 box 12 codes lookup 2026: D, DD, W, new TP and TT</title>
+<meta name="description" content="Type the letters in box 12 of your 2026 W-2 (D, DD, W, AA...) and see what each code means, whether it is in your box 1 wages, and the new codes TP (tips), TT (overtime) and TA. All 33 IRS codes, free, runs in your browser.">
+<link rel="canonical" href="https://lumen-ledger.github.io/w2-box-12-codes-lookup/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Lumen &amp; Ledger">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="W-2 box 12 codes lookup 2026: D, DD, W, new TP and TT">
+<meta property="og:description" content="Type the letters in box 12 of your 2026 W-2 and see what each code means, whether it is in your box 1 wages, and the new codes TP (tips), TT (overtime) and TA.">
+<meta property="og:url" content="https://lumen-ledger.github.io/w2-box-12-codes-lookup/">
+<meta name="twitter:card" content="summary">
+<style>
+:root{--navy:#0F2A3D;--sun:#F2B33D;--paper:#F7F5EF;--line:#d9d4c7;--warn:#C2452D}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--paper);color:var(--navy)}
+header{background:var(--navy);color:#fff;padding:32px 20px}
+.wrap{max-width:760px;margin:0 auto}
+header h1{margin:0;font-size:1.7rem}
+header p{margin:8px 0 0;color:#d6dde2}
+nav{font-size:.9rem;margin-bottom:10px}nav a{color:var(--sun)}
+main{padding:24px 20px}
+h2{font-size:1.15rem;margin:28px 0 6px}
+h3{font-size:1rem;margin:16px 0 2px}
+ul,ol{padding-left:20px}
+table{border-collapse:collapse;width:100%;font-size:.93rem;margin:10px 0}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:middle}
+th{background:#ece8dc}
+td input{width:100%;font:inherit;font-size:.9rem;padding:4px}
+.note{border-left:4px solid var(--warn);background:#fff;padding:10px 14px;font-size:.93rem}
+.box{border:1px solid var(--line);background:#fff;padding:14px 16px}
+.box label{display:block;font-size:.9rem;margin-top:8px}
+.box textarea{width:100%;font:inherit;padding:6px;min-height:140px}
+.box input[type=number]{width:100%;max-width:160px;padding:6px;font:inherit}
+button{font:inherit;padding:8px 14px;margin:10px 8px 0 0;border:1px solid var(--navy);background:var(--navy);color:#fff;cursor:pointer;border-radius:3px}
+button.light{background:#fff;color:var(--navy)}
+button.s{padding:2px 9px;margin:0 2px}
+.err{color:var(--warn)}
+.lock{color:var(--warn);font-weight:700}
+footer{padding:20px;font-size:.82rem;color:#5b6770}
+.out{font-size:1.05rem}.big{font-size:1.5rem;font-weight:700}
+select{font:inherit;padding:6px}
+.res td.n{text-align:right}
+details{margin-top:10px}summary{cursor:pointer;font-weight:600}
+td select{width:100%;font-size:.85rem;padding:3px}
+.scroll{overflow-x:auto}
+.res td{vertical-align:top}.amt{font-size:.85rem;color:#5b6770}.tag{background:var(--sun);color:var(--navy);font-size:.72rem;padding:1px 5px;border-radius:3px;font-weight:700}tr.new td{background:#fff8e6}tr.unk td{background:#fbeae6}th.grp{background:var(--navy);color:#fff}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <nav><a href="../">Lumen &amp; Ledger</a> · <a href="#lookup">Lookup</a> · <a href="#new">New codes</a> · <a href="#all">All codes</a> · <a href="#limits">Limits</a> · <a href="#faq">FAQ</a></nav>
+  <h1>W-2 box 12 codes: what each letter means</h1>
+  <p>Type the letters from box 12 of your W-2 for 2026 (the one that arrives by February 1, 2027), with the amounts if you like. See what each code is, whether it is already in your box 1 wages and what it can mean for your return, including the new codes TP, TT and TA. Runs in your browser: nothing is saved.</p>
+</div></header>
+<main class="wrap">
+
+<p class="note">General information, not tax advice. Code descriptions are the IRS wording from the General Instructions for Forms W-2 and W-3 (2026), Form W-2 Reference Guide for Box 12 Codes, read on 22 December 2026. Those instructions are written for employers: the "what it can mean for you" column is a plain-language pointer, not a rule. When in doubt ask your employer (only they can correct a W-2) or a tax professional.</p>
+
+<h2 id="lookup">Your box 12 codes</h2>
+<div class="box">
+  <label for="codes">Letters from box 12a, 12b, 12c, 12d (amounts optional), for example <b>D 6500, DD 8240</b></label>
+  <textarea id="codes" spellcheck="false" style="min-height:110px"></textarea>
+  <button type="button" class="light" id="example">Load the example</button><button type="button" class="light" id="clear">Clear</button>
+  <div id="res" class="out scroll" aria-live="polite"></div>
+</div>
+
+<h2 id="new">New on 2026 W-2s: TP, TT, TA and box 14b</h2>
+<ul>
+<li><b>TP, cash tips reported to the employer.</b> The deduction for qualified tips (P.L. 119-21) lets certain workers deduct up to $25,000 of qualified tips for tax years 2025 to 2028. When there is a TP amount, box 14b shows up to two Treasury Tipped Occupation Codes; "000" means some tips came from an occupation that does not qualify.</li>
+<li><b>TT, qualified overtime compensation.</b> Only the extra half of time-and-a-half is reported with code TT, not the whole overtime pay. The overtime deduction is up to $12,500 ($25,000 if married filing jointly).</li>
+<li><b>TA, Trump account contributions.</b> From July 4, 2026, employers may contribute up to $2,500 a year to a Trump account of an employee or a dependent.</li>
+<li><b>Box 14 split.</b> Box 14 is now 14a (other information from your employer) and 14b (tipped occupation codes).</li>
+</ul>
+<p style="font-size:.9rem">Both deductions are claimed on Schedule 1-A and flow to Form 1040 (in the 2025 instructions, line 13b takes the amount from Schedule 1-A, line 38). Eligibility has conditions beyond what a W-2 shows, for example which occupations qualify: read the 2026 Schedule 1-A instructions when the IRS publishes them, or ask a tax professional. Do not assume every employer reports TP or TT: if you received tips or overtime and see no code, ask your employer.</p>
+
+<p class="box"><b>Getting every form together?</b> The free <a href="../tax-forms-arrival-dates-2027/">tax forms arrival dates 2027</a> page shows when each W-2, 1099 and 1098 must reach you (W-2 by February 1, 2027) and what to do if one is missing. To tick them off as they arrive, the <a href="https://lumenledger.gumroad.com/l/tax-document-organizer-2026">Tax Document Organizer</a> (Excel / Google Sheets) lists every form you expect (a W-2 for each employer), fills in its due date and flags what is late.</p>
+
+<h2 id="all">All 33 box 12 codes (2026)</h2>
+<p style="font-size:.9rem">The IRS list has no codes I, O, U or X. "Box 1" shows what the IRS code instructions say about box 1 (wages, tips, other compensation); where they say nothing, the column says so.</p>
+<div class="scroll"><table class="res"><tr><th>Code</th><th>IRS description</th><th>Box 1</th></tr>
+<tr><th colspan="3" class="grp">New for 2026</th></tr><tr id="code-ta"><td><b>TA</b></td><td>Employer contributions under a section 128 Trump account contribution program paid to a Trump account of an employee or a dependent of an employee</td><td>Not stated in the code instructions</td></tr><tr id="code-tp"><td><b>TP</b></td><td>Total amount of cash tips reported to the employer</td><td>Tips you reported to your employer are part of box 1.</td></tr><tr id="code-tt"><td><b>TT</b></td><td>Total amount of qualified overtime compensation</td><td>Not stated in the code instructions</td></tr><tr><th colspan="3" class="grp">Retirement plans</th></tr><tr id="code-d"><td><b>D</b></td><td>Elective deferrals under a section 401(k) cash or deferred arrangement plan (including a SIMPLE 401(k) arrangement)</td><td>Not in box 1: elective deferrals are left out of box 1.</td></tr><tr id="code-e"><td><b>E</b></td><td>Elective deferrals under a section 403(b) salary reduction agreement</td><td>Not in box 1: elective deferrals are left out of box 1.</td></tr><tr id="code-f"><td><b>F</b></td><td>Elective deferrals under a section 408(k)(6) salary reduction SEP (this includes elective deferrals made to a Roth SEP IRA)</td><td>Not stated in the code instructions</td></tr><tr id="code-g"><td><b>G</b></td><td>Elective deferrals and employer contributions (including nonelective deferrals) to a section 457(b) deferred compensation plan</td><td>Not stated in the code instructions</td></tr><tr id="code-h"><td><b>H</b></td><td>Elective deferrals to a section 501(c)(18)(D) tax-exempt organization plan</td><td>Included in box 1 as wages.</td></tr><tr id="code-s"><td><b>S</b></td><td>Employee salary reduction contributions under a section 408(p) SIMPLE plan (this includes salary reduction contributions made to a Roth SIMPLE IRA)</td><td>Not in box 1 (but included in boxes 3 and 5).</td></tr><tr id="code-y"><td><b>Y</b></td><td>Deferrals under a section 409A nonqualified deferred compensation plan</td><td>Not stated in the code instructions</td></tr><tr id="code-z"><td><b>Z</b></td><td>Income under a nonqualified deferred compensation plan that fails to satisfy section 409A</td><td>Also reported in box 1.</td></tr><tr id="code-aa"><td><b>AA</b></td><td>Designated Roth contributions under a section 401(k) plan</td><td>Included in box 1: Roth money is after tax.</td></tr><tr id="code-bb"><td><b>BB</b></td><td>Designated Roth contributions under a section 403(b) plan</td><td>Included in box 1: Roth money is after tax.</td></tr><tr id="code-ee"><td><b>EE</b></td><td>Designated Roth contributions under a governmental section 457(b) plan</td><td>Included in box 1: Roth money is after tax.</td></tr><tr><th colspan="3" class="grp">Health coverage and accounts</th></tr><tr id="code-r"><td><b>R</b></td><td>Employer contributions to an Archer MSA</td><td>Also reported in boxes 1, 3 and 5.</td></tr><tr id="code-w"><td><b>W</b></td><td>Employer contributions (including employee contributions through a cafeteria plan) to an employee's health savings account (HSA)</td><td>In box 1 only if includible in your income.</td></tr><tr id="code-dd"><td><b>DD</b></td><td>Cost of employer-sponsored health coverage</td><td>Not taxable.</td></tr><tr id="code-ff"><td><b>FF</b></td><td>Permitted benefits under a qualified small employer health reimbursement arrangement</td><td>Not stated in the code instructions</td></tr><tr><th colspan="3" class="grp">Tips</th></tr><tr id="code-a"><td><b>A</b></td><td>Uncollected social security or RRTA tax on tips</td><td>Tax your employer could not collect, not income.</td></tr><tr id="code-b"><td><b>B</b></td><td>Uncollected Medicare tax on tips (but not Additional Medicare Tax)</td><td>Tax your employer could not collect, not income.</td></tr><tr><th colspan="3" class="grp">Group-term life insurance</th></tr><tr id="code-c"><td><b>C</b></td><td>Taxable cost of group-term life insurance over $50,000</td><td>Already included in box 1 (and boxes 3 and 5).</td></tr><tr id="code-m"><td><b>M</b></td><td>Uncollected social security or RRTA tax on taxable cost of group-term life insurance over $50,000 (former employees only)</td><td>Tax your employer could not collect, not income.</td></tr><tr id="code-n"><td><b>N</b></td><td>Uncollected Medicare tax on taxable cost of group-term life insurance over $50,000 (but not Additional Medicare Tax) (former employees only)</td><td>Tax your employer could not collect, not income.</td></tr><tr><th colspan="3" class="grp">Other</th></tr><tr id="code-j"><td><b>J</b></td><td>Nontaxable sick pay</td><td>Not in box 1 (not shown in boxes 1, 3 and 5).</td></tr><tr id="code-k"><td><b>K</b></td><td>20% excise tax on excess golden parachute payments</td><td>This is tax withheld, shown in box 2.</td></tr><tr id="code-l"><td><b>L</b></td><td>Substantiated employee business expense reimbursements</td><td>Only the part above the federal rate is in box 1.</td></tr><tr id="code-p"><td><b>P</b></td><td>Excludable moving expense reimbursements paid directly to a member of the U.S. Armed Forces or intelligence community</td><td>Not in box 1 (reported only in box 12).</td></tr><tr id="code-q"><td><b>Q</b></td><td>Nontaxable combat pay</td><td>Not stated in the code instructions</td></tr><tr id="code-t"><td><b>T</b></td><td>Adoption benefits</td><td>Not in box 1.</td></tr><tr id="code-v"><td><b>V</b></td><td>Income from exercise of nonstatutory stock option(s)</td><td>Already included in box 1 (and boxes 3 and 5).</td></tr><tr id="code-gg"><td><b>GG</b></td><td>Income from qualified equity grants under section 83(i)</td><td>Not stated in the code instructions</td></tr><tr id="code-hh"><td><b>HH</b></td><td>Aggregate deferrals under section 83(i) elections as of the close of the calendar year</td><td>Not stated in the code instructions</td></tr><tr id="code-ii"><td><b>II</b></td><td>Medicaid waiver payments excluded from gross income under Notice 2014-7</td><td>Not in box 1.</td></tr>
+</table></div>
+
+<h2 id="limits">Two jobs? Check the 2026 limits for codes D, E, AA, BB, S, G, EE and W</h2>
+<p>Box 12 shows only what went into the plans at this employer. The salary deferral limit is yours, not the employer&#39;s: deferrals to all 401(k), 403(b), SIMPLE and SARSEP plans are added together, however many jobs you had in 2026. Changing jobs mid-year is the usual way to go over.</p>
+<div class="scroll"><table class="res">
+<tr><th>Codes</th><th>2026 limit</th></tr>
+<tr><td>D, E, AA, BB (401(k), 403(b), including Roth)</td><td>$24,500 in total. Age 50 or over: plus $8,000 ($32,500). Ages 60 to 63: plus $11,250 instead of $8,000.</td></tr>
+<tr><td>S (SIMPLE)</td><td>$17,000 ($18,100 in certain plans); catch-up at 50 or over $4,000 ($3,850 in certain plans, $5,250 at ages 60 to 63). Also added to the total above.</td></tr>
+<tr><td>G, EE (457(b))</td><td>A separate limit, not combined with 401(k) or 403(b) deferrals: someone with both a 403(b) and a 457(b) can defer the full amount to each.</td></tr>
+<tr><td>W (HSA)</td><td>$4,400 self-only, $8,750 family, plus $1,000 at 55 or over. Code W includes employer money and what you put in through payroll, and all of it counts toward the limit.</td></tr>
+</table></div>
+<p><b>Example.</b> Job A: box 12 <b>D 15000.00</b>. Job B: <b>D 12000.00</b>. Total $27,000. Age 40: $2,500 over the $24,500 limit. Age 52: limit $32,500, nothing to fix. A W-2 can show more than the limit: in the IRS example, $26,500 is reported with code D even though the limit is $24,500, and the excess is not in box 1.</p>
+<p><b>If you are over:</b> ask one of the plans to pay the excess back to you. The IRS says the plan should distribute it by <b>April 15, 2027</b> (or an earlier date set by the plan). If it is not returned by then, the excess can be taxed twice: in 2026 and again when it is paid out. The returned amount comes on a Form 1099-R. For an HSA, withdraw the excess and its earnings by your return&#39;s due date, including extensions, to avoid the 6% excise tax.</p>
+<p class="box"><b>Setting up 2027?</b> The <a href="https://lumenledger.gumroad.com/l/paycheck-contribution-planner-2027">Paycheck Contribution Planner 2027</a> ($7, spreadsheet) works out how much to take from each paycheck to reach your 401(k) and HSA goal, and turns red if a plan would go over the IRS limit. Useful if you start a new job in 2027.</p>
+
+<h2 id="faq">FAQ</h2>
+<h3>My box 12 code D amounts from two jobs add up to more than $24,500. What now?</h3>
+<p>The 2026 deferral limit is per person across all 401(k), 403(b), SIMPLE and SARSEP plans: $24,500, plus $8,000 at 50 or over ($11,250 instead at ages 60 to 63). If your total is over, ask one of the plans to pay back the excess; the IRS says it should be distributed by April 15, 2027, or it can be taxed twice. 457(b) plans (codes G and EE) have a separate limit.</p>
+<h3>What does code DD on my W-2 mean?</h3>
+<p>Code DD is the cost of employer-sponsored health coverage: the part you paid and the part your employer paid. It is reported for information only. The IRS W-2 instructions say the amount reported with code DD is not taxable, so you do not add it to your income.</p>
+<h3>Is code D on my W-2 taxable?</h3>
+<p>Code D is what you put into a 401(k) as an elective deferral. Elective deferrals are left out of box 1, so that money is not in your taxable wages for the year; it is still in boxes 3 and 5 for social security and Medicare. Designated Roth 401(k) contributions use code AA instead and are included in box 1.</p>
+<h3>What are codes TP and TT on a 2026 W-2?</h3>
+<p>They are new for 2026. Code TP is the total amount of cash tips you reported to your employer, and box 14b shows the Treasury Tipped Occupation Code for those tips. Code TT is the total amount of qualified overtime compensation: only the extra half of time-and-a-half, not the whole overtime pay. Both relate to the deductions for qualified tips and qualified overtime created by P.L. 119-21 and claimed on Schedule 1-A.</p>
+<h3>What is code TA on a W-2?</h3>
+<p>Code TA is new for 2026: employer contributions under a section 128 Trump account contribution program, paid to a Trump account of the employee or of a dependent. From July 4, 2026 employers may contribute up to $2,500 a year toward the account limit.</p>
+<h3>What is box 14b on the 2026 W-2?</h3>
+<p>Box 14 is split into 14a and 14b on the 2026 form. Box 14a is for other information your employer wants to give you. Box 14b shows up to two Treasury Tipped Occupation Codes when cash tips are reported in box 12 with code TP; &quot;000&quot; means some tips were received in an occupation that does not qualify.</p>
+<h3>What do SDI, FLI or UI in box 14 mean, and can I deduct them?</h3>
+<p>Box 14a labels are chosen by your employer, so there is no official list. Common ones are state payroll contributions: California SDI (1.3% of all wages in 2026, covering disability and Paid Family Leave), New Jersey UI/WF/SWF, DI and FLI, and New York paid family leave, which New York tells employers to report in box 14. If you itemize, the IRS Schedule A instructions let you deduct mandatory contributions to the California, New Jersey or New York disability funds, Rhode Island TDI, the Alaska, California, New Jersey or Pennsylvania unemployment funds, and state family leave programs such as New Jersey FLI and California Paid Family Leave, as state income taxes on line 5a. For other states' programs, or a label you do not recognize, ask your payroll department or a tax professional.</p>
+<h3>Why does my W-2 have a letter that is not on the list?</h3>
+<p>The 2026 list has no codes I, O, U or X, so check for a misread letter: I is often J or L, O is often Q or D. If the letter is right, ask your employer or payroll provider: only they can correct a W-2.</p>
+<h3>Is anything I type saved or sent?</h3>
+<p>No. The lookup runs in your browser; nothing is stored or sent.</p>
+
+<h2>Sources</h2>
+<ul style="font-size:.9rem">
+<li>IRS, <a href="https://www.irs.gov/instructions/iw2w3">General Instructions for Forms W-2 and W-3 (2026)</a>: What's New (codes TP, TT, TA, box 14a/14b, deductions for qualified tips and overtime), Box 1, Box 12 codes, Box 14b, Form W-2 Reference Guide for Box 12 Codes (read 22 December 2026).</li>
+<li>IRS, <a href="https://www.irs.gov/instructions/i1040gi">Instructions for Form 1040 (2025)</a>: lines 1d (code II), 1f (code T) and 13b (Schedule 1-A, line 38); read 22 December 2026, the 2026 edition was not yet out.</li>
+<li>IRS, <a href="https://www.irs.gov/instructions/i1040sca">Instructions for Schedule A (2025)</a>: line 5a, state disability, unemployment and family leave contributions (read 22 December 2026).</li>
+<li>California EDD, <a href="https://edd.ca.gov/en/payroll_taxes/rates_and_withholding">Rates and Withholding</a>: SDI withholding rate 1.3% for 2026, no taxable wage limit since 2024 (read 22 December 2026).</li>
+<li>New Jersey Department of Labor, <a href="https://www.nj.gov/labor/ea/employer-services/rate-info">Rate information</a> (worker UI, WF/SWF, DI, FLI for 2026); New York State, <a href="https://paidfamilyleave.ny.gov/cost">Paid Family Leave: Cost and Deductions</a> (box 14 reporting); both read 22 December 2026.</li>
+<li>IRS, <a href="https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500">401(k) limit increases to $24,500 for 2026</a> (IR-2025-111, Notice 2025-67): deferral, catch-up, ages 60-63 and SIMPLE limits (read 25 December 2026).</li>
+<li>IRS, <a href="https://www.irs.gov/retirement-plans/how-much-salary-can-you-defer-if-youre-eligible-for-more-than-one-retirement-plan">How much salary can you defer if you&#39;re eligible for more than one retirement plan?</a>: one limit per person, separate 457(b) limit, excess returned by April 15 (read 25 December 2026).</li>
+<li>IRS, <a href="https://www.irs.gov/publications/p969">Publication 969</a>: 2026 HSA limits, employer contributions in code W, excess contributions (read 25 December 2026).</li>
+<li>IRS, <a href="https://www.irs.gov/publications/p525">Publication 525</a>: excess deferrals (read 25 December 2026).</li>
+</ul>
+<p style="font-size:.9rem">Related: <a href="../tax-forms-arrival-dates-2027/">when your W-2 and 1099s arrive</a> · <a href="../1099-nec-threshold-checker-2026/">1099-NEC threshold checker</a>.</p>
+</main>
+<footer class="wrap">© 2026 Lumen &amp; Ledger · Text CC BY 4.0, code MIT · <a href="../">Tools</a> · <a href="../about/">About</a> · <a href="../privacy/">Privacy</a> · Contact: lumenledger.tools@proton.me</footer>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"My box 12 code D amounts from two jobs add up to more than $24,500. What now?","acceptedAnswer":{"@type":"Answer","text":"The 2026 deferral limit is per person across all 401(k), 403(b), SIMPLE and SARSEP plans: $24,500, plus $8,000 at 50 or over ($11,250 instead at ages 60 to 63). If your total is over, ask one of the plans to pay back the excess; the IRS says it should be distributed by April 15, 2027, or it can be taxed twice. 457(b) plans (codes G and EE) have a separate limit."}},{"@type":"Question","name":"What does code DD on my W-2 mean?","acceptedAnswer":{"@type":"Answer","text":"Code DD is the cost of employer-sponsored health coverage: the part you paid and the part your employer paid. It is reported for information only. The IRS W-2 instructions say the amount reported with code DD is not taxable, so you do not add it to your income."}},{"@type":"Question","name":"Is code D on my W-2 taxable?","acceptedAnswer":{"@type":"Answer","text":"Code D is what you put into a 401(k) as an elective deferral. Elective deferrals are left out of box 1, so that money is not in your taxable wages for the year; it is still in boxes 3 and 5 for social security and Medicare. Designated Roth 401(k) contributions use code AA instead and are included in box 1."}},{"@type":"Question","name":"What are codes TP and TT on a 2026 W-2?","acceptedAnswer":{"@type":"Answer","text":"They are new for 2026. Code TP is the total amount of cash tips you reported to your employer, and box 14b shows the Treasury Tipped Occupation Code for those tips. Code TT is the total amount of qualified overtime compensation: only the extra half of time-and-a-half, not the whole overtime pay. Both relate to the deductions for qualified tips and qualified overtime created by P.L. 119-21 and claimed on Schedule 1-A."}},{"@type":"Question","name":"What is code TA on a W-2?","acceptedAnswer":{"@type":"Answer","text":"Code TA is new for 2026: employer contributions under a section 128 Trump account contribution program, paid to a Trump account of the employee or of a dependent. From July 4, 2026 employers may contribute up to $2,500 a year toward the account limit."}},{"@type":"Question","name":"What is box 14b on the 2026 W-2?","acceptedAnswer":{"@type":"Answer","text":"Box 14 is split into 14a and 14b on the 2026 form. Box 14a is for other information your employer wants to give you. Box 14b shows up to two Treasury Tipped Occupation Codes when cash tips are reported in box 12 with code TP; \"000\" means some tips were received in an occupation that does not qualify."}},{"@type":"Question","name":"What do SDI, FLI or UI in box 14 mean, and can I deduct them?","acceptedAnswer":{"@type":"Answer","text":"Box 14a labels are chosen by your employer, so there is no official list. Common ones are state payroll contributions: California SDI (1.3% of all wages in 2026, covering disability and Paid Family Leave), New Jersey UI/WF/SWF, DI and FLI, and New York paid family leave, which New York tells employers to report in box 14. If you itemize, the IRS Schedule A instructions let you deduct mandatory contributions to the California, New Jersey or New York disability funds, Rhode Island TDI, the Alaska, California, New Jersey or Pennsylvania unemployment funds, and state family leave programs such as New Jersey FLI and California Paid Family Leave, as state income taxes on line 5a. For other states' programs, or a label you do not recognize, ask your payroll department or a tax professional."}},{"@type":"Question","name":"Why does my W-2 have a letter that is not on the list?","acceptedAnswer":{"@type":"Answer","text":"The 2026 list has no codes I, O, U or X, so check for a misread letter: I is often J or L, O is often Q or D. If the letter is right, ask your employer or payroll provider: only they can correct a W-2."}},{"@type":"Question","name":"Is anything I type saved or sent?","acceptedAnswer":{"@type":"Answer","text":"No. The lookup runs in your browser; nothing is stored or sent."}}]}</script>
+<script src="../scripts/w2box12.js"></script>
+<script src="../scripts/w2box12_ui.js"></script>
+</body>
+</html>
