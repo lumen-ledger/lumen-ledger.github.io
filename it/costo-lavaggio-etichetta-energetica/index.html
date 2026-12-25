@@ -147,6 +147,7 @@ footer{padding:20px;font-size:.82rem;color:#5b6770}
   function calc(){
     var dry=$('t').value==='asc';
     $('lw').style.display=$('pw').style.display=dry?'none':'';
+    if(!(num('k')>0)||!(num('r')>0)||!(num('c')>0)){$('out').innerHTML='<span style="color:var(--warn)">Inserisci i kWh per 100 cicli dell\'etichetta (es. 52), il prezzo per kWh (spesa della bolletta ÷ kWh) e i cicli a settimana (es. 4).</span>';cmp();return;}
     var r=CostoCiclo.run({kwh100:num('k'),rate:num('r'),perWeek:num('c'),litres:dry?0:num('l'),water:dry?0:num('a')});
     var t='Per ciclo: <b>'+eur(r.cycle,3)+' &euro;</b> ('+eur(r.kwhCycle,2)+' kWh'+(r.waterCycle>0?'; acqua '+eur(r.waterCycle,3)+' &euro;':'')+')<br>All\'anno ('+eur(r.cyclesYear,0)+' cicli): <b>'+eur(r.year,2)+' &euro;</b> ('+eur(r.kwhYear,1)+' kWh) · Al mese: '+eur(r.month,2)+' &euro;';
     $('out').innerHTML=t;cmp();
