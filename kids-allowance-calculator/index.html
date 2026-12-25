@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kids allowance by age calculator: how much per week (2025 averages)</title>
+<meta name="description" content="How much allowance by age: compare the $1-per-year rule, the $0.50 rule and Greenlight's 2025 averages (ages 5-19), see the weekly, monthly and yearly cost for up to 4 kids, split spend/save/give and count weeks to a savings goal. Free, in your browser.">
+<link rel="canonical" href="https://lumen-ledger.github.io/kids-allowance-calculator/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Lumen &amp; Ledger">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Kids allowance by age calculator: how much per week (2025 averages)">
+<meta property="og:description" content="How much allowance by age: compare the $1-per-year rule, the $0.50 rule and Greenlight's 2025 averages (ages 5-19), see the weekly, monthly and yearly cost for up to 4 kids, split spend/save/give and count weeks to a savings goal. Free, in your browser.">
+<meta property="og:url" content="https://lumen-ledger.github.io/kids-allowance-calculator/">
+<meta name="twitter:card" content="summary">
+<style>
+:root{--navy:#0F2A3D;--sun:#F2B33D;--paper:#F7F5EF;--line:#d9d4c7;--warn:#C2452D}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--paper);color:var(--navy)}
+header{background:var(--navy);color:#fff;padding:32px 20px}
+.wrap{max-width:760px;margin:0 auto}
+header h1{margin:0;font-size:1.7rem}
+header p{margin:8px 0 0;color:#d6dde2}
+nav{font-size:.9rem;margin-bottom:10px}nav a{color:var(--sun)}
+main{padding:24px 20px}
+h2{font-size:1.15rem;margin:28px 0 6px}
+ul,ol{padding-left:20px}
+table{border-collapse:collapse;width:100%;font-size:.93rem;margin:10px 0}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#ece8dc}
+.note{border-left:4px solid var(--warn);background:#fff;padding:10px 14px;font-size:.93rem}
+.box{border:1px solid var(--line);background:#fff;padding:14px 16px}
+.box label{display:block;font-size:.9rem;margin-top:8px}
+.box input,.box select{width:100%;max-width:300px;padding:6px;font:inherit}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+.out{font-size:1.02rem;margin-top:12px}
+.late{color:#C2452D}
+footer{padding:20px;font-size:.82rem;color:#5b6770}
+h3{font-size:1rem;margin:18px 0 4px}
+td.num,th.num{text-align:right;white-space:nowrap}
+</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much allowance should a kid get by age?", "acceptedAnswer": {"@type": "Answer", "text": "There is no official amount. Two common rules of thumb are $1 per week for each year of age (a 10-year-old gets $10 a week) and a gentler $0.50 per year of age. For comparison, Greenlight reports a 2025 average of $6.18 a week at age 5, $8.53 at 10 and $11.59 at 13 among families who use its app; those families are not a random sample of US parents."}}, {"@type": "Question", "name": "What is the $1 per year of age allowance rule?", "acceptedAnswer": {"@type": "Answer", "text": "A rule of thumb, not a standard: the weekly allowance in dollars equals the child's age. An 8-year-old gets $8 a week, which is $416 a year (52 weeks). It runs above the Greenlight 2025 averages from age 7 to 14 and below them from age 15."}}, {"@type": "Question", "name": "How should kids split allowance between spend, save and give?", "acceptedAnswer": {"@type": "Answer", "text": "Any split works if it is agreed in advance; many families use three jars. With $10 a week and 50/40/10, the child has $5 to spend, $4 to save and $1 to give. The calculator shows the amounts and how many weeks the saving jar needs to reach a goal."}}, {"@type": "Question", "name": "How long will it take my child to save for something?", "acceptedAnswer": {"@type": "Answer", "text": "Weeks = (goal minus what is already saved) divided by the weekly saving deposit, rounded up. Saving $4 a week for a $60 item takes 15 weeks; if a parent adds 50% to each deposit it takes 10 weeks."}}]}
+</script>
+</head>
+<body>
+<header><div class="wrap">
+  <nav><a href="../">Lumen &amp; Ledger</a> · <a href="#calculator">Calculator</a> · <a href="#by-age">Allowance by age</a> · <a href="#goal">Savings goal</a> · <a href="#faq">FAQ</a> · <a href="#sources">Sources</a></nav>
+  <h1>Kids allowance by age calculator</h1>
+  <p>Starting an allowance in the new year? Pick a rule, enter your kids' ages and see what it costs per week, month and year, how it splits into spend, save and give, and how many weeks your child needs to save for something.</p>
+</div></header>
+<main class="wrap">
+<p class="note">There is no official or "right" allowance amount. The figures below are two common rules of thumb and one published average from a single company's users, each labelled with its source and year. Nothing you type leaves your browser.</p>
+
+<h2 id="calculator">Calculator: allowance for up to 4 kids</h2>
+<div class="box">
+<label>Rule<select id="rule">
+<option value="dollar">$1 per year of age, per week</option>
+<option value="half">$0.50 per year of age, per week</option>
+<option value="greenlight">Greenlight 2025 average for the age (5-19)</option>
+<option value="custom">My own weekly amount (same for each child)</option>
+</select></label>
+<label id="customWrap" style="display:none">Weekly amount per child ($)<input id="custom" type="number" min="0" step="0.5" inputmode="decimal" value="5"></label>
+<div class="grid">
+<label>Child 1 age<input id="a1" type="number" min="3" max="19" inputmode="numeric" value="7"></label>
+<label>Child 2 age (blank if none)<input id="a2" type="number" min="3" max="19" inputmode="numeric" value="11"></label>
+<label>Child 3 age<input id="a3" type="number" min="3" max="19" inputmode="numeric"></label>
+<label>Child 4 age<input id="a4" type="number" min="3" max="19" inputmode="numeric"></label>
+</div>
+<div class="out" id="famOut" aria-live="polite"></div>
+</div>
+
+<h2 id="by-age">Allowance by age: rules of thumb vs 2025 averages</h2>
+<p>Weekly amounts. The Greenlight column is the 2025 average weekly allowance among families who use the Greenlight app (page last updated 2026-05-12; sample size and method not published). Its 2024 table is within $0.60 of these figures at every age.</p>
+<table><thead><tr><th>Age</th><th class="num">$0.50 × age</th><th class="num">$1 × age</th><th class="num">Greenlight 2025 avg</th><th class="num">Greenlight avg × 52 weeks</th></tr></thead>
+<tbody><tr><td>5</td><td class="num">$2.50</td><td class="num">$5.00</td><td class="num">$6.18</td><td class="num">$321.36</td></tr><tr><td>6</td><td class="num">$3.00</td><td class="num">$6.00</td><td class="num">$6.44</td><td class="num">$334.88</td></tr><tr><td>7</td><td class="num">$3.50</td><td class="num">$7.00</td><td class="num">$6.79</td><td class="num">$353.08</td></tr><tr><td>8</td><td class="num">$4.00</td><td class="num">$8.00</td><td class="num">$7.22</td><td class="num">$375.44</td></tr><tr><td>9</td><td class="num">$4.50</td><td class="num">$9.00</td><td class="num">$7.86</td><td class="num">$408.72</td></tr><tr><td>10</td><td class="num">$5.00</td><td class="num">$10.00</td><td class="num">$8.53</td><td class="num">$443.56</td></tr><tr><td>11</td><td class="num">$5.50</td><td class="num">$11.00</td><td class="num">$9.35</td><td class="num">$486.20</td></tr><tr><td>12</td><td class="num">$6.00</td><td class="num">$12.00</td><td class="num">$10.37</td><td class="num">$539.24</td></tr><tr><td>13</td><td class="num">$6.50</td><td class="num">$13.00</td><td class="num">$11.59</td><td class="num">$602.68</td></tr><tr><td>14</td><td class="num">$7.00</td><td class="num">$14.00</td><td class="num">$13.13</td><td class="num">$682.76</td></tr><tr><td>15</td><td class="num">$7.50</td><td class="num">$15.00</td><td class="num">$15.26</td><td class="num">$793.52</td></tr><tr><td>16</td><td class="num">$8.00</td><td class="num">$16.00</td><td class="num">$17.89</td><td class="num">$930.28</td></tr><tr><td>17</td><td class="num">$8.50</td><td class="num">$17.00</td><td class="num">$21.47</td><td class="num">$1,116.44</td></tr><tr><td>18</td><td class="num">$9.00</td><td class="num">$18.00</td><td class="num">$25.01</td><td class="num">$1,300.52</td></tr><tr><td>19</td><td class="num">$9.50</td><td class="num">$19.00</td><td class="num">$30.12</td><td class="num">$1,566.24</td></tr></tbody></table>
+<p>Reading the table: the $1 rule is above the Greenlight averages from age 7 to 14 and below them from 15 on, when teens often cover more of their own costs (phone, clothes, outings). The $0.50 rule is below the averages at every age from 5 to 19.</p>
+
+<h2 id="goal">Spend, save, give and the savings goal</h2>
+<div class="box">
+<div class="grid">
+<label>Weekly allowance for this child ($)<input id="w" type="number" min="0" step="0.5" inputmode="decimal" value="7"></label>
+<label>Savings goal ($)<input id="target" type="number" min="0" inputmode="decimal" value="60"></label>
+<label>Spend (%)<input id="ps" type="number" min="0" max="100" inputmode="numeric" value="50"></label>
+<label>Save (%)<input id="pv" type="number" min="0" max="100" inputmode="numeric" value="40"></label>
+<label>Give (%)<input id="pg" type="number" min="0" max="100" inputmode="numeric" value="10"></label>
+<label>Already saved ($)<input id="start" type="number" min="0" inputmode="decimal" value="0"></label>
+<label>Parent match on savings (% of each deposit, optional)<input id="match" type="number" min="0" max="200" inputmode="numeric" value="0"></label>
+</div>
+<div class="out" id="goalOut" aria-live="polite"></div>
+</div>
+<p>A parent match works like a simple, visible form of interest: with a 50 percent match, every $4 the child saves becomes $6 in the jar.</p>
+<p class="box" style="margin-top:14px"><b>Spreadsheet version:</b> the <a href="https://lumenledger.gumroad.com/l/kids-allowance-chore-tracker">Kids Allowance &amp; Chore Tracker</a> ($5, Excel / Google Sheets / LibreOffice) uses the same rules of thumb and adds a running ledger for up to 4 kids with spend, save and give jar balances, an optional parent match, a printable chore chart with 30 chores and weeks to each savings goal.</p>
+
+<h2 id="faq">FAQ</h2>
+<h3>How much allowance should a kid get by age?</h3>
+<p>There is no official amount. Two common rules of thumb are $1 per week for each year of age (a 10-year-old gets $10 a week) and a gentler $0.50 per year of age. For comparison, Greenlight reports a 2025 average of $6.18 a week at age 5, $8.53 at 10 and $11.59 at 13 among families who use its app; those families are not a random sample of US parents.</p>
+<h3>What is the $1 per year of age allowance rule?</h3>
+<p>A rule of thumb, not a standard: the weekly allowance in dollars equals the child's age. An 8-year-old gets $8 a week, which is $416 a year (52 weeks). It runs above the Greenlight 2025 averages from age 7 to 14 and below them from age 15.</p>
+<h3>How should kids split allowance between spend, save and give?</h3>
+<p>Any split works if it is agreed in advance; many families use three jars. With $10 a week and 50/40/10, the child has $5 to spend, $4 to save and $1 to give. The calculator shows the amounts and how many weeks the saving jar needs to reach a goal.</p>
+<h3>How long will it take my child to save for something?</h3>
+<p>Weeks = (goal minus what is already saved) divided by the weekly saving deposit, rounded up. Saving $4 a week for a $60 item takes 15 weeks; if a parent adds 50% to each deposit it takes 10 weeks.</p>
+
+<h2 id="related">Related</h2>
+<ul>
+<li><a href="../debt-snowball-vs-avalanche/">Debt snowball vs avalanche calculator</a></li>
+<li><a href="../holiday-budget-planner/">Holiday budget planner</a></li>
+<li><a href="https://lumenledger.gumroad.com/l/kids-allowance-chore-tracker">Kids Allowance &amp; Chore Tracker</a> (spreadsheet, $5)</li>
+<li><a href="https://lumenledger.gumroad.com/l/money-reset-bundle">2027 Money Reset bundle</a> (bill calendar, debt payoff planner and sinking funds tracker spreadsheets, $7)</li>
+</ul>
+
+<h2 id="sources">Sources (read 2026-12-11)</h2>
+<ul>
+<li>Greenlight, <a href="https://greenlight.com/learning-center/earning/average-allowance-by-age-for-kids">Average allowance by age for kids and teens</a> (last updated 2026-05-12): 2025 and 2024 average weekly allowance by age, families who use Greenlight. Greenlight sells a paid kids' debit card app; Lumen &amp; Ledger has no relationship with it.</li>
+<li>Greenlight, <a href="https://greenlight.com/blog/parents-guide-to-chores-and-allowances">Parents' guide to chores and allowances</a> (last updated 2026-08-18): "$1 per week for every year of your child's age" described as a popular rule of thumb.</li>
+<li>The $1 and $0.50 per year of age rules are conventions with no official source; the calculator applies them as plain arithmetic (yearly = weekly × 52, monthly = yearly ÷ 12).</li>
+</ul>
+</main>
+<footer class="wrap">© 2026 Lumen &amp; Ledger · Text CC BY 4.0 · <a href="../">Tools</a> · <a href="../about/">About</a> · <a href="../privacy/">Privacy</a> · Contact: lumenledger.tools@proton.me</footer>
+<script src="../scripts/kids_allowance.js"></script>
+<script>
+(function(){
+  var K=window.KidsAllowance;
+  function el(id){return document.getElementById(id)}
+  function m(x){return '$'+x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+  function fam(){
+    var r=el('rule').value;el('customWrap').style.display=r==='custom'?'block':'none';
+    var f=K.family(r,[el('a1').value,el('a2').value,el('a3').value,el('a4').value],el('custom').value);
+    if(!f.rows.length){el('famOut').textContent='Enter at least one age.';return}
+    var h='<table><thead><tr><th>Age</th><th class="num">Per week</th><th class="num">Per year</th></tr></thead><tbody>';
+    f.rows.forEach(function(x){h+='<tr><td>'+x.age+'</td><td class="num">'+(x.weekly===null?'no data (ages 5-19 only)':m(x.weekly))+'</td><td class="num">'+(x.weekly===null?'':m(x.weekly*52))+'</td></tr>'});
+    h+='</tbody></table><b>Total: '+m(f.weekly)+' a week, '+m(f.monthly)+' a month, '+m(f.yearly)+' a year</b>';
+    if(f.missing)h+='<br><span class="late">'+f.missing+' child(ren) outside the Greenlight age range are not in the total.</span>';
+    el('famOut').innerHTML=h;
+  }
+  function gl(){
+    var w=Number(el('w').value)||0,s=K.split(w,el('ps').value,el('pv').value,el('pg').value),o=el('goalOut');
+    if(!s){o.textContent='Enter the spend/save/give percentages.';return}
+    var h='Each week: spend <b>'+m(s.spend)+'</b>, save <b>'+m(s.save)+'</b>, give <b>'+m(s.give)+'</b>.';
+    if(!s.sharesOk)h+=' <span class="late">The percentages do not add up to 100: they were scaled proportionally.</span>';
+    var g=K.goal(el('target').value,el('start').value,s.save,el('match').value);
+    if(g===null)h+='<br>With nothing going to savings the goal is never reached.';
+    else if(g.weeks===0)h+='<br>Goal already reached.';
+    else h+='<br>Goal reached in <b>'+g.weeks+' weeks</b> (about '+(g.weeks/52*12).toFixed(1)+' months): '+m(g.fromKid)+' saved by the child'+(g.fromMatch?' + '+m(g.fromMatch)+' parent match':'')+', jar total '+m(g.total)+'.';
+    o.innerHTML=h;
+  }
+  ['rule','custom','a1','a2','a3','a4'].forEach(function(id){el(id).addEventListener('input',fam);el(id).addEventListener('change',fam)});
+  ['w','target','ps','pv','pg','start','match'].forEach(function(id){el(id).addEventListener('input',gl)});
+  fam();gl();
+})();
+</script>
+</body>
+</html>
