@@ -3,7 +3,8 @@
 // then the whole remaining budget goes to the target debt in the chosen order.
 // Freed-up minimums roll over automatically because the monthly budget stays the same.
 (function (root) {
-  function r2(x) { return Math.round(x * 100) / 100; }
+  // tiny nudge so binary-float halves (e.g. 12.345 stored as 12.34499..) round up like Excel ROUND
+  function r2(x) { return Math.round((x + (x >= 0 ? 1e-9 : -1e-9)) * 100) / 100; }
   function order(debts, method) {
     var idx = debts.map(function (d, i) { return i; });
     idx.sort(function (a, b) {
@@ -14,8 +15,10 @@
     return idx;
   }
   // debts: [{name, bal, apr (percent), min}], extra: monthly amount on top of all minimums
+  // method 'minimums': each debt pays only its own minimum, no extra and no roll-over (baseline)
   function run(debts, extra, method, maxMonths) {
     maxMonths = maxMonths || 600;
+    var roll = method !== 'minimums'; if (!roll) extra = 0;
     var ord = order(debts, method);
     var bal = debts.map(function (d) { return d.bal; });
     var budget = debts.reduce(function (s, d) { return s + d.min; }, 0) + extra;
@@ -27,7 +30,7 @@
       var due = bal.map(function (b, i) { return r2(b * (1 + debts[i].apr / 1200)); });
       due.forEach(function (d, i) { interest += d - bal[i]; });
       var mins = due.map(function (d, i) { return Math.min(debts[i].min, d); });
-      var pool = budget - mins.reduce(function (s, x) { return s + x; }, 0);
+      var pool = roll ? budget - mins.reduce(function (s, x) { return s + x; }, 0) : 0;
       ord.forEach(function (i) {
         var x = Math.max(0, Math.min(due[i] - mins[i], pool)); pool -= x;
         bal[i] = r2(due[i] - mins[i] - x);
