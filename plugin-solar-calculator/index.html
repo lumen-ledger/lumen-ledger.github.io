@@ -80,7 +80,7 @@ canvas{width:100%;height:160px;display:block}
     <option value="5.4">≈5.4 — Sunny / high altitude (e.g. Mountain West, Southeast)</option>
     <option value="custom">Custom…</option>
   </select>
-  <input id="pshCustom" type="number" step="0.1" value="4.6" style="display:none;margin-top:6px">
+  <input id="pshCustom" aria-label="Custom peak sun hours per day" placeholder="Peak sun hours per day" type="number" step="0.1" value="4.6" style="display:none;margin-top:6px">
   <p class="hint">Sun hours here = yearly average kWh/m² per day on a south-facing panel tilted 30° (PVWatts calls it "solar radiation"). Reference values from NREL PVWatts v8: Seattle 4.0, Columbus OH 4.6, Salt Lake City 5.4. Desert Southwest or South Florida: pick the Phoenix or Miami preset above. For your exact address, NREL's free PVWatts tool gives the figure.</p>
   </div>
   <label for="orient">Mounting</label>
