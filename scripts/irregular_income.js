@@ -2,7 +2,7 @@
    SE tax rules (IRS Topic 554, SE tax page, Topic 751): 92.35% of net earnings; 12.4% Social Security
    up to the wage base (minus W-2 wages), 2.9% Medicare on all; no SE tax under $400 net. */
 (function (g) {
-  var WAGE_BASE_2027 = 192000, FACTOR = 0.9235, SS = 0.124, MED = 0.029;
+  var WAGE_BASE_2027 = 192300, FACTOR = 0.9235, SS = 0.124, MED = 0.029;
 
   function num(v) { var n = parseFloat(String(v).replace(/[$,\s]/g, '')); return isFinite(n) ? n : null; }
   function r2(x) { return Math.round(x * 100) / 100; }
