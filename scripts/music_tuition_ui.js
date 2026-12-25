@@ -22,8 +22,20 @@
     var t = '<table class="res"><tr><th>Months billed</th><th>Monthly tuition, 30 min</th></tr>';
     r.byMonths.forEach(function (m) { t += '<tr><td>' + m.months + '</td><td class="n">' + money(m.monthly30) + '</td></tr>'; });
     $('bym').innerHTML = t + '</table>';
+    var len = $('mlen').value;
+    var q = MusicTuition.midYear({
+      rate30: $('rate').value, length: len, lessonsLeft: $('mleft').value, monthsLeft: $('mmonths').value,
+      surchargePct: $('sur').value, roundUp: $('round').checked, monthly: r.rows[len].monthly,
+      firstMonthScheduled: $('fsched').value, firstMonthLeft: $('fleft').value
+    });
+    var m = '<p><b>Spread the rest of the season:</b> ' + q.lessonsLeft + ' lessons × ' + money(q.rate) +
+      ' = <span class="big">' + money(q.perMonth) + '</span> a month for ' + q.monthsLeft + ' payments (' + money(q.billedTotal) + ' in total).</p>';
+    m += q.firstMonthScheduled ? '<p><b>Or prorate only the joining month:</b> ' + q.firstMonthLeft + ' of ' + q.firstMonthScheduled +
+      ' lessons of the normal ' + money(r.rows[len].monthly) + ' = <b>' + money(q.firstMonth) + '</b>, then the normal tuition.</p>'
+      : '<p class="err">Enter the lessons scheduled in the joining month to see the prorated first payment.</p>';
+    $('mres').innerHTML = m;
   }
-  ['rate', 'off', 'flex', 'months', 'sur', 'fees', 'round', 's30', 's45', 's60'].forEach(function (id) {
+  ['rate', 'off', 'flex', 'months', 'sur', 'fees', 'round', 's30', 's45', 's60', 'mlen', 'mleft', 'mmonths', 'fsched', 'fleft'].forEach(function (id) {
     $(id).addEventListener('input', run); $(id).addEventListener('change', run);
   });
   run();

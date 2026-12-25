@@ -9,10 +9,13 @@
     $('amtrow').style.display = pol === 'none' ? 'none' : '';
     $('amtlab').textContent = pol === 'pct' ? 'Fee as % of the session rate' : 'Flat fee per missed session ($)';
     var r = NoShowFee.calc({
-      rate: $('rate').value, perWeek: $('pw').value, weeks: $('wk').value, missPct: $('miss').value,
+      rate: $('rate').value, perWeek: $('pw').value, weeks: $('wk').value, missPct: $('miss').value, refillPct: $('rf').value,
       noChargePct: $('nc').value, waivePct: $('wv').value, collectPct: $('col').value, policy: pol, amount: $('amt').value
     });
-    var h = '<p>' + one(r.booked) + ' sessions booked a year, about <b>' + one(r.missed) + ' missed</b> (' + one(r.missedPerMonth) + ' a month).</p>';
+    var h = '';
+    if (r.issues.length) h += '<p class="err"><b>Check your inputs:</b> ' + r.issues.join('; ') + '.</p>';
+    h += '<p>' + one(r.booked) + ' sessions booked a year, about <b>' + one(r.missed) + ' missed</b> (' + one(r.missedPerMonth) + ' a month)' +
+      (r.refilled ? ', of which ' + one(r.refilled) + ' refilled from a waitlist and ' + one(r.empty) + ' left empty' : '') + '.</p>';
     h += '<p>Income those empty slots would have earned: <span class="big">' + money(r.lost) + '</span> a year (' + money(r.lostPerWeek) + ' per working week).</p>';
     if (pol !== 'none') {
       h += '<p>With your policy (' + money(r.mine.fee) + ' per chargeable miss, ' + one(r.billable) + ' chargeable misses) you bill ' + money(r.mine.billed) + ' and collect about <b>' + money(r.mine.collected) + '</b>: ' + one(r.mine.recoveredPct) + '% of the lost income. Still lost: <b>' + money(r.mine.netLost) + '</b>.</p>';
@@ -27,7 +30,7 @@
     });
     $('cmp').innerHTML = t + '</table>';
   }
-  ['rate', 'pw', 'wk', 'miss', 'nc', 'wv', 'col', 'policy', 'amt'].forEach(function (id) {
+  ['rate', 'pw', 'wk', 'miss', 'rf', 'nc', 'wv', 'col', 'policy', 'amt'].forEach(function (id) {
     $(id).addEventListener('input', run); $(id).addEventListener('change', run);
   });
   run();

@@ -2,7 +2,7 @@
    Rules: IRS Publication 587 (2025), "Daycare Facility" and "Meals" (page updated 30-Apr-2026, read 18-Dec-2026).
    2025 rates = Pub 587 Table 3 (CACFP rates in effect Dec 31, 2024).
    2026 rates = CACFP day care home Tier I rates in effect Dec 31, 2025 (CDSS rate page, NJDA memo FDC 2601), applying
-   the Pub 587 (2025) rule; contiguous states only until IRS publishes Pub 587 (2026). */
+   the Pub 587 (2025) rule. Alaska/Hawaii 2026 = Federal Register 2025-13892 (24-Jul-2025, govinfo HTML, read 25-Dec-2026). */
 (function (g) {
   var RATES = {
     '2025': {
@@ -11,7 +11,9 @@
       hawaii: { breakfast: 2.14, lunch: 4.09, dinner: 4.09, snack: 1.22 }  // Guam, Hawaii, Puerto Rico, USVI
     },
     '2026': {
-      us:     { breakfast: 1.70, lunch: 3.22, dinner: 3.22, snack: 0.96 }
+      us:     { breakfast: 1.70, lunch: 3.22, dinner: 3.22, snack: 0.96 },
+      alaska: { breakfast: 2.72, lunch: 5.22, dinner: 5.22, snack: 1.55 },
+      hawaii: { breakfast: 2.19, lunch: 4.18, dinner: 4.18, snack: 1.24 }  // Guam, Hawaii, Puerto Rico, USVI
     }
   };
   function num(v) { var n = parseFloat(String(v == null ? '' : v).replace(/[,\s$]/g, '')); return isFinite(n) && n > 0 ? n : 0; }

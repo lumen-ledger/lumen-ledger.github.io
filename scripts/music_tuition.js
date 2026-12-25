@@ -37,6 +37,24 @@
     return { lessons: lessons, months: months, rows: rows, byMonths: byMonths,
       studentsTotal: nStudents, grossPerYear: r2(gross), grossPerBillingMonth: r2(gross / months) };
   }
-  var api = { calc: calc };
+  // Student joining mid-year. q: {rate30, length:'m30'|'m45'|'m60', lessonsLeft, monthsLeft, surchargePct, roundUp,
+  //   monthly (full monthly tuition, for first-month proration), firstMonthScheduled, firstMonthLeft}
+  function midYear(q) {
+    var mult = { m30: 1, m45: 1.5, m60: 2 }[q.length] || 1;
+    var rate = num(q.rate30, 0, 1000, 0) * mult;
+    var left = Math.floor(num(q.lessonsLeft, 0, 52, 0));
+    var mLeft = Math.floor(num(q.monthsLeft, 1, 12, 1));
+    var sur = num(q.surchargePct, 0, 50, 0);
+    var total = left * rate * (1 + sur / 100);
+    var perMonth = total / mLeft;
+    if (q.roundUp) perMonth = Math.ceil(perMonth - 1e-9);
+    var sched = Math.floor(num(q.firstMonthScheduled, 0, 6, 0));
+    var fLeft = Math.min(sched, Math.floor(num(q.firstMonthLeft, 0, 6, 0)));
+    var full = num(q.monthly, 0, 100000, 0);
+    var first = sched ? full * fLeft / sched : 0;
+    return { rate: r2(rate), lessonsLeft: left, monthsLeft: mLeft, total: r2(total), perMonth: r2(perMonth),
+      billedTotal: r2(perMonth * mLeft), firstMonth: r2(first), firstMonthLeft: fLeft, firstMonthScheduled: sched };
+  }
+  var api = { calc: calc, midYear: midYear };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.MusicTuition = api;
 })(this);
