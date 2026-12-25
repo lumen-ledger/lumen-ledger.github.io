@@ -26,6 +26,7 @@ All templates in one list: https://lumen-ledger.github.io/templates/
 - [Thanksgiving dinner timeline](https://lumen-ledger.github.io/thanksgiving-dinner-timeline/) · [Christmas dinner timeline](https://lumen-ledger.github.io/christmas-dinner-timeline/)
 - [Holiday budget planner](https://lumen-ledger.github.io/holiday-budget-planner/)
 - [Debt snowball vs avalanche calculator](https://lumen-ledger.github.io/debt-snowball-vs-avalanche/)
+- [No-spend challenge calculator + printable tracker (January 2027)](https://lumen-ledger.github.io/no-spend-challenge-calculator/)
 - [Irregular income calculator: how much to pay yourself each month](https://lumen-ledger.github.io/irregular-income-budget-calculator/)
 - [First-year dog or cat cost calculator](https://lumen-ledger.github.io/pet-cost-calculator/)
 - [Secret Santa generator with exclusions](https://lumen-ledger.github.io/secret-santa-generator/)

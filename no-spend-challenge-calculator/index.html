@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>No-spend January 2027 calculator + printable tracker</title>
+<meta name="description" content="Plan a no-spend January (or any month or week of 2027): enter what you usually spend on dining out, coffee, shopping and fun, see what the challenge keeps in your account, then print a one-page calendar tracker. Free, in your browser.">
+<link rel="canonical" href="https://lumen-ledger.github.io/no-spend-challenge-calculator/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Lumen &amp; Ledger">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="No-spend January 2027 calculator + printable tracker">
+<meta property="og:description" content="Enter what you usually spend on non-essentials, see what a no-spend month or week of 2027 keeps in your account, then print a one-page calendar tracker. Free, in your browser.">
+<meta property="og:url" content="https://lumen-ledger.github.io/no-spend-challenge-calculator/">
+<meta name="twitter:card" content="summary">
+<style>
+:root{--navy:#0F2A3D;--sun:#F2B33D;--paper:#F7F5EF;--line:#d9d4c7;--warn:#C2452D}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--paper);color:var(--navy)}
+header{background:var(--navy);color:#fff;padding:32px 20px}
+.wrap{max-width:760px;margin:0 auto}
+header h1{margin:0;font-size:1.7rem}
+header p{margin:8px 0 0;color:#d6dde2}
+nav{font-size:.9rem;margin-bottom:10px}nav a{color:var(--sun)}
+main{padding:24px 20px}
+h2{font-size:1.15rem;margin:28px 0 6px}
+h3{font-size:1rem;margin:18px 0 4px}
+ul,ol{padding-left:20px}
+table{border-collapse:collapse;width:100%;font-size:.93rem;margin:10px 0}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#ece8dc}
+td.num,th.num{text-align:right;white-space:nowrap}
+.note{border-left:4px solid var(--warn);background:#fff;padding:10px 14px;font-size:.93rem}
+.box{border:1px solid var(--line);background:#fff;padding:14px 16px}
+.box label{display:block;font-size:.9rem;margin-top:8px}
+.box input,.box select{width:100%;max-width:300px;padding:6px;font:inherit}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+.cats td input{width:100%;max-width:120px;padding:4px;font:inherit}
+.out{font-size:1.02rem;margin-top:12px}
+.late{color:#C2452D}
+button{font:inherit;padding:8px 14px;background:var(--navy);color:#fff;border:0;border-radius:4px;cursor:pointer;margin-top:10px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:8px}
+.cal div{border:1px solid var(--line);min-height:64px;padding:3px 5px;font-size:.8rem;background:#fff}
+.cal .hd{min-height:0;border:0;background:none;font-weight:600;text-align:center}
+.cal .off{background:#eeeae0;color:#8a8f93}
+.cal .blank{border:0;background:none}
+.cal .ck{display:block;margin-top:4px;font-size:.75rem;color:#5b6770}
+footer{padding:20px;font-size:.82rem;color:#5b6770}
+@media print{
+  body{background:#fff}
+  header,footer,main>*:not(#printable){display:none!important}
+  #printable{display:block!important}
+  #printable button{display:none}
+  .cal div{min-height:88px}
+}
+</style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a no-spend challenge?", "acceptedAnswer": {"@type": "Answer", "text": "A set period, often a weekend, a week or a month, in which you buy only essentials such as housing, utilities, basic groceries, transportation and health care, and skip discretionary purchases you chose in advance, such as dining out, takeout coffee or clothes. There is no official rule set: you write your own list."}}, {"@type": "Question", "name": "How much can a no-spend month save?", "acceptedAnswer": {"@type": "Answer", "text": "It depends only on what you normally spend on the categories you pause. If you usually spend $250 a month on dining out, $80 on coffee and takeout, $200 on shopping and $60 on entertainment, and you expect to skip all of it except 20% of the shopping, a 31-day January keeps about $560.54 in your account. The calculator does this arithmetic with your own numbers."}}, {"@type": "Question", "name": "How many days are in a no-spend January 2027?", "acceptedAnswer": {"@type": "Answer", "text": "January 2027 has 31 days and starts on a Friday: 21 weekdays (Monday to Friday) and 10 weekend days (5 Saturdays and 5 Sundays). A weekdays-only challenge therefore has 21 no-spend days."}}, {"@type": "Question", "name": "Is a one-week no-spend challenge worth it?", "acceptedAnswer": {"@type": "Answer", "text": "With the example amounts above, 7 days keep about $126.57 and 14 days about $253.15. A week is also a cheap test of which rules you can actually keep before trying a month."}}, {"@type": "Question", "name": "What should I do with the money a no-spend challenge saves?", "acceptedAnswer": {"@type": "Answer", "text": "Move it. Money you did not spend is only saved if it leaves your checking account: transfer the amount you actually kept to a goal you picked in advance, such as an emergency fund or an extra debt payment, ideally on a fixed day each week."}}]}
+</script>
+</head>
+<body>
+<header><div class="wrap">
+  <nav><a href="../">Lumen &amp; Ledger</a> · <a href="#calculator">Calculator</a> · <a href="#printable">Printable tracker</a> · <a href="#rules">Rules</a> · <a href="#faq">FAQ</a> · <a href="#sources">Sources</a></nav>
+  <h1>No-spend challenge calculator for January 2027</h1>
+  <p>Pick a month or a number of days, enter what you usually spend on the things you want to pause and see what the challenge keeps in your account. Then print a one-page calendar to tick off each no-spend day.</p>
+</div></header>
+<main class="wrap">
+<p class="note">The result is plain arithmetic on the amounts you type: daily spending = monthly amount × 12 ÷ 365, times the number of no-spend days, times the share you expect to skip. It is an estimate of money not spent, not a promise of savings, and it is only real if you move that money (see <a href="#keep-it">Make it count</a>). Nothing you type leaves your browser.</p>
+
+<h2 id="calculator">Calculator</h2>
+<div class="box">
+<div class="grid">
+<label>Challenge period<select id="mode">
+<option value="month">A whole month of 2027</option>
+<option value="custom">A number of days from a start date</option>
+</select></label>
+<label id="monthWrap">Month<select id="month">
+<option value="1" selected>January 2027</option><option value="2">February 2027</option><option value="3">March 2027</option><option value="4">April 2027</option><option value="5">May 2027</option><option value="6">June 2027</option><option value="7">July 2027</option><option value="8">August 2027</option><option value="9">September 2027</option><option value="10">October 2027</option><option value="11">November 2027</option><option value="12">December 2027</option>
+</select></label>
+<label id="startWrap" style="display:none">Start date<input id="start" type="date" value="2027-01-01"></label>
+<label id="lenWrap" style="display:none">Number of days<select id="len"><option value="3">3 days (a long weekend)</option><option value="7" selected>7 days</option><option value="14">14 days</option><option value="21">21 days</option><option value="30">30 days</option></select></label>
+<label>Which days are no-spend days<select id="rule">
+<option value="all">Every day</option>
+<option value="weekdays">Weekdays only (Mon-Fri)</option>
+<option value="weekends">Weekends only (Sat-Sun)</option>
+</select></label>
+</div>
+<p style="margin:14px 0 0;font-size:.9rem">What you usually spend per month on things you will pause, and what share of it you expect to actually skip (100% = none at all on no-spend days):</p>
+<table class="cats"><thead><tr><th>Category</th><th class="num">Usual $ per month</th><th class="num">Share skipped (%)</th></tr></thead><tbody>
+<tr><td>Dining out and delivery</td><td class="num"><input id="m0" type="number" min="0" inputmode="decimal" value="250"></td><td class="num"><input id="c0" type="number" min="0" max="100" inputmode="numeric" value="100"></td></tr>
+<tr><td>Coffee, snacks, takeout drinks</td><td class="num"><input id="m1" type="number" min="0" inputmode="decimal" value="80"></td><td class="num"><input id="c1" type="number" min="0" max="100" inputmode="numeric" value="100"></td></tr>
+<tr><td>Clothes, online shopping, gadgets</td><td class="num"><input id="m2" type="number" min="0" inputmode="decimal" value="200"></td><td class="num"><input id="c2" type="number" min="0" max="100" inputmode="numeric" value="80"></td></tr>
+<tr><td>Entertainment, games, tickets</td><td class="num"><input id="m3" type="number" min="0" inputmode="decimal" value="60"></td><td class="num"><input id="c3" type="number" min="0" max="100" inputmode="numeric" value="100"></td></tr>
+<tr><td>Alcohol, nights out</td><td class="num"><input id="m4" type="number" min="0" inputmode="decimal" value=""></td><td class="num"><input id="c4" type="number" min="0" max="100" inputmode="numeric" value="100"></td></tr>
+<tr><td>Other (your choice)</td><td class="num"><input id="m5" type="number" min="0" inputmode="decimal" value=""></td><td class="num"><input id="c5" type="number" min="0" max="100" inputmode="numeric" value="100"></td></tr>
+</tbody></table>
+<label>Savings goal for this money ($, optional)<input id="goal" type="number" min="0" inputmode="decimal" value="1000"></label>
+<div class="out" id="out" aria-live="polite"></div>
+</div>
+<p>Do not know your monthly amounts? Last month's bank and card statements are enough: add up the lines for each category. Groceries, rent, utilities and minimum debt payments do not belong in the table, because a no-spend challenge keeps paying them.</p>
+
+<h2 id="printable">Printable no-spend tracker</h2>
+<div class="box">
+<p style="margin:0" id="calTitle"></p>
+<div class="cal" id="cal"></div>
+<p style="font-size:.85rem;margin:8px 0 0">Grey days are not no-spend days under the rule you picked. Each white day: tick the box if you bought nothing off your list, write what you kept. Total at the end: <span id="calGoal"></span></p>
+<button type="button" id="print">Print this tracker (1 page)</button>
+</div>
+<p>The tracker follows the period and rule you set in the calculator. Printing hides everything else on the page; choose "Save as PDF" in the print dialog for a file.</p>
+
+<h2 id="rules">Write your rules before day 1</h2>
+<p>There is no official version of the challenge, so the rules are yours. Fidelity describes it as "committing to buying just the essentials"; InCharge Debt Solutions, a nonprofit credit counseling agency, as pausing "selected discretionary purchases for a set time". Both list roughly the same essentials that stay allowed:</p>
+<ul>
+<li>housing, utilities and insurance;</li>
+<li>basic groceries and household supplies;</li>
+<li>transportation and health care;</li>
+<li>minimum debt payments, childcare, education and pet care (InCharge's list).</li>
+</ul>
+<p>Decide in advance the gray areas that usually end a challenge on day 4: a birthday gift already promised, a work lunch, a subscription renewal that falls inside the month. Writing "allowed: X, Y" next to the tracker is easier than deciding at the checkout. Fidelity mentions a weekend, a week or a month as common lengths; InCharge suggests starting with one or two weeks if a month feels like too much.</p>
+
+<h2 id="keep-it">Make it count: move the money</h2>
+<p>Money you did not spend is still in your checking account and easy to spend in February. Both sources make the same point in different words: transfer what you actually kept to a goal picked before the challenge starts, such as an emergency fund or an extra debt payment. A fixed weekly transfer (every Sunday, for example) of what you kept that week works better than one transfer at the end.</p>
+<p>Paying down a card? The <a href="../debt-snowball-vs-avalanche/">debt snowball vs avalanche calculator</a> shows how much sooner an extra payment of this size clears the balance.</p>
+<p class="box" style="margin-top:14px"><b>Keep the reset going after January:</b> the <a href="https://lumenledger.gumroad.com/l/money-reset-bundle">2027 Money Reset bundle</a> ($7, Excel / Google Sheets / LibreOffice) has a 2027 bill calendar, a debt payoff planner, a sinking funds tracker, a subscription audit and a tax document organizer, so the money a no-spend month frees up has a place to go. The <a href="https://lumenledger.gumroad.com/l/bill-calendar-2027">Bill Calendar 2027</a> on its own is pay-what-you-want, from $0.</p>
+
+<h2 id="faq">FAQ</h2>
+<h3>What is a no-spend challenge?</h3>
+<p>A set period, often a weekend, a week or a month, in which you buy only essentials such as housing, utilities, basic groceries, transportation and health care, and skip discretionary purchases you chose in advance, such as dining out, takeout coffee or clothes. There is no official rule set: you write your own list.</p>
+<h3>How much can a no-spend month save?</h3>
+<p>It depends only on what you normally spend on the categories you pause. If you usually spend $250 a month on dining out, $80 on coffee and takeout, $200 on shopping and $60 on entertainment, and you expect to skip all of it except 20% of the shopping, a 31-day January keeps about $560.54 in your account. The calculator does this arithmetic with your own numbers.</p>
+<h3>How many days are in a no-spend January 2027?</h3>
+<p>January 2027 has 31 days and starts on a Friday: 21 weekdays (Monday to Friday) and 10 weekend days (5 Saturdays and 5 Sundays). A weekdays-only challenge therefore has 21 no-spend days; with the same example amounts it keeps about $379.72.</p>
+<h3>Is a one-week no-spend challenge worth it?</h3>
+<p>With the example amounts, 7 days keep about $126.57 and 14 days about $253.15. A week is also a cheap test of which rules you can actually keep before trying a month.</p>
+<h3>What should I do with the money a no-spend challenge saves?</h3>
+<p>Move it. Money you did not spend is only saved if it leaves your checking account: transfer the amount you actually kept to a goal you picked in advance, such as an emergency fund or an extra debt payment, ideally on a fixed day each week.</p>
+
+<h2 id="related">Related</h2>
+<ul>
+<li><a href="../debt-snowball-vs-avalanche/">Debt snowball vs avalanche calculator</a></li>
+<li><a href="../holiday-budget-planner/">Holiday budget planner</a> (January card statements)</li>
+<li><a href="../irregular-income-budget-calculator/">Irregular income budget calculator</a></li>
+<li><a href="https://lumenledger.gumroad.com/l/money-reset-bundle">2027 Money Reset bundle</a> (spreadsheets, $7)</li>
+</ul>
+
+<h2 id="sources">Sources (read 2026-12-22)</h2>
+<ul>
+<li>Fidelity, <a href="https://www.fidelity.com/learning-center/personal-finance/no-spend-challenge">How to do a no-spend month</a> (June 9, 2026; re-read 25 December 2026): definition, essentials list, common lengths, using the money for emergency savings or debt.</li>
+<li>InCharge Debt Solutions, <a href="https://www.incharge.org/financial-literacy/budgeting-saving/no-spend-challenge/">The No-Spend Challenge: A 30-Day Money Reset</a> (updated Oct 16, 2026; re-read 25 December 2026): definition, essentials list, starting with one or two weeks, transferring the amount actually kept to a goal.</li>
+<li>Day counts come from the 2027 calendar; savings are the formula stated at the top of the page. Lumen &amp; Ledger has no relationship with either source.</li>
+</ul>
+<p style="font-size:.85rem">General information, not financial advice.</p>
+</main>
+<footer class="wrap">© 2026 Lumen &amp; Ledger · Text CC BY 4.0 · <a href="../">Tools</a> · <a href="../about/">About</a> · <a href="../privacy/">Privacy</a> · Contact: lumenledger.tools@proton.me</footer>
+<script src="../scripts/no_spend.js"></script>
+<script>
+(function(){
+  var N=window.NoSpend,NAMES=['Dining out and delivery','Coffee, snacks, takeout drinks','Clothes, online shopping, gadgets','Entertainment, games, tickets','Alcohol, nights out','Other'];
+  var MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  function el(id){return document.getElementById(id)}
+  function m(x){return '$'+x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function isOn(d,rule){return rule==='weekdays'?!d.weekend:rule==='weekends'?d.weekend:true}
+  function run(){
+    var mode=el('mode').value,rule=el('rule').value,days,label;
+    el('monthWrap').style.display=mode==='month'?'block':'none';
+    el('startWrap').style.display=el('lenWrap').style.display=mode==='custom'?'block':'none';
+    if(mode==='month'){var mo=+el('month').value;days=N.month(2027,mo);label=MON[mo-1]+' 2027'}
+    else{days=N.range(el('start').value,el('len').value);label=days?days.length+' days from '+days[0].date:''}
+    if(!days){el('out').innerHTML='Enter a valid start date.';el('cal').innerHTML='';return}
+    var n=N.countDays(days,rule),cats=[];
+    for(var i=0;i<6;i++)cats.push({name:NAMES[i],monthly:el('m'+i).value,cut:el('c'+i).value});
+    var s=N.savings(cats,n),h;
+    if(!s.rows.length)h='Enter at least one monthly amount.';
+    else{
+      h='<b>'+label+': '+n+' no-spend day'+(n===1?'':'s')+'</b> ('+days.length+' days in the period).<br>Estimated money kept: <b>'+m(s.total)+'</b>, about '+m(s.perDay)+' per no-spend day.';
+      h+='<table><thead><tr><th>Category</th><th class="num">Per day</th><th class="num">Kept</th></tr></thead><tbody>';
+      s.rows.forEach(function(r){h+='<tr><td>'+esc(r.name)+(r.cut<100?' ('+r.cut+'% skipped)':'')+'</td><td class="num">'+m(r.daily)+'</td><td class="num">'+m(r.saved)+'</td></tr>'});
+      h+='</tbody></table>';
+      var g=Number(el('goal').value)||0,p=N.periodsToGoal(g,s.total);
+      if(g&&p!==null)h+=(p<=1?'That covers your '+m(g)+' goal in this one challenge.':'Reaching your '+m(g)+' goal takes <b>'+p+'</b> challenges of this length if you move what you keep each time.');
+    }
+    el('out').innerHTML=h;
+    var c='',W=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+    W.forEach(function(w){c+='<div class="hd">'+w+'</div>'});
+    for(var b=0;b<days[0].dow;b++)c+='<div class="blank"></div>';
+    days.forEach(function(d){var on=isOn(d,rule);c+='<div'+(on?'':' class="off"')+'><b>'+(d.day===1||d===days[0]?MON[d.month-1].slice(0,3)+' ':'')+d.day+'</b>'+(on?'<span class="ck">&#9744; no spend<br>kept $____</span>':'')+'</div>'});
+    el('cal').innerHTML=c;
+    el('calTitle').innerHTML='<b>No-spend tracker: '+label+'</b> · goal: '+(s.rows.length?m(s.total)+' kept':'____');
+    el('calGoal').textContent='$________ moved to ________';
+  }
+  ['mode','month','start','len','rule','goal','m0','m1','m2','m3','m4','m5','c0','c1','c2','c3','c4','c5'].forEach(function(id){el(id).addEventListener('input',run);el(id).addEventListener('change',run)});
+  el('print').addEventListener('click',function(){window.print()});
+  run();
+})();
+</script>
+</body>
+</html>
