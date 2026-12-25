@@ -200,7 +200,7 @@ function simDay(dayKWh,curve,dt,invKW,load){
 function calc(){
   $('pshCustom').style.display=$('psh').value==='custom'?'block':'none';
   const psh=$('psh').value==='custom'?num('pshCustom'):parseFloat($('psh').value);
-  const panelW=num('panelW'),invW=num('invW'),cost=num('cost'),life=Math.round(num('life'))||1;
+  const panelW=num('panelW'),invW=num('invW'),cost=num('cost'),life=Math.min(40,Math.round(num('life'))||1);
   const factor=parseFloat($('orient').value)*(1-Math.min(num('shade'),100)/100);
   const base=num('base')/1000,rate=num('rate'),esc=num('esc')/100,exp=Math.min(num('exportPct'),100)/100;
 
