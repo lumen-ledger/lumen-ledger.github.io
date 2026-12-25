@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index,follow">
+<title>Late 1099 penalty calculator 2027: $60, $130 or $340 per form</title>
+<meta name="description" content="Missed the February 1, 2027 deadline for a 1099-NEC or 1099-MISC? Enter how many forms and when the IRS and recipient copies went out: see the penalty at the 2027 IRS rates, the annual maximums and what filing before the next cutoff saves. Free, runs in your browser.">
+<link rel="canonical" href="https://lumen-ledger.github.io/1099-late-filing-penalty-calculator-2027/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Lumen &amp; Ledger">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Late 1099 penalty calculator 2027: $60, $130 or $340 per form">
+<meta property="og:description" content="Missed the February 1, 2027 deadline for a 1099-NEC or 1099-MISC? Enter how many forms and when the IRS and recipient copies went out: see the penalty at the 2027 IRS rates, the annual maximums and what filing before the next cutoff saves. Free, runs in your browser.">
+<meta property="og:url" content="https://lumen-ledger.github.io/1099-late-filing-penalty-calculator-2027/">
+<meta name="twitter:card" content="summary">
+<style>
+:root{--navy:#0F2A3D;--sun:#F2B33D;--paper:#F7F5EF;--line:#d9d4c7;--warn:#C2452D}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--paper);color:var(--navy)}
+header{background:var(--navy);color:#fff;padding:32px 20px}
+.wrap{max-width:760px;margin:0 auto}
+header h1{margin:0;font-size:1.7rem}
+header p{margin:8px 0 0;color:#d6dde2}
+nav{font-size:.9rem;margin-bottom:10px}nav a{color:var(--sun)}
+main{padding:24px 20px}
+h2{font-size:1.15rem;margin:28px 0 6px}
+h3{font-size:1rem;margin:16px 0 2px}
+ul,ol{padding-left:20px}
+table{border-collapse:collapse;width:100%;font-size:.93rem;margin:10px 0}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:middle}
+th{background:#ece8dc}
+td input{width:100%;font:inherit;font-size:.9rem;padding:4px}
+.note{border-left:4px solid var(--warn);background:#fff;padding:10px 14px;font-size:.93rem}
+.box{border:1px solid var(--line);background:#fff;padding:14px 16px}
+.box label{display:block;font-size:.9rem;margin-top:8px}
+.box textarea{width:100%;font:inherit;padding:6px;min-height:140px}
+.box input[type=number]{width:100%;max-width:160px;padding:6px;font:inherit}
+button{font:inherit;padding:8px 14px;margin:10px 8px 0 0;border:1px solid var(--navy);background:var(--navy);color:#fff;cursor:pointer;border-radius:3px}
+button.light{background:#fff;color:var(--navy)}
+button.s{padding:2px 9px;margin:0 2px}
+.err{color:var(--warn)}
+.lock{color:var(--warn);font-weight:700}
+footer{padding:20px;font-size:.82rem;color:#5b6770}
+.out{font-size:1.05rem}.big{font-size:1.5rem;font-weight:700}
+select{font:inherit;padding:6px}
+.res td.n{text-align:right}
+details{margin-top:10px}summary{cursor:pointer;font-weight:600}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px}@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.box input[type=date]{padding:6px;font:inherit}
+.chk{font-size:.85rem}
+@media(max-width:600px){body{overflow-wrap:break-word}table{display:block;overflow-x:auto;max-width:100%}input,select,textarea{font-size:16px!important}}</style>
+</head>
+<body>
+<header><div class="wrap">
+  <nav><a href="../">Lumen &amp; Ledger</a> · <a href="#calc">Calculator</a> · <a href="#rates">2027 rates</a> · <a href="#faq">FAQ</a></nav>
+  <h1>Late 1099 penalty calculator (forms due in 2027)</h1>
+  <p>Missed the February 1, 2027 deadline for a 1099-NEC or 1099-MISC? Enter how many forms are late and when each copy went out, or will go out. See the estimated penalty at the 2027 IRS rates and what filing before the next cutoff saves. Runs in your browser: no email, nothing saved.</p>
+</div></header>
+<main class="wrap">
+
+<p class="note">General information, not tax advice. Rates from the IRS page "Information return penalties" (updated 3 December 2026, column "Year due 2027") and due dates from the Instructions for Forms 1099-MISC and 1099-NEC (Rev. December 2026), read on 22 December 2026 and rechecked on 25 December 2026. Federal penalties only: states can add their own. The IRS decides any penalty; ask a tax professional when in doubt.</p>
+
+<h2 id="calc">Your late forms</h2>
+<div class="box">
+  <div class="grid">
+    <label>Form<br><select id="form"><option value="nec">1099-NEC (contractors, freelancers)</option><option value="misc">1099-MISC (rent, royalties, other)</option></select></label>
+    <label>How many forms are late<br><input type="number" id="count" min="1" step="1" value="4"></label>
+    <label id="paperrow" class="chk"><input type="checkbox" id="paper"> Filing 1099-MISC on paper (IRS due date March 1 instead of March 31)</label>
+    <label>Your business<br><select id="small"><option value="yes">Gross receipts $5 million or less (small business)</option><option value="no">Over $5 million</option></select></label>
+    <label>IRS copy sent on<br><input type="date" id="irs" value="2027-02-20"><br><span class="chk"><input type="checkbox" id="irsnot"> not sent yet</span></label>
+    <label>Recipient copy sent on<br><input type="date" id="pay" value="2027-03-15"><br><span class="chk"><input type="checkbox" id="paynot"> not sent yet</span></label>
+    <label>Count "not sent yet" as of<br><input type="date" id="asof"><br><span class="chk">today by default; change it to see a later date</span></label>
+  </div>
+  <button type="button" class="light" id="example">Load the example</button>
+  <div id="res" class="out" aria-live="polite"></div>
+</div>
+
+<h2>Worked example</h2>
+<p>A small business paid 4 contractors over $2,000 each in 2026 and forgot the 1099-NECs. It e-files the IRS copies on February 20, 2027 (19 days after the February 1 due date) and mails the contractors their copies on March 15 (42 days late). IRS side: 4 x $60 = $240. Recipient side: more than 30 days late, so 4 x $130 = $520. <b>Estimated total: $760.</b> Had both copies gone out by March 3, the 30th day, the total would have been 8 x $60 = $480.</p>
+
+<h2 id="rates">Penalty rates for information returns due in 2027</h2>
+<table class="res"><tr><th>When the correct form is filed</th><th>Per form</th><th>Annual maximum, small business</th><th>Annual maximum, others</th></tr>
+<tr><td>Within 30 days of the due date</td><td>$60</td><td>$244,500</td><td>$698,500</td></tr>
+<tr><td>31 days late, up to August 1</td><td>$130</td><td>$698,500</td><td>$2,095,500</td></tr>
+<tr><td>After August 1, or not filed</td><td>$340</td><td>$1,397,000</td><td>$4,191,500</td></tr>
+<tr><td>Intentional disregard</td><td>$690</td><td>no maximum</td><td>no maximum</td></tr></table>
+<p style="font-size:.9rem">The same rates apply once to the IRS copy (section 6721) and once to the recipient copy (section 6722). Small business: average annual gross receipts of $5 million or less for the 3 most recent tax years. For forms that were due in 2026 the rates are $60, $130, $340 and $680.</p>
+
+<h2>How the calculator counts</h2>
+<ul>
+<li><b>Due dates for 2026 payments:</b> 1099-NEC, IRS and recipient: Monday, February 1, 2027. 1099-MISC, recipient: February 1, 2027; IRS: Wednesday, March 31, 2027 if e-filed, Monday, March 1, 2027 on paper.</li>
+<li><b>Days late</b> are counted from the due date to the day you send the copy. Day 30 is still in the $60 tier.</li>
+<li><b>Not sent yet:</b> priced at $340 (as if never sent), with the date by which sending it lowers the rate.</li>
+<li><b>Not covered:</b> intentional disregard, incorrect information on a timely form (the de minimis rules), backup withholding, paper filing when you had to e-file (10 or more returns in total), state penalties and interest.</li>
+</ul>
+
+<p class="box"><b>Not missing one next January.</b> The <a href="https://lumenledger.gumroad.com/l/contractor-1099-tracker">Contractor Payments &amp; 1099-NEC Tracker 2027</a> ($5, Excel / Google Sheets) logs every payment with the method, adds it up per payee against the $2,000 threshold, leaves card and PayPal payments out, flags missing W-9s and lists the deadlines.</p>
+
+<h2 id="faq">FAQ</h2>
+<h3>What is the penalty for filing a 1099-NEC late in 2027?</h3>
+<p>For information returns due in 2027 the IRS lists $60 per return if you file within 30 days of the due date, $130 if you file more than 30 days late but by August 1, and $340 if you file after August 1 or not at all. Intentional disregard is $690 per return with no maximum. The same amounts apply separately to the copy you owe the recipient.</p>
+<h3>Is there a separate penalty for not giving the contractor their copy?</h3>
+<p>Yes. Section 6721 covers the return filed with the IRS and section 6722 the payee statement. The IRS General Instructions for Certain Information Returns say the 6722 penalty is a separate penalty applied in the same manner as the 6721 penalty, so a form that is late on both sides can cost twice the per-form rate.</p>
+<h3>When are 1099-NEC and 1099-MISC due for 2026 payments?</h3>
+<p>Form 1099-NEC goes to the IRS and to the recipient by January 31, which in 2027 is a Sunday, so the date is Monday, February 1, 2027. Form 1099-MISC goes to the recipient by the same date and to the IRS by February 28 on paper (Monday, March 1, 2027) or March 31 if filed electronically. 1099-MISC statements that report amounts in box 8 or box 10 have a later recipient date, which this calculator does not model.</p>
+<h3>Is there a maximum penalty?</h3>
+<p>Yes, per calendar year and per tier. For returns due in 2027 a small business (average annual gross receipts of $5 million or less over the 3 most recent tax years) has a maximum of $244,500 for the 30-day tier, $698,500 for the August 1 tier and $1,397,000 for late or not filed; for larger filers $698,500, $2,095,500 and $4,191,500. There is no maximum for intentional disregard. The calculator applies the maximum to each copy separately and assumes these are your only late forms that year.</p>
+<h3>Can the penalty be waived?</h3>
+<p>Section 6724(a) says no penalty is imposed for a failure shown to be due to reasonable cause and not to willful neglect. The IRS page on information return penalties says you may have reasonable cause if you acted responsibly before and after the failure and had significant reasons or circumstances beyond your control. If you receive Notice 972CG (the proposed penalty letter), the IRS asks you to respond within 45 days, before the penalty is assessed. Whether your reason qualifies is decided by the IRS; this page does not assess it.</p>
+<h3>August 1, 2027 is a Sunday. Does filing on Monday, August 2 count?</h3>
+<p>The calculator treats August 1 as the cutoff and prices a filing on August 2 at $340, the cautious reading. If you are that close, file on or before Friday, July 30 and the question does not arise.</p>
+<h3>Is anything saved or sent?</h3>
+<p>No. Everything runs in your browser and nothing is stored or emailed.</p>
+
+<h2>Sources</h2>
+<ul style="font-size:.9rem">
+<li>IRS, <a href="https://www.irs.gov/payments/information-return-penalties">Information return penalties</a> (last reviewed or updated 03-Dec-2026): table "Year due 2027", read 22 December 2026.</li>
+<li>IRS, <a href="https://www.irs.gov/instructions/i1099mec">Instructions for Forms 1099-MISC and 1099-NEC (Rev. December 2026)</a>: filing dates and statements to recipients, read 22 December 2026.</li>
+<li>IRS, <a href="https://www.irs.gov/instructions/i1099gi">General Instructions for Certain Information Returns</a>: Part O, Penalties (section 6722 applied in the same manner as 6721; small business definition), read 22 December 2026.</li>
+<li>26 U.S.C. <a href="https://www.law.cornell.edu/uscode/text/26/6721">6721</a>, <a href="https://www.law.cornell.edu/uscode/text/26/6722">6722</a>, <a href="https://www.law.cornell.edu/uscode/text/26/6724">6724</a> (Cornell LII), read 22 December 2026.</li>
+</ul>
+<p style="font-size:.9rem">Who needs a form in the first place: the <a href="../1099-nec-threshold-checker-2026/">1099-NEC threshold checker 2026</a>. Which forms arrive when: <a href="../tax-forms-arrival-dates-2027/">tax forms arrival dates 2027</a>.</p>
+</main>
+<footer class="wrap">© 2026 Lumen &amp; Ledger · Text CC BY 4.0, code MIT · <a href="../">Tools</a> · <a href="../about/">About</a> · <a href="../privacy/">Privacy</a> · Contact: lumenledger.tools@proton.me</footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the penalty for filing a 1099-NEC late in 2027?", "acceptedAnswer": {"@type": "Answer", "text": "For information returns due in 2027 the IRS lists $60 per return if you file within 30 days of the due date, $130 if you file more than 30 days late but by August 1, and $340 if you file after August 1 or not at all. Intentional disregard is $690 per return with no maximum. The same amounts apply separately to the copy you owe the recipient."}}, {"@type": "Question", "name": "Is there a separate penalty for not giving the contractor their copy?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Section 6721 covers the return filed with the IRS and section 6722 the payee statement. The IRS General Instructions for Certain Information Returns say the 6722 penalty is a separate penalty applied in the same manner as the 6721 penalty, so a form that is late on both sides can cost twice the per-form rate."}}, {"@type": "Question", "name": "When are 1099-NEC and 1099-MISC due for 2026 payments?", "acceptedAnswer": {"@type": "Answer", "text": "Form 1099-NEC goes to the IRS and to the recipient by January 31, which in 2027 is a Sunday, so the date is Monday, February 1, 2027. Form 1099-MISC goes to the recipient by the same date and to the IRS by February 28 on paper (Monday, March 1, 2027) or March 31 if filed electronically. 1099-MISC statements that report amounts in box 8 or box 10 have a later recipient date, which this calculator does not model."}}, {"@type": "Question", "name": "Is there a maximum penalty?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, per calendar year and per tier. For returns due in 2027 a small business (average annual gross receipts of $5 million or less over the 3 most recent tax years) has a maximum of $244,500 for the 30-day tier, $698,500 for the August 1 tier and $1,397,000 for late or not filed; for larger filers $698,500, $2,095,500 and $4,191,500. There is no maximum for intentional disregard. The calculator applies the maximum to each copy separately and assumes these are your only late forms that year."}}, {"@type": "Question", "name": "Can the penalty be waived?", "acceptedAnswer": {"@type": "Answer", "text": "Section 6724(a) says no penalty is imposed for a failure shown to be due to reasonable cause and not to willful neglect. The IRS page on information return penalties says you may have reasonable cause if you acted responsibly before and after the failure and had significant reasons or circumstances beyond your control. If you receive Notice 972CG (the proposed penalty letter), the IRS asks you to respond within 45 days, before the penalty is assessed. Whether your reason qualifies is decided by the IRS; this page does not assess it."}}, {"@type": "Question", "name": "August 1, 2027 is a Sunday. Does filing on Monday, August 2 count?", "acceptedAnswer": {"@type": "Answer", "text": "The calculator treats August 1 as the cutoff and prices a filing on August 2 at $340, the cautious reading. If you are that close, file on or before Friday, July 30 and the question does not arise."}}, {"@type": "Question", "name": "Is anything saved or sent?", "acceptedAnswer": {"@type": "Answer", "text": "No. Everything runs in your browser and nothing is stored or emailed."}}]}</script>
+<script src="../scripts/late1099.js"></script>
+<script src="../scripts/late1099_ui.js"></script>
+</body>
+</html>

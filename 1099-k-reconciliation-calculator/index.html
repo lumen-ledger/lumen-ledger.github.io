@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index,follow">
+<title>1099-K reconciliation calculator: from 1099-K gross to Schedule C profit</title>
+<meta name="description" content="Your 1099-K shows gross sales, not profit. Turn the box 1a total into Schedule C lines 1-5 and an estimated net profit, step by step, for Etsy, eBay and online sellers. Free.">
+<link rel="canonical" href="https://lumen-ledger.github.io/1099-k-reconciliation-calculator/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Lumen &amp; Ledger">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="1099-K reconciliation calculator: from 1099-K gross to Schedule C profit">
+<meta property="og:description" content="Your 1099-K shows gross sales, not profit. Turn the box 1a total into Schedule C lines 1-5 and an estimated net profit, step by step, for Etsy, eBay and online sellers. Free.">
+<meta property="og:url" content="https://lumen-ledger.github.io/1099-k-reconciliation-calculator/">
+<meta name="twitter:card" content="summary">
+<style>
+:root{--navy:#0F2A3D;--sun:#F2B33D;--paper:#F7F5EF;--line:#d9d4c7;--warn:#C2452D}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--paper);color:var(--navy)}
+header{background:var(--navy);color:#fff;padding:32px 20px}
+.wrap{max-width:760px;margin:0 auto}
+header h1{margin:0;font-size:1.7rem}
+header p{margin:8px 0 0;color:#d6dde2}
+nav{font-size:.9rem;margin-bottom:10px}nav a{color:var(--sun)}
+main{padding:24px 20px}
+h2{font-size:1.15rem;margin:28px 0 6px}
+h3{font-size:1rem;margin:16px 0 2px}
+ul,ol{padding-left:20px}
+table{border-collapse:collapse;width:100%;font-size:.93rem;margin:10px 0}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:middle}
+th{background:#ece8dc}
+td input{width:100%;font:inherit;font-size:.9rem;padding:4px}
+.note{border-left:4px solid var(--warn);background:#fff;padding:10px 14px;font-size:.93rem}
+.box{border:1px solid var(--line);background:#fff;padding:14px 16px}
+.box label{display:block;font-size:.9rem;margin-top:8px}
+.box textarea{width:100%;font:inherit;padding:6px;min-height:140px}
+.box input[type=number]{width:100%;max-width:160px;padding:6px;font:inherit}
+button{font:inherit;padding:8px 14px;margin:10px 8px 0 0;border:1px solid var(--navy);background:var(--navy);color:#fff;cursor:pointer;border-radius:3px}
+button.light{background:#fff;color:var(--navy)}
+button.s{padding:2px 9px;margin:0 2px}
+.err{color:var(--warn)}
+.lock{color:var(--warn);font-weight:700}
+footer{padding:20px;font-size:.82rem;color:#5b6770}
+.out{font-size:1.05rem}.big{font-size:1.5rem;font-weight:700}
+select{font:inherit;padding:6px}
+.res td.n{text-align:right}
+@media(max-width:600px){body{overflow-wrap:break-word}table{display:block;overflow-x:auto;max-width:100%}input,select,textarea{font-size:16px!important}}</style>
+</head>
+<body>
+<header><div class="wrap">
+  <nav><a href="../">Lumen &amp; Ledger</a> · <a href="#calc">Calculator</a> · <a href="#why">Why the numbers differ</a> · <a href="#steps">Checklist</a> · <a href="#faq">FAQ</a></nav>
+  <h1>1099-K reconciliation calculator</h1>
+  <p>Your Form 1099-K shows what buyers paid, not what you earned. Turn the box 1a total into Schedule C lines 1 to 5 and an estimated net profit, and see where every dollar of the difference goes. For Etsy, eBay, Mercari, Poshmark and other online sellers. Runs in your browser: no email, nothing saved.</p>
+</div></header>
+<main class="wrap">
+
+<p class="note">General information, not tax advice. Based on the IRS pages "What to do with Form 1099-K" (updated 23 November 2026), "Understanding your Form 1099-K" (updated 21 December 2026, read 25 December 2026) and the Instructions for Schedule C (2026), all read on 19 December 2026. Your return is your responsibility; ask a tax professional when in doubt.</p>
+
+<h2 id="calc">Your numbers for 2026</h2>
+<div class="box">
+  <label for="k1099">Total of box 1a on all your Forms 1099-K for 2026 ($)</label>
+  <input id="k1099" type="number" min="0" step="0.01" value="24500">
+  <label for="nonBusiness">Part of that total that is NOT business sales: personal items you sold, duplicate or wrong forms ($)</label>
+  <input id="nonBusiness" type="number" min="0" step="0.01" value="0">
+  <label for="offPlatform">Business sales with no 1099-K: cash, your own website, platforms that sent no form ($)</label>
+  <input id="offPlatform" type="number" min="0" step="0.01" value="400">
+  <label for="refunds">Refunds and allowances you gave buyers, line 2 ($)</label>
+  <input id="refunds" type="number" min="0" step="0.01" value="600">
+  <label for="cogs">Cost of goods sold, line 4 from Part III ($)</label>
+  <input id="cogs" type="number" min="0" step="0.01" value="7200">
+  <label for="fees">Platform fees: transaction, listing, payment processing, ads ($)</label>
+  <input id="fees" type="number" min="0" step="0.01" value="2900">
+  <label for="postage">Postage and shipping labels you paid ($)</label>
+  <input id="postage" type="number" min="0" step="0.01" value="3100">
+  <label for="otherExp">Other business expenses: supplies, packaging, software, mileage ($)</label>
+  <input id="otherExp" type="number" min="0" step="0.01" value="900">
+  <p style="font-size:.9rem;margin:14px 0 0"><b>Optional</b>: cross-check with your own records</p>
+  <label for="records">Gross sales in your own records for the same platforms and year ($)</label>
+  <input id="records" type="number" min="0" step="0.01" value="">
+  <div id="res" class="out" aria-live="polite"></div>
+</div>
+<p style="font-size:.9rem">How it is calculated: line 1 = 1099-K totals − amounts that are not business sales + business sales without a 1099-K. Line 3 = line 1 − line 2. Line 5 = line 3 − line 4. Estimated net profit = line 5 − fees − postage − other expenses. It leaves out items such as home office, depreciation and self-employment tax: it shows the gap, not your final return.</p>
+
+<h2>Worked example</h2>
+<p>An Etsy seller gets a 1099-K for $24,500. They also sold $400 at a craft fair in cash, so gross receipts (line 1) are $24,900. They refunded $600 (line 2), leaving $24,300 on line 3. The materials and items they sold cost $7,200 (line 4), so gross profit (line 5) is $17,100. Fees of $2,900, postage of $3,100 and $900 of other expenses bring the <b>estimated net profit to $10,200</b>: $14,300 less than the 1099-K, or 41.63% of it. These are the default numbers in the calculator.</p>
+
+<h2 id="why">Why the 1099-K is higher than your profit</h2>
+<ul>
+<li><b>It is a gross figure.</b> The IRS: the gross payment amount isn't adjusted for fees, credits, refunds, shipping, cash equivalents or discounts. "These items are not taxable income. You can deduct them from the gross amount."</li>
+<li><b>It ignores what the items cost you.</b> The IRS notes the gross amount does not account for the original purchase price, or basis, of items sold. On Schedule C that is cost of goods sold, Part III (use the <a href="../schedule-c-cost-of-goods-sold-calculator/">cost of goods sold calculator</a>).</li>
+<li><b>Refunds stay in.</b> Etsy says no expenses or refunds are subtracted from gross sales. Refunds go on line 2.</li>
+<li><b>It can include sales that are not business income.</b> "Just because a payment is reported on Form 1099-K doesn't mean it's taxable" (IRS): personal items sold at a loss, duplicates and errors are handled outside Schedule C.</li>
+<li><b>It can miss income.</b> Sales outside the platform's payments are not on it, and they are still reportable.</li>
+</ul>
+
+<h2 id="steps">Reconciliation checklist</h2>
+<ol>
+<li><b>Add up box 1a</b> on every Form 1099-K you received (one per platform or payment app).</li>
+<li><b>Check it against the platform's report.</b> On Etsy: total the Gross column of the Etsy Payments sales CSV for the year. If it does not match and the form is wrong, ask the issuer for a corrected form.</li>
+<li><b>Take out what is not business income</b> (personal items, duplicates) and handle it as the IRS describes (Schedule 1 or Form 8949).</li>
+<li><b>Add business sales with no form</b>: cash, your own website, other platforms.</li>
+<li><b>Pull refunds, fees and postage</b> from the platform's annual reports, and cost of goods sold from your inventory.</li>
+<li><b>Keep the worksheet</b> with your records: it explains why line 1 and your profit differ from the 1099-K.</li>
+</ol>
+<p class="box"><b>Doing this every January from scattered reports?</b> The <a href="https://lumenledger.gumroad.com/l/online-seller-profit-tracker">Etsy &amp; eBay Profit Tracker 2027</a> ($7, Excel / Google Sheets) logs every order with fees and item cost as you go, tracks the 1099-K threshold through the year, and has a Schedule C Part III tab, so the year-end numbers are already totalled. Want only the fee math? The <a href="https://lumenledger.gumroad.com/l/etsy-ebay-fee-calculator">free fee calculator spreadsheet</a>.</p>
+
+<h2 id="faq">FAQ</h2>
+<h3>Why is my 1099-K so much higher than what I made?</h3>
+<p>Because Form 1099-K reports gross payments. The IRS says the gross payment amount isn't adjusted for fees, credits, refunds, shipping, cash equivalents or discounts, and that it does not account for what you paid for the items you sold. Etsy's help center says the same: gross sales are what buyers paid you, without subtracting fees, refunds or postage. Your profit is what is left after refunds, cost of goods sold and expenses.</p>
+<h3>Do I report the 1099-K amount or my profit?</h3>
+<p>On Schedule C you start from gross receipts on line 1, then subtract returns and allowances (line 2), cost of goods sold (line 4) and your expenses in Part II. The IRS says you can deduct fees, credits, refunds, shipping, cash equivalents and discounts from the gross amount. You do not simply write your profit as income; the deductions are shown on their own lines.</p>
+<h3>Where do refunds go?</h3>
+<p>Refunds to buyers are sales returns and allowances on Schedule C line 2. The 2026 instructions: report your sales returns and allowances as a positive number on line 2; a sales return is a cash or credit refund you gave to customers who returned defective, damaged, or unwanted products.</p>
+<h3>Where do Etsy or eBay fees go?</h3>
+<p>Usually line 10, commissions and fees. The 2026 Schedule C instructions say commissions and fees paid to facilitate the sale of property must generally be capitalized, but a dealer in property (a person who regularly sells property in the ordinary course of their trade or business) enters them on line 10. Check the instructions for your situation.</p>
+<h3>I sold personal items at a loss and got a 1099-K. What now?</h3>
+<p>Those sales are not business income and do not go on Schedule C. The IRS says a loss on the sale of a personal item can't be deducted, but you can zero out the reported amount: report it at the top of Schedule 1 (Form 1040), or report the sale on Form 8949 and Schedule D. Personal items sold at a gain: report the gain on Form 8949 and Schedule D.</p>
+<h3>I sold on Etsy but got no 1099-K. Why?</h3>
+<p>Payment apps and online marketplaces must send a Form 1099-K when payments for goods or services total more than $20,000 and more than 200 transactions (IRS, Understanding your Form 1099-K, updated 21 December 2026). They may still send one for lower amounts. If customers paid you directly by card, your card processor sends a 1099-K whatever the amount. No form does not mean no tax: the IRS says you must report all income from selling goods or services.</p>
+<h3>Friends paid me back through a payment app. Is that on the 1099-K?</h3>
+<p>It should not be. The IRS says money from friends and family as a gift or repayment for a personal expense should not be reported on a Form 1099-K and is not taxable income (for example a shared meal or a roommate's share of rent). Mark these payments as non-business in the app when possible. If they still appear on a form, ask the issuer for a corrected Form 1099-K.</p>
+<h3>Do I have to report sales that were not on a 1099-K?</h3>
+<p>Yes. The IRS: whether or not you receive a Form 1099-K, you must still report any income on your tax return. Add cash sales, sales on your own website and sales on platforms that did not send a form.</p>
+<h3>My 1099-K is wrong. What should I do?</h3>
+<p>The IRS says to request a corrected form from the issuer and not to contact the IRS, which cannot correct your Form 1099-K. Don't wait to file. If you cannot get a correction, the IRS says to report the amount from the incorrect form in the entry space at the top of Schedule 1 (Form 1040).</p>
+<h3>How do I check the Etsy total?</h3>
+<p>Etsy's help center: open the Etsy Payments sales CSV and total the Gross column for the year; that is the amount reported on the 1099-K. Etsy also says sales tax it collects and remits for you is not included, and payments not processed through Etsy Payments are not included.</p>
+<h3>Is anything saved or sent?</h3>
+<p>No. Everything runs in your browser and nothing is stored or emailed: reloading the page resets it.</p>
+
+<h2>Sources</h2>
+<ul style="font-size:.9rem">
+<li>IRS, <a href="https://www.irs.gov/businesses/what-to-do-with-form-1099-k">What to do with Form 1099-K</a> (page updated 23 November 2026, read 19 December 2026).</li>
+<li>IRS, <a href="https://www.irs.gov/businesses/understanding-your-form-1099-k">Understanding your Form 1099-K</a> (page updated 21 December 2026, read 25 December 2026): $20,000 and 200 transactions threshold, card payments, gifts and repayments.</li>
+<li>IRS, <a href="https://www.irs.gov/instructions/i1040sc">Instructions for Schedule C (Form 1040) (2026)</a>, lines 1, 2 and 10 (read 19 December 2026).</li>
+<li>Etsy Help Center, <a href="https://help.etsy.com/hc/en-us/articles/360016389293">How is the total on my 1099-K calculated?</a> (read 19 December 2026).</li>
+</ul>
+<p style="font-size:.9rem">Waiting for the form? See <a href="../tax-forms-arrival-dates-2027/">when 2026 tax forms arrive</a>. Fees by platform: <a href="../etsy-vs-ebay-profit-calculator/">Etsy vs eBay profit calculator</a>. Driving for the business: <a href="../mileage-deduction-calculator-2026/">mileage deduction calculator</a>. Selling only now and then? Check the <a href="../hobby-vs-business-tax-calculator/">hobby vs business tax calculator</a>. Just started? The <a href="../startup-costs-deduction-calculator/">startup costs deduction calculator</a> applies the $5,000 rule.</p>
+</main>
+<footer class="wrap">© 2026 Lumen &amp; Ledger · Text CC BY 4.0, code MIT · <a href="../">Tools</a> · <a href="../about/">About</a> · <a href="../privacy/">Privacy</a> · Contact: lumenledger.tools@proton.me</footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why is my 1099-K so much higher than what I made?", "acceptedAnswer": {"@type": "Answer", "text": "Because Form 1099-K reports gross payments. The IRS says the gross payment amount isn't adjusted for fees, credits, refunds, shipping, cash equivalents or discounts, and that it does not account for what you paid for the items you sold. Etsy's help center says the same: gross sales are what buyers paid you, without subtracting fees, refunds or postage. Your profit is what is left after refunds, cost of goods sold and expenses."}}, {"@type": "Question", "name": "Do I report the 1099-K amount or my profit?", "acceptedAnswer": {"@type": "Answer", "text": "On Schedule C you start from gross receipts on line 1, then subtract returns and allowances (line 2), cost of goods sold (line 4) and your expenses in Part II. The IRS says you can deduct fees, credits, refunds, shipping, cash equivalents and discounts from the gross amount. You do not simply write your profit as income; the deductions are shown on their own lines."}}, {"@type": "Question", "name": "Where do refunds go?", "acceptedAnswer": {"@type": "Answer", "text": "Refunds to buyers are sales returns and allowances on Schedule C line 2. The 2026 instructions: report your sales returns and allowances as a positive number on line 2; a sales return is a cash or credit refund you gave to customers who returned defective, damaged, or unwanted products."}}, {"@type": "Question", "name": "Where do Etsy or eBay fees go?", "acceptedAnswer": {"@type": "Answer", "text": "Usually line 10, commissions and fees. The 2026 Schedule C instructions say commissions and fees paid to facilitate the sale of property must generally be capitalized, but a dealer in property (a person who regularly sells property in the ordinary course of their trade or business) enters them on line 10. Check the instructions for your situation."}}, {"@type": "Question", "name": "I sold personal items at a loss and got a 1099-K. What now?", "acceptedAnswer": {"@type": "Answer", "text": "Those sales are not business income and do not go on Schedule C. The IRS says a loss on the sale of a personal item can't be deducted, but you can zero out the reported amount: report it at the top of Schedule 1 (Form 1040), or report the sale on Form 8949 and Schedule D. Personal items sold at a gain: report the gain on Form 8949 and Schedule D."}}, {"@type": "Question", "name": "I sold on Etsy but got no 1099-K. Why?", "acceptedAnswer": {"@type": "Answer", "text": "Payment apps and online marketplaces must send a Form 1099-K when payments for goods or services total more than $20,000 and more than 200 transactions (IRS, Understanding your Form 1099-K, updated 21 December 2026). They may still send one for lower amounts. If customers paid you directly by card, your card processor sends a 1099-K whatever the amount. No form does not mean no tax: the IRS says you must report all income from selling goods or services."}}, {"@type": "Question", "name": "Friends paid me back through a payment app. Is that on the 1099-K?", "acceptedAnswer": {"@type": "Answer", "text": "It should not be. The IRS says money from friends and family as a gift or repayment for a personal expense should not be reported on a Form 1099-K and is not taxable income (for example a shared meal or a roommate's share of rent). Mark these payments as non-business in the app when possible. If they still appear on a form, ask the issuer for a corrected Form 1099-K."}}, {"@type": "Question", "name": "Do I have to report sales that were not on a 1099-K?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The IRS: whether or not you receive a Form 1099-K, you must still report any income on your tax return. Add cash sales, sales on your own website and sales on platforms that did not send a form."}}, {"@type": "Question", "name": "My 1099-K is wrong. What should I do?", "acceptedAnswer": {"@type": "Answer", "text": "The IRS says to request a corrected form from the issuer and not to contact the IRS, which cannot correct your Form 1099-K. Don't wait to file. If you cannot get a correction, the IRS says to report the amount from the incorrect form in the entry space at the top of Schedule 1 (Form 1040)."}}, {"@type": "Question", "name": "How do I check the Etsy total?", "acceptedAnswer": {"@type": "Answer", "text": "Etsy's help center: open the Etsy Payments sales CSV and total the Gross column for the year; that is the amount reported on the 1099-K. Etsy also says sales tax it collects and remits for you is not included, and payments not processed through Etsy Payments are not included."}}, {"@type": "Question", "name": "Is anything saved or sent?", "acceptedAnswer": {"@type": "Answer", "text": "No. Everything runs in your browser and nothing is stored or emailed: reloading the page resets it."}}]}</script>
+<script src="../scripts/k1099_recon.js"></script>
+<script src="../scripts/k1099_recon_ui.js"></script>
+</body>
+</html>

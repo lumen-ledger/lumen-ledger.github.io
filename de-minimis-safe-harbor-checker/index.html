@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index,follow">
+<title>De minimis safe harbor checker: what you can deduct under $2,500</title>
+<meta name="description" content="List what you bought for the business and see item by item what the $2,500 de minimis safe harbor lets you deduct this year, what must be depreciated and what is inventory. Builds the election statement text. Free, runs in your browser.">
+<link rel="canonical" href="https://lumen-ledger.github.io/de-minimis-safe-harbor-checker/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Lumen &amp; Ledger">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="De minimis safe harbor checker: what you can deduct under $2,500">
+<meta property="og:description" content="List what you bought for the business and see item by item what the $2,500 de minimis safe harbor lets you deduct this year, what must be depreciated and what is inventory. Builds the election statement text. Free, runs in your browser.">
+<meta property="og:url" content="https://lumen-ledger.github.io/de-minimis-safe-harbor-checker/">
+<meta name="twitter:card" content="summary">
+<style>
+:root{--navy:#0F2A3D;--sun:#F2B33D;--paper:#F7F5EF;--line:#d9d4c7;--warn:#C2452D}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--paper);color:var(--navy)}
+header{background:var(--navy);color:#fff;padding:32px 20px}
+.wrap{max-width:760px;margin:0 auto}
+header h1{margin:0;font-size:1.7rem}
+header p{margin:8px 0 0;color:#d6dde2}
+nav{font-size:.9rem;margin-bottom:10px}nav a{color:var(--sun)}
+main{padding:24px 20px}
+h2{font-size:1.15rem;margin:28px 0 6px}
+h3{font-size:1rem;margin:16px 0 2px}
+ul,ol{padding-left:20px}
+table{border-collapse:collapse;width:100%;font-size:.93rem;margin:10px 0}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:middle}
+th{background:#ece8dc}
+td input{width:100%;font:inherit;font-size:.9rem;padding:4px}
+.note{border-left:4px solid var(--warn);background:#fff;padding:10px 14px;font-size:.93rem}
+.box{border:1px solid var(--line);background:#fff;padding:14px 16px}
+.box label{display:block;font-size:.9rem;margin-top:8px}
+.box textarea{width:100%;font:inherit;padding:6px;min-height:140px}
+.box input[type=number]{width:100%;max-width:160px;padding:6px;font:inherit}
+button{font:inherit;padding:8px 14px;margin:10px 8px 0 0;border:1px solid var(--navy);background:var(--navy);color:#fff;cursor:pointer;border-radius:3px}
+button.light{background:#fff;color:var(--navy)}
+button.s{padding:2px 9px;margin:0 2px}
+.err{color:var(--warn)}
+.lock{color:var(--warn);font-weight:700}
+footer{padding:20px;font-size:.82rem;color:#5b6770}
+.out{font-size:1.05rem}.big{font-size:1.5rem;font-weight:700}
+select{font:inherit;padding:6px}
+.res td.n{text-align:right}
+details{margin-top:10px}summary{cursor:pointer;font-weight:600}
+td small{color:#5b6770}
+#items td{padding:4px}
+.scroll{overflow-x:auto}
+@media(max-width:600px){body{overflow-wrap:break-word}table{display:block;overflow-x:auto;max-width:100%}input,select,textarea{font-size:16px!important}}</style>
+</head>
+<body>
+<header><div class="wrap">
+  <nav><a href="../">Lumen &amp; Ledger</a> · <a href="#calc">Checker</a> · <a href="#rule">The rule</a> · <a href="#statement">Election statement</a> · <a href="#faq">FAQ</a></nav>
+  <h1>De minimis safe harbor checker</h1>
+  <p>Bought a laptop, a cutting machine or shelves for your business? List the purchases and see, item by item, which ones you can deduct this year under the $2,500 safe harbor instead of depreciating them, then copy the election statement. Runs in your browser: no email, nothing saved.</p>
+</div></header>
+<main class="wrap">
+
+<p class="note">General information, not tax advice. Based on Treasury Regulation 1.263(a)-1(f) and the IRS page on the tangible property regulations and the 2026 Schedule C instructions, read on 25 December 2026. Whether the election suits you, and how it interacts with section 179 or bonus depreciation, depends on your whole return: ask a tax professional when in doubt.</p>
+
+<h2 id="calc">Your purchases this year</h2>
+<div class="box" id="calcbox">
+  <label for="afs">Do you have an applicable financial statement (audited statement, or one filed with the SEC or a government agency)?</label>
+  <select id="afs"><option value="0" selected>No (most sole proprietors): limit $2,500</option><option value="1">Yes: limit $5,000</option></select>
+  <p style="font-size:.9rem;margin:12px 0 4px">One row per item. Give items on the same invoice the same invoice label (A, B, …). Tick "For resale" for inventory.</p>
+  <div class="scroll"><table><thead><tr><th style="width:11%">Invoice</th><th>Item</th><th style="width:16%">Price per item ($)</th><th style="width:10%">Qty</th><th style="width:9%">For resale</th><th style="width:24%">Result</th></tr></thead><tbody id="items"></tbody></table></div>
+  <p style="font-size:.9rem;margin:12px 0 4px">Delivery, setup or installation charged on the same invoice:</p>
+  <table style="max-width:340px"><thead><tr><th>Invoice</th><th>Amount ($)</th></tr></thead><tbody id="extras"></tbody></table>
+  <button type="button" class="light" id="example">Load the example</button><button type="button" class="light" id="clear">Clear all rows</button>
+  <div id="res" class="out" aria-live="polite"></div>
+</div>
+<p style="font-size:.9rem">How it is checked: cost per item = price + its share of same-invoice delivery or installation (split in proportion to price). Items bought for resale are inventory and never qualify. Every other item at or under the limit is deducted in full in the year paid; items over the limit are not covered at all.</p>
+
+<h2>Worked example</h2>
+<p>The example is a craft seller's year. Invoice A: a $399 cutting machine and a $1,299 laptop, plus $40 delivery on the same invoice. The delivery is split by price: $9.40 to the machine and $30.60 to the laptop, so $408.40 and $1,329.60, both under $2,500. Invoice B: a $2,600 heat press, over the limit, so the safe harbor does not cover it: it goes on Form 4562 (depreciation, section 179 or the 100% special depreciation allowance if it qualifies). Invoice C: 40 blank tumblers at $4.50 to sell, inventory, so cost of goods sold. Invoice D: 3 display shelves at $900 each; the invoice totals $2,700 but each shelf is a $900 item, so all three qualify. <b>Deducted under the safe harbor: $4,438.00.</b></p>
+
+<h2 id="rule">The rule in five lines</h2>
+<ul>
+<li><b>Limit:</b> $2,500 per invoice or per item as substantiated by the invoice without an applicable financial statement (IRS Notice 2015-82, tax years from 2016); $5,000 with one (Reg. 1.263(a)-1(f)(1)(i)(D)).</li>
+<li><b>Same-invoice extras count:</b> delivery, installation and similar charges on the same invoice are part of the cost; on a separate invoice they are not ((f)(3)(i)).</li>
+<li><b>Not for:</b> inventory, land, and certain rotable, temporary and standby spare parts ((f)(2)).</li>
+<li><b>All or nothing, every year:</b> the election covers all qualifying amounts paid in the year and cannot be revoked ((f)(5)); you make it again each year you want it.</li>
+<li><b>Accounting procedure:</b> at the beginning of the year you must already treat purchases under the limit as expenses in your books; without an applicable financial statement the procedure does not have to be written.</li>
+</ul>
+
+<h2 id="statement">Election statement</h2>
+<p>The statement goes with your timely filed original return, including extensions, for the year the amounts were paid. The fields below stay in your browser; leave them empty to get labels you can fill in by hand.</p>
+<div class="box">
+  <label for="sname">Name as shown on the return</label><input id="sname" type="text" autocomplete="off" style="width:100%;padding:6px;font:inherit">
+  <label for="saddr">Address</label><input id="saddr" type="text" autocomplete="off" style="width:100%;padding:6px;font:inherit">
+  <label for="stin">SSN or EIN</label><input id="stin" type="text" autocomplete="off" style="width:100%;max-width:220px;padding:6px;font:inherit">
+  <label for="syear">Tax year</label><input id="syear" type="number" min="2016" max="2100" step="1" value="2026">
+  <label for="stmt">Statement text</label><textarea id="stmt" readonly></textarea>
+  <button type="button" id="copy">Copy the text</button>
+</div>
+<p style="font-size:.9rem">If you file electronically, your tax software usually has its own place for this election or for attached statements: check there rather than pasting a document.</p>
+
+<p class="box"><b>Need the invoices in one place?</b> The <a href="https://lumenledger.gumroad.com/l/online-seller-profit-tracker">Etsy, eBay &amp; Mercari Profit Tracker 2027</a> ($7, Excel / Google Sheets) has an Other expenses tab with a category and a note on every line, plus a Schedule C Part III tab for cost of goods sold, so you can tell equipment, supplies and inventory apart before tax time. For the 1099s and other forms that arrive in January and February, the <a href="https://lumenledger.gumroad.com/l/tax-document-organizer-2026">Tax Document Organizer</a> ($5) lists each one with its due date.</p>
+
+<h2 id="faq">FAQ</h2>
+<h3>What is the de minimis safe harbor limit for 2026?</h3>
+<p>$2,500 per invoice, or per item as shown on the invoice, if you do not have an applicable financial statement, which is the case for most sole proprietors and Schedule C filers. With an applicable financial statement, such as an audited statement, the limit is $5,000. The $2,500 comes from IRS Notice 2015-82 and applies to tax years beginning on or after 1 January 2016; articles that still quote $500 are out of date.</p>
+<h3>Is the $2,500 per item or per invoice?</h3>
+<p>Either: the regulation says per invoice, or per item as substantiated by the invoice. If one invoice lists three shelves at $900 each, each shelf is a $900 item and qualifies, even though the invoice total is $2,700. A single $2,600 machine does not qualify, and you cannot deduct the first $2,500 of it under the safe harbor.</p>
+<h3>Do shipping and installation count toward the $2,500?</h3>
+<p>Only if they are on the same invoice as the item. Treasury Regulation 1.263(a)-1(f)(3)(i) says delivery fees, installation services and similar costs on the same invoice must be included in the cost, split among the items with a reasonable method; this checker splits them in proportion to price. Charges billed on a separate invoice do not have to be added.</p>
+<h3>How do I make the election?</h3>
+<p>Attach a statement titled "Section 1.263(a)-1(f) de minimis safe harbor election" to your timely filed original return for the year, including extensions. It must include your name, address and taxpayer identification number, and say that you are making the de minimis safe harbor election under Section 1.263(a)-1(f). The election is made every year you want it; it is not a change in accounting method, so there is no Form 3115.</p>
+<h3>Can I choose which items to deduct?</h3>
+<p>No. Once you elect for a year, the safe harbor applies to all amounts paid that year for property that qualifies, and the regulation says the election may not be revoked. You also need accounting procedures in place at the beginning of the year that treat purchases under the limit as expenses; without an applicable financial statement they do not have to be written.</p>
+<h3>Where does the amount go on Schedule C?</h3>
+<p>On line 48, Part V Other Expenses, with the total carried to line 27b. The 2026 Schedule C instructions say: &quot;Only deduct these amounts as other expenses. Don’t include these amounts on any other line.&quot; So not on line 13 (depreciation), not on line 22 (supplies). Write a short description such as &quot;De minimis safe harbor items&quot;.</p>
+<h3>What about an item over $2,500?</h3>
+<p>The safe harbor does not cover any part of it, but that does not mean waiting years. On Form 4562 you can usually expense it under section 179 (for 2026 up to $2,560,000, reduced once property placed in service exceeds $4,090,000) or take the 100% special depreciation allowance that P.L. 119-21 reinstated for qualified property acquired and placed in service after 19 January 2025. Both have conditions (business use, new or used property rules, income limit for section 179), and the result goes on Schedule C line 13, not line 48. The 2026 Form 4562 instructions were not yet online on 25 December 2026: check them before filing.</p>
+<h3>Can I use it for things I buy to resell?</h3>
+<p>No. Property that is or will be inventory is excluded, as are land and certain spare parts. Goods you sell go through cost of goods sold instead.</p>
+<h3>Can I split a big purchase into several invoices?</h3>
+<p>No. The anti-abuse rule in paragraph (f)(6) applies when invoices are created to break up property normally bought as a single unit. The regulation's example is a truck invoiced as cab, engine, trailer and tires: the safe harbor does not apply.</p>
+<h3>Is anything saved or sent?</h3>
+<p>No. The checker and the statement builder run in your browser; your name, address and TIN are never stored or sent. Reloading the page clears them.</p>
+
+<h2>Sources</h2>
+<ul style="font-size:.9rem">
+<li><a href="https://www.law.cornell.edu/cfr/text/26/1.263(a)-1">26 CFR § 1.263(a)-1, paragraph (f), de minimis safe harbor election</a>, including (f)(2) exclusions, (f)(3)(i) additional costs, (f)(5) time and manner, (f)(6) anti-abuse and example 11 (Cornell LII, read 19 December 2026).</li>
+<li>IRS, <a href="https://www.irs.gov/businesses/small-businesses-self-employed/tangible-property-final-regulations">Tangible property final regulations</a>: $2,500 limit from Notice 2015-82, statement content, accounting procedure (page last reviewed 4 August 2026, read 25 December 2026).</li>
+<li>IRS, <a href="https://www.irs.gov/instructions/i1040sc">Instructions for Schedule C (2026)</a>: Part V, de minimis amounts only as other expenses; section 179 limits for 2026 (page updated 3 December 2026, read 25 December 2026).</li>
+<li>IRS, <a href="https://www.irs.gov/instructions/i4562">Instructions for Form 4562 (2025)</a>, What’s New: 100% special depreciation allowance under P.L. 119-21 for qualified property acquired and placed in service after 19 January 2025 (read 25 December 2026).</li>
+</ul>
+<p style="font-size:.9rem">Selling what you buy? The <a href="../schedule-c-cost-of-goods-sold-calculator/">cost of goods sold calculator</a>. Spent money before opening? The <a href="../startup-costs-deduction-calculator/">startup costs deduction calculator</a>. Not sure it is a business yet? The <a href="../hobby-vs-business-tax-calculator/">hobby vs business tax calculator</a>.</p>
+</main>
+<footer class="wrap">© 2026 Lumen &amp; Ledger · Text CC BY 4.0, code MIT · <a href="../">Tools</a> · <a href="../about/">About</a> · <a href="../privacy/">Privacy</a> · Contact: lumenledger.tools@proton.me</footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the de minimis safe harbor limit for 2026?", "acceptedAnswer": {"@type": "Answer", "text": "$2,500 per invoice, or per item as shown on the invoice, if you do not have an applicable financial statement, which is the case for most sole proprietors and Schedule C filers. With an applicable financial statement, such as an audited statement, the limit is $5,000. The $2,500 comes from IRS Notice 2015-82 and applies to tax years beginning on or after 1 January 2016; articles that still quote $500 are out of date."}}, {"@type": "Question", "name": "Is the $2,500 per item or per invoice?", "acceptedAnswer": {"@type": "Answer", "text": "Either: the regulation says per invoice, or per item as substantiated by the invoice. If one invoice lists three shelves at $900 each, each shelf is a $900 item and qualifies, even though the invoice total is $2,700. A single $2,600 machine does not qualify, and you cannot deduct the first $2,500 of it under the safe harbor."}}, {"@type": "Question", "name": "Do shipping and installation count toward the $2,500?", "acceptedAnswer": {"@type": "Answer", "text": "Only if they are on the same invoice as the item. Treasury Regulation 1.263(a)-1(f)(3)(i) says delivery fees, installation services and similar costs on the same invoice must be included in the cost, split among the items with a reasonable method; this checker splits them in proportion to price. Charges billed on a separate invoice do not have to be added."}}, {"@type": "Question", "name": "How do I make the election?", "acceptedAnswer": {"@type": "Answer", "text": "Attach a statement titled \"Section 1.263(a)-1(f) de minimis safe harbor election\" to your timely filed original return for the year, including extensions. It must include your name, address and taxpayer identification number, and say that you are making the de minimis safe harbor election under Section 1.263(a)-1(f). The election is made every year you want it; it is not a change in accounting method, so there is no Form 3115."}}, {"@type": "Question", "name": "Can I choose which items to deduct?", "acceptedAnswer": {"@type": "Answer", "text": "No. Once you elect for a year, the safe harbor applies to all amounts paid that year for property that qualifies, and the regulation says the election may not be revoked. You also need accounting procedures in place at the beginning of the year that treat purchases under the limit as expenses; without an applicable financial statement they do not have to be written."}}, {"@type": "Question", "name": "Where does the amount go on Schedule C?", "acceptedAnswer": {"@type": "Answer", "text": "On line 48, Part V Other Expenses, with the total carried to line 27b. The 2026 Schedule C instructions say: \"Only deduct these amounts as other expenses. Don’t include these amounts on any other line.\" So not on line 13 (depreciation), not on line 22 (supplies). Write a short description such as \"De minimis safe harbor items\"."}}, {"@type": "Question", "name": "What about an item over $2,500?", "acceptedAnswer": {"@type": "Answer", "text": "The safe harbor does not cover any part of it, but that does not mean waiting years. On Form 4562 you can usually expense it under section 179 (for 2026 up to $2,560,000, reduced once property placed in service exceeds $4,090,000) or take the 100% special depreciation allowance that P.L. 119-21 reinstated for qualified property acquired and placed in service after 19 January 2025. Both have conditions (business use, new or used property rules, income limit for section 179), and the result goes on Schedule C line 13, not line 48. The 2026 Form 4562 instructions were not yet online on 25 December 2026: check them before filing."}}, {"@type": "Question", "name": "Can I use it for things I buy to resell?", "acceptedAnswer": {"@type": "Answer", "text": "No. Property that is or will be inventory is excluded, as are land and certain spare parts. Goods you sell go through cost of goods sold instead."}}, {"@type": "Question", "name": "Can I split a big purchase into several invoices?", "acceptedAnswer": {"@type": "Answer", "text": "No. The anti-abuse rule in paragraph (f)(6) applies when invoices are created to break up property normally bought as a single unit. The regulation's example is a truck invoiced as cab, engine, trailer and tires: the safe harbor does not apply."}}, {"@type": "Question", "name": "Is anything saved or sent?", "acceptedAnswer": {"@type": "Answer", "text": "No. The checker and the statement builder run in your browser; your name, address and TIN are never stored or sent. Reloading the page clears them."}}]}</script>
+<script src="../scripts/de_minimis.js"></script>
+<script src="../scripts/de_minimis_ui.js"></script>
+</body>
+</html>

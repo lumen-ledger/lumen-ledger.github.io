@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index,follow">
+<title>Startup costs deduction calculator: the $5,000 rule and 180 months</title>
+<meta name="description" content="How much of your pre-launch spending you can deduct in the first year: $5,000 right away (less above $50,000) plus 180-month amortization from the month you opened. Year-by-year schedule. Free, runs in your browser.">
+<link rel="canonical" href="https://lumen-ledger.github.io/startup-costs-deduction-calculator/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Lumen &amp; Ledger">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Startup costs deduction calculator: the $5,000 rule and 180 months">
+<meta property="og:description" content="How much of your pre-launch spending you can deduct in the first year: $5,000 right away (less above $50,000) plus 180-month amortization from the month you opened. Year-by-year schedule. Free, runs in your browser.">
+<meta property="og:url" content="https://lumen-ledger.github.io/startup-costs-deduction-calculator/">
+<meta name="twitter:card" content="summary">
+<style>
+:root{--navy:#0F2A3D;--sun:#F2B33D;--paper:#F7F5EF;--line:#d9d4c7;--warn:#C2452D}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--paper);color:var(--navy)}
+header{background:var(--navy);color:#fff;padding:32px 20px}
+.wrap{max-width:760px;margin:0 auto}
+header h1{margin:0;font-size:1.7rem}
+header p{margin:8px 0 0;color:#d6dde2}
+nav{font-size:.9rem;margin-bottom:10px}nav a{color:var(--sun)}
+main{padding:24px 20px}
+h2{font-size:1.15rem;margin:28px 0 6px}
+h3{font-size:1rem;margin:16px 0 2px}
+ul,ol{padding-left:20px}
+table{border-collapse:collapse;width:100%;font-size:.93rem;margin:10px 0}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:middle}
+th{background:#ece8dc}
+td input{width:100%;font:inherit;font-size:.9rem;padding:4px}
+.note{border-left:4px solid var(--warn);background:#fff;padding:10px 14px;font-size:.93rem}
+.box{border:1px solid var(--line);background:#fff;padding:14px 16px}
+.box label{display:block;font-size:.9rem;margin-top:8px}
+.box textarea{width:100%;font:inherit;padding:6px;min-height:140px}
+.box input[type=number]{width:100%;max-width:160px;padding:6px;font:inherit}
+button{font:inherit;padding:8px 14px;margin:10px 8px 0 0;border:1px solid var(--navy);background:var(--navy);color:#fff;cursor:pointer;border-radius:3px}
+button.light{background:#fff;color:var(--navy)}
+button.s{padding:2px 9px;margin:0 2px}
+.err{color:var(--warn)}
+.lock{color:var(--warn);font-weight:700}
+footer{padding:20px;font-size:.82rem;color:#5b6770}
+.out{font-size:1.05rem}.big{font-size:1.5rem;font-weight:700}
+select{font:inherit;padding:6px}
+.res td.n{text-align:right}
+details{margin-top:10px}summary{cursor:pointer;font-weight:600}
+@media(max-width:600px){body{overflow-wrap:break-word}table{display:block;overflow-x:auto;max-width:100%}input,select,textarea{font-size:16px!important}}</style>
+</head>
+<body>
+<header><div class="wrap">
+  <nav><a href="../">Lumen &amp; Ledger</a> · <a href="#calc">Calculator</a> · <a href="#rule">The rule</a> · <a href="#what">What counts</a> · <a href="#faq">FAQ</a></nav>
+  <h1>Startup costs deduction calculator</h1>
+  <p>Opened a shop or a side business and spent money before the first sale? See how much of it you can deduct on your first return: up to $5,000 right away, the rest spread over 180 months from the month you opened. Runs in your browser: no email, nothing saved.</p>
+</div></header>
+<main class="wrap">
+
+<p class="note">General information, not tax advice. Based on 26 U.S.C. 195 and Treasury Regulation 1.195-1, read on 19 December 2026; assumes a calendar tax year, as for most Schedule C filers. Your figures and your return are your responsibility; ask a tax professional when in doubt.</p>
+
+<h2 id="calc">Your startup spending</h2>
+<div class="box">
+  <label for="spent">Everything you spent before the business opened ($)</label>
+  <input id="spent" type="number" min="0" step="0.01" value="12000">
+  <label for="property">Of which: equipment and other property you will keep using, such as a computer, printer or camera ($)</label>
+  <input id="property" type="number" min="0" step="0.01" value="0">
+  <label for="month">Month the business began (open and able to sell)</label>
+  <select id="month"><option value="1">January</option><option value="2">February</option><option value="3">March</option><option value="4" selected>April</option><option value="5">May</option><option value="6">June</option><option value="7">July</option><option value="8">August</option><option value="9">September</option><option value="10">October</option><option value="11">November</option><option value="12">December</option></select>
+  <label for="year">Year the business began</label>
+  <input id="year" type="number" min="2005" max="2100" step="1" value="2026">
+  <button type="button" class="light" id="regex">Load the Treasury regulation example ($41,000, July)</button>
+  <div id="res" class="out" aria-live="polite"></div>
+</div>
+<p style="font-size:.9rem">How it is calculated: startup costs = what you spent − equipment and property. Immediate deduction = the smaller of your startup costs and $5,000 − (startup costs above $50,000), never below zero. Remainder ÷ 180 = monthly amortization; the first year gets the months from the opening month through December, then 12 months a year until all 180 months are used.</p>
+
+<h2>Worked example</h2>
+<p>A seller spends $12,000 before opening an online shop in April 2026, none of it on equipment. They deduct $5,000 right away. The other $7,000 is amortized at $7,000 ÷ 180 = $38.89 a month; April to December is 9 months, so $350.00. <b>Deduction for 2026: $5,350.00</b>. From 2027 the deduction is about $466.67 a year (12 months), and the last 3 months fall in 2041.</p>
+<p>The button above loads Example 2 of Regulation 1.195-1(c): $41,000 of startup expenditures, business begins July 1, 2011: $5,000 plus $36,000 ÷ 180 × 6 = $1,200 in 2011, and the remaining $34,800 over the next 174 months.</p>
+
+<h2 id="rule">The rule in four lines</h2>
+<ul>
+<li><b>Up to $5,000 in the first year:</b> the deduction is the lesser of your startup costs and $5,000 (26 U.S.C. 195(b)(1)(A)).</li>
+<li><b>Phase-out from $50,000:</b> the $5,000 is reduced, not below zero, by the amount your startup costs exceed $50,000. At $54,500 you deduct $500 right away (Regulation example 5); at $55,000 or more, nothing.</li>
+<li><b>The rest over 180 months:</b> "ratably over the 180-month period beginning with the month in which the active trade or business begins" (Reg. 1.195-1(a)).</li>
+<li><b>Automatic:</b> the election is deemed made for the year the business begins; you may choose instead to capitalize, and the choice is irrevocable (Reg. 1.195-1(b)).</li>
+</ul>
+
+<h2 id="what">What counts, and what does not</h2>
+<p>Section 195(c) defines startup expenditures as amounts paid to investigate or create an active trade or business, or for activities before it begins, that would be deductible if paid by a business already running. They are deductible only once the business actually begins.</p>
+<ul>
+<li><b>Not startup costs:</b> equipment and other property you keep using (depreciation or section 179, on Form 4562); inventory you will sell, which becomes cost of goods sold (see the <a href="../schedule-c-cost-of-goods-sold-calculator/">COGS calculator</a>); interest, taxes and research costs, which the statute excludes.</li>
+<li><b>Organizational costs</b> of a corporation or partnership have their own rules and are not covered here.</li>
+</ul>
+
+<p class="box"><b>Keeping pre-launch and running costs apart?</b> The <a href="https://lumenledger.gumroad.com/l/online-seller-profit-tracker">Etsy &amp; eBay Profit Tracker 2027</a> ($7, Excel / Google Sheets) logs your orders with all platform fees and has an Other expenses tab with a category and a note on every line: write "pre-launch" in the note and your startup total is easy to pull out when you sit down with Schedule C. For the paperwork, the <a href="https://lumenledger.gumroad.com/l/tax-document-organizer-2026">Tax Document Organizer</a>.</p>
+
+<h2 id="faq">FAQ</h2>
+<h3>How much in startup costs can I deduct the first year?</h3>
+<p>Up to $5,000, plus amortization for the months your business was open that year. The $5,000 is reduced by every dollar of startup costs above $50,000, so it is zero at $55,000. Whatever is not deducted right away is spread evenly over 180 months starting with the month the business began (26 U.S.C. 195(b)).</p>
+<h3>Do I have to make an election to deduct startup costs?</h3>
+<p>Not with a statement. Treasury Regulation 1.195-1(b) says you are deemed to have made the election for the year the active business begins. You can instead choose to capitalize the costs on a timely filed return for that year; either choice is irrevocable and covers all the startup costs of that business.</p>
+<h3>What counts as a startup cost?</h3>
+<p>Under 26 U.S.C. 195(c), costs of investigating or creating an active business, or of activities before it opens, that you could deduct if the business were already running. Equipment and other property you keep using are not startup costs: they are depreciated or expensed under section 179. The statute also excludes interest, taxes and research costs.</p>
+<h3>When does my business begin for the 180 months?</h3>
+<p>The amortization period starts with the month the active trade or business begins (Regulation 1.195-1(a)). For a shop this is usually when it is open and able to sell, not when you first spent money on it. If you are unsure which month applies, ask a tax professional: changing the start year later is treated as a change in accounting method.</p>
+<h3>Where do I report it on Schedule C?</h3>
+<p>The Instructions for Schedule C (2026) cover business startup costs in Part V, Other Expenses, and point to the new Form 4562-B for amortization that begins in 2026. On 25 December 2026 Form 4562-B was still a draft (form posted June 2026, draft instructions dated 18 November 2026), and the draft instructions say Part VI, Amortization, is removed from Form 4562 for tax years beginning in 2026: so use Form 4562 only for depreciation and section 179, and check irs.gov for the final Form 4562-B before filing.</p>
+<h3>What if I close the business before the 180 months are over?</h3>
+<p>Section 195(b)(2) lets you deduct the startup costs not yet amortized when the business is completely disposed of, to the extent allowed as a loss under section 165.</p>
+<h3>Is anything saved or sent?</h3>
+<p>No. Everything runs in your browser and nothing is stored or emailed: reloading the page resets it.</p>
+
+<p>Equipment bought once the business is running is not a startup cost: the <a href="../de-minimis-safe-harbor-checker/">de minimis safe harbor checker</a> shows which items of $2,500 or less you can deduct in full in the year.</p>
+
+<h2>Sources</h2>
+<ul style="font-size:.9rem">
+<li><a href="https://www.law.cornell.edu/uscode/text/26/195">26 U.S. Code § 195, Start-up expenditures</a> (Cornell LII, read 19 December 2026; amounts unchanged by P.L. 119-21).</li>
+<li><a href="https://www.law.cornell.edu/cfr/text/26/1.195-1">26 CFR § 1.195-1, Election to amortize start-up expenditures</a>, paragraphs (a), (b) and the examples in (c) (Cornell LII, read 19 December 2026).</li>
+<li>IRS, <a href="https://www.irs.gov/instructions/i1040sc">Instructions for Schedule C (Form 1040) (2026)</a>, Part V, Business startup costs, and line 48 Amortization (reread 25 December 2026).</li>
+<li>IRS, <a href="https://www.irs.gov/instructions/i4562">Instructions for Form 4562 (2025)</a>, Part VI Amortization: the 180-month period starts with the month you begin business operations (read 19 December 2026).</li>
+<li>IRS, <a href="https://www.irs.gov/pub/irs-dft/f4562b--dft.pdf">Form 4562-B, Amortization (draft, Dec 2026 revision)</a>: draft, not for filing; Part VI removed from Form 4562 for 2026 per the draft instructions (checked 25 December 2026).</li>
+</ul>
+<p style="font-size:.9rem">Not sure your shop counts as a business yet? Try the <a href="../hobby-vs-business-tax-calculator/">hobby vs business tax calculator</a>. Got a 1099-K? The <a href="../1099-k-reconciliation-calculator/">1099-K reconciliation calculator</a>. Driving for the business? The <a href="../mileage-deduction-calculator-2026/">mileage deduction calculator</a>.</p>
+</main>
+<footer class="wrap">© 2026 Lumen &amp; Ledger · Text CC BY 4.0, code MIT · <a href="../">Tools</a> · <a href="../about/">About</a> · <a href="../privacy/">Privacy</a> · Contact: lumenledger.tools@proton.me</footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much in startup costs can I deduct the first year?", "acceptedAnswer": {"@type": "Answer", "text": "Up to $5,000, plus amortization for the months your business was open that year. The $5,000 is reduced by every dollar of startup costs above $50,000, so it is zero at $55,000. Whatever is not deducted right away is spread evenly over 180 months starting with the month the business began (26 U.S.C. 195(b))."}}, {"@type": "Question", "name": "Do I have to make an election to deduct startup costs?", "acceptedAnswer": {"@type": "Answer", "text": "Not with a statement. Treasury Regulation 1.195-1(b) says you are deemed to have made the election for the year the active business begins. You can instead choose to capitalize the costs on a timely filed return for that year; either choice is irrevocable and covers all the startup costs of that business."}}, {"@type": "Question", "name": "What counts as a startup cost?", "acceptedAnswer": {"@type": "Answer", "text": "Under 26 U.S.C. 195(c), costs of investigating or creating an active business, or of activities before it opens, that you could deduct if the business were already running. Equipment and other property you keep using are not startup costs: they are depreciated or expensed under section 179. The statute also excludes interest, taxes and research costs."}}, {"@type": "Question", "name": "When does my business begin for the 180 months?", "acceptedAnswer": {"@type": "Answer", "text": "The amortization period starts with the month the active trade or business begins (Regulation 1.195-1(a)). For a shop this is usually when it is open and able to sell, not when you first spent money on it. If you are unsure which month applies, ask a tax professional: changing the start year later is treated as a change in accounting method."}}, {"@type": "Question", "name": "Where do I report it on Schedule C?", "acceptedAnswer": {"@type": "Answer", "text": "The Instructions for Schedule C (2026) cover business startup costs in Part V, Other Expenses, and point to the new Form 4562-B for amortization that begins in 2026. On 25 December 2026 Form 4562-B was still a draft (form posted June 2026, draft instructions dated 18 November 2026), and the draft instructions say Part VI, Amortization, is removed from Form 4562 for tax years beginning in 2026: so use Form 4562 only for depreciation and section 179, and check irs.gov for the final Form 4562-B before filing."}}, {"@type": "Question", "name": "What if I close the business before the 180 months are over?", "acceptedAnswer": {"@type": "Answer", "text": "Section 195(b)(2) lets you deduct the startup costs not yet amortized when the business is completely disposed of, to the extent allowed as a loss under section 165."}}, {"@type": "Question", "name": "Is anything saved or sent?", "acceptedAnswer": {"@type": "Answer", "text": "No. Everything runs in your browser and nothing is stored or emailed: reloading the page resets it."}}]}</script>
+<script src="../scripts/startup_costs.js"></script>
+<script src="../scripts/startup_costs_ui.js"></script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index,follow">
+<title>Hobby vs business tax calculator for Etsy, eBay and craft sellers</title>
+<meta name="description" content="Compare the federal tax on your selling or craft income as a hobby (Schedule 1, no expenses) and as a business (Schedule C plus self-employment tax), and see the expense level where the answer flips. Free, no sign-up.">
+<link rel="canonical" href="https://lumen-ledger.github.io/hobby-vs-business-tax-calculator/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Lumen &amp; Ledger">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Hobby or business? Tax on your Etsy and craft sales both ways">
+<meta property="og:description" content="Compare the federal tax on your selling or craft income as a hobby (Schedule 1, no expenses) and as a business (Schedule C plus self-employment tax), and see the expense level where the answer flips. Free, no sign-up.">
+<meta property="og:url" content="https://lumen-ledger.github.io/hobby-vs-business-tax-calculator/">
+<meta name="twitter:card" content="summary">
+<style>
+:root{--navy:#0F2A3D;--sun:#F2B33D;--paper:#F7F5EF;--line:#d9d4c7;--warn:#C2452D}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--paper);color:var(--navy)}
+header{background:var(--navy);color:#fff;padding:32px 20px}
+.wrap{max-width:760px;margin:0 auto}
+header h1{margin:0;font-size:1.7rem}
+header p{margin:8px 0 0;color:#d6dde2}
+nav{font-size:.9rem;margin-bottom:10px}nav a{color:var(--sun)}
+main{padding:24px 20px}
+h2{font-size:1.15rem;margin:28px 0 6px}
+h3{font-size:1rem;margin:16px 0 2px}
+ul,ol{padding-left:20px}
+table{border-collapse:collapse;width:100%;font-size:.93rem;margin:10px 0}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:middle}
+th{background:#ece8dc}
+td input{width:100%;font:inherit;font-size:.9rem;padding:4px}
+.note{border-left:4px solid var(--warn);background:#fff;padding:10px 14px;font-size:.93rem}
+.box{border:1px solid var(--line);background:#fff;padding:14px 16px}
+.box label{display:block;font-size:.9rem;margin-top:8px}
+.box textarea{width:100%;font:inherit;padding:6px;min-height:140px}
+.box input[type=number]{width:100%;max-width:160px;padding:6px;font:inherit}
+button{font:inherit;padding:8px 14px;margin:10px 8px 0 0;border:1px solid var(--navy);background:var(--navy);color:#fff;cursor:pointer;border-radius:3px}
+button.light{background:#fff;color:var(--navy)}
+button.s{padding:2px 9px;margin:0 2px}
+.err{color:var(--warn)}
+.lock{color:var(--warn);font-weight:700}
+footer{padding:20px;font-size:.82rem;color:#5b6770}
+.out{font-size:1.05rem}.big{font-size:1.5rem;font-weight:700}
+select{font:inherit;padding:6px}
+.res td.n{text-align:right}
+@media(max-width:600px){body{overflow-wrap:break-word}table{display:block;overflow-x:auto;max-width:100%}input,select,textarea{font-size:16px!important}}</style>
+</head>
+<body>
+<header><div class="wrap">
+  <nav><a href="../">Lumen &amp; Ledger</a> · <a href="#calc">Calculator</a> · <a href="#rules">The rules</a> · <a href="#factors">Hobby or business?</a> · <a href="#faq">FAQ</a></nav>
+  <h1>Hobby vs business tax calculator</h1>
+  <p>Selling crafts, vintage or resale items on the side? See your federal tax if the activity is a hobby and if it is a business, side by side, and the expense level where the answer flips. Runs in your browser: no email, nothing saved.</p>
+</div></header>
+<main class="wrap">
+
+<p class="note">General information, not tax advice. Whether your activity is a hobby or a business depends on the facts (profit motive), not on which column is cheaper. Rules from IRS Publications 525 (2025) and 529 (12/2026), the Instructions for Schedule SE (2026), Treasury Regulation 1.183-1(e) and Internal Revenue Code sections 67 and 183, read on 19 December 2026. Ask a tax professional when in doubt.</p>
+
+<h2 id="calc">Your numbers for the year</h2>
+<div class="box">
+  <label for="receipts">Gross receipts from sales ($): what buyers paid you, after refunds</label>
+  <input id="receipts" type="number" min="0" step="0.01" value="6000">
+  <label for="cogs">Cost of goods sold ($): what the items or materials you sold cost you (see the <a href="../schedule-c-cost-of-goods-sold-calculator/">COGS calculator</a>)</label>
+  <input id="cogs" type="number" min="0" step="0.01" value="2000">
+  <label for="expenses">Other expenses ($): platform and payment fees, shipping supplies, postage, software, mileage…</label>
+  <input id="expenses" type="number" min="0" step="0.01" value="1500">
+  <label for="fedRate">Your federal marginal income tax rate (%): your bracket, e.g. 10, 12, 22, 24</label>
+  <input id="fedRate" type="number" min="0" max="37" step="1" value="12">
+  <label for="stateRate">State income tax rate (%, optional, 0 if none)</label>
+  <input id="stateRate" type="number" min="0" max="15" step="0.1" value="0">
+  <label style="margin-top:12px"><input id="useCogs" type="checkbox" checked> Subtract cost of goods sold from hobby income (Reg. 1.183-1(e), if you do it consistently)</label>
+  <div id="res" class="out" aria-live="polite"></div>
+</div>
+<p style="font-size:.9rem">How it is calculated. Hobby: (receipts − cost of goods sold) × your rate; other expenses count for $0 and there is no self-employment tax. Business: profit = receipts − cost of goods sold − other expenses; SE tax = profit × 92.35% × 15.3% when profit × 92.35% is $400 or more; income tax = (profit − half the SE tax) × your rate. A loss lowers tax on other income at your rate. The break-even is the level of other expenses where both totals are equal.</p>
+
+<h2>Worked example</h2>
+<p>A crafter sells $6,000 of items in the year. Materials for what they sold cost $2,000, and fees, postage and supplies come to $1,500. They are in the 12% bracket. <b>As a hobby</b>, $6,000 − $2,000 = $4,000 goes on Schedule 1 and the $1,500 of expenses can't be deducted: $480 of income tax. <b>As a business</b>, profit is $2,500; self-employment tax is $2,500 × 92.35% × 15.3% = $353.24; income tax is ($2,500 − $176.62) × 12% = $278.81; total $632.05. Here hobby treatment costs $152.05 less, because self-employment tax outweighs the deductible expenses. With other expenses above about $2,101 (35% of receipts) business treatment would cost less, and with expenses above the gross profit it shows a loss that lowers tax on other income.</p>
+
+<h2 id="rules">The rules behind the two columns</h2>
+<ul>
+<li><b>Hobby income:</b> "You must include on your return income from an activity, even if you don't expect to make a profit from that activity", entered on Schedule 1 (Form 1040), line 8j (Publication 525, 2025).</li>
+<li><b>Cost of goods sold for a hobby:</b> you may determine gross income "by subtracting the cost of goods sold from the gross receipts so long as he consistently does so and follows generally accepted methods of accounting" (Reg. 1.183-1(e)).</li>
+<li><b>Hobby expenses:</b> listed by Publication 529 (12/2026) among miscellaneous itemized deductions subject to the 2%-of-AGI limit, which "you generally can't deduct". The suspension in IRC section 67 was made permanent by P.L. 119-21.</li>
+<li><b>Business:</b> profit or loss on Schedule C; self-employment tax on 92.35% of net profit when it is $400 or more (Instructions for Schedule SE, 2026); half of SE tax is deducted as an adjustment to income; a loss can offset other income.</li>
+<li><b>Profit presumption:</b> profit in 3 or more of 5 consecutive years (IRC section 183(d)).</li>
+</ul>
+
+<h2 id="factors">Hobby or business? The IRS factors</h2>
+<p>The IRS asks you to weigh all the facts; no single factor decides. In short, from IRS Tax Tip 2022-57:</p>
+<ol>
+<li>Do you run it in a businesslike way, with complete and accurate books and records?</li>
+<li>Do you put in the time and effort that shows you intend to make it profitable?</li>
+<li>Do you depend on the income for your living?</li>
+<li>Are there personal motives, such as enjoyment or relaxation?</li>
+<li>Do you have enough other income to fund it?</li>
+<li>Are losses beyond your control, or normal for a start-up phase?</li>
+<li>Have you changed how you operate to improve profitability?</li>
+<li>Do you (and your advisers) have the know-how to run it as a successful business?</li>
+<li>Have you made a profit in similar activities before?</li>
+<li>Does it make a profit in some years, and how much?</li>
+<li>Can you expect a future profit from assets used in it going up in value?</li>
+</ol>
+<p class="box"><b>Treating it as a business?</b> Factor 1 is records. The <a href="https://lumenledger.gumroad.com/l/online-seller-profit-tracker">Etsy &amp; eBay Profit Tracker 2027</a> ($7, Excel / Google Sheets) logs every order with its fees and item cost, keeps your inventory at cost and fills a Schedule C Part III tab for the year. Want only the fee math? The <a href="https://lumenledger.gumroad.com/l/etsy-ebay-fee-calculator">free fee calculator spreadsheet</a>.</p>
+
+<h2 id="faq">FAQ</h2>
+<h3>Is my Etsy shop a hobby or a business?</h3>
+<p>It depends on whether you carry it on to make a profit, judged on all the facts. The IRS lists factors such as running it in a businesslike manner with complete books and records, the time and effort you put in, whether you depend on the income, changes you make to improve profitability, your expertise, past profits and how much enjoyment is involved. No single factor decides it. This calculator does not decide it either: it only shows what each treatment costs.</p>
+<h3>Can I choose hobby treatment because it is cheaper?</h3>
+<p>No. Classification follows the facts, not the tax result. If you run your shop to make a profit, it is a business even in a year when hobby treatment would cost less; if you do not, it is a hobby even if you would prefer to deduct losses. Use the comparison to understand the numbers, not to pick a label.</p>
+<h3>Can I deduct hobby expenses?</h3>
+<p>Generally no. IRS Publication 529 (12/2026) lists hobby expenses among the miscellaneous itemized deductions subject to the 2%-of-AGI limit and says you generally can't deduct those. The suspension in Internal Revenue Code section 67 was made permanent by Public Law 119-21. So the calculator counts hobby expenses as $0.</p>
+<h3>Can I subtract cost of goods sold from hobby income?</h3>
+<p>Yes, under Treasury Regulation 1.183-1(e): a taxpayer may determine gross income from the activity by subtracting the cost of goods sold from gross receipts, as long as they do so consistently and follow generally accepted accounting methods. Untick the box in the calculator to see the result without it.</p>
+<h3>Do I pay self-employment tax on hobby income?</h3>
+<p>Self-employment tax applies to net earnings from a trade or business. Hobby income is reported on Schedule 1 (line 8j in Publication 525) and is not business income, so the calculator applies no self-employment tax to it. As a business, SE tax is 15.3% of 92.35% of your profit when that amount is $400 or more.</p>
+<h3>What is the 3-out-of-5-years rule?</h3>
+<p>Internal Revenue Code section 183(d) presumes an activity is engaged in for profit if it makes a profit in 3 or more of 5 consecutive tax years (2 of 7 for horse breeding, training, showing or racing). It is a presumption, not the only test: an activity can be a business without meeting it.</p>
+<h3>Why can the business column show negative tax?</h3>
+<p>When expenses are larger than receipts, a business has a loss on Schedule C that reduces your other taxable income (for example wages). The negative number is the tax saved at your marginal rate, simplified: loss limitation rules can apply to large losses.</p>
+<h3>What does the calculator leave out?</h3>
+<p>The qualified business income deduction (which can lower tax on business profit further), state rules that differ from federal, the Social Security wage base cap, credits, and loss limits. It treats the deduction for half of SE tax as lowering income tax at the same marginal rate you enter. It is an estimate to compare the two treatments, not a return.</p>
+<h3>Will I get a Form 1099-K for hobby sales?</h3>
+<p>Only above the reporting threshold. The IRS says payment apps and online marketplaces must report payments on Form 1099-K when the total you receive for goods or services through the platform is more than $20,000 and more than 200 transactions. Either way the income is reportable: the IRS adds that you must report income whether or not you receive a Form 1099-K, including personal items such as clothing or furniture sold at a gain. Money from friends and family as a gift or repayment of a personal expense should not be on a 1099-K and isn't taxable income. If you did get one, the <a href="../1099-k-reconciliation-calculator/">1099-K reconciliation calculator</a> separates personal items, duplicate forms and refunds from the gross amount in box 1a (it is built for Schedule C, so for a hobby use it to check the receipts figure).</p>
+<h3>Is anything saved or sent?</h3>
+<p>No. Everything runs in your browser and nothing is stored or emailed: reloading the page resets it.</p>
+
+<p>Running it as a business and bought equipment this year? The <a href="../de-minimis-safe-harbor-checker/">de minimis safe harbor checker</a> shows which items of $2,500 or less you can deduct in full this year.</p>
+
+<h2>Sources</h2>
+<ul style="font-size:.9rem">
+<li>IRS, <a href="https://www.irs.gov/publications/p525">Publication 525 (2025), Taxable and Nontaxable Income</a>, "Activity not for profit": hobby income on Schedule 1, line 8j (read again 25 December 2026; the 2026 edition is not out yet).</li>
+<li>IRS, <a href="https://www.irs.gov/publications/p529">Publication 529 (12/2026), Miscellaneous Deductions</a> (read 19 December 2026).</li>
+<li>IRS, <a href="https://www.irs.gov/instructions/i1040sse">Instructions for Schedule SE (2026)</a> (read 19 December 2026).</li>
+<li>IRS, <a href="https://www.irs.gov/newsroom/heres-how-to-tell-the-difference-between-a-hobby-and-a-business-for-tax-purposes">Tax Tip 2022-57, Here's how to tell the difference between a hobby and a business for tax purposes</a> (archived page, read 19 December 2026).</li>
+<li>IRS, <a href="https://www.irs.gov/businesses/understanding-your-form-1099-k">Understanding your Form 1099-K</a> (page updated 21 December 2026, read 25 December 2026).</li>
+<li>26 CFR 1.183-1(e), <a href="https://www.law.cornell.edu/cfr/text/26/1.183-1">via Cornell LII</a>; 26 U.S.C. <a href="https://www.law.cornell.edu/uscode/text/26/183">183</a> and <a href="https://www.law.cornell.edu/uscode/text/26/67">67</a> (read 19 December 2026).</li>
+</ul>
+<p style="font-size:.9rem">Selling on Etsy, eBay, Mercari or Poshmark? Compare fees with the <a href="../etsy-vs-ebay-profit-calculator/">Etsy vs eBay profit calculator</a>. Got a 1099-K? Check it against your records with the <a href="../1099-k-reconciliation-calculator/">1099-K reconciliation calculator</a>. Waiting for your forms? See <a href="../tax-forms-arrival-dates-2027/">when 2026 tax forms arrive</a>. Just started? The <a href="../startup-costs-deduction-calculator/">startup costs deduction calculator</a> applies the $5,000 rule.</p>
+</main>
+<footer class="wrap">© 2026 Lumen &amp; Ledger · Text CC BY 4.0, code MIT · <a href="../">Tools</a> · <a href="../about/">About</a> · <a href="../privacy/">Privacy</a> · Contact: lumenledger.tools@proton.me</footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is my Etsy shop a hobby or a business?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on whether you carry it on to make a profit, judged on all the facts. The IRS lists factors such as running it in a businesslike manner with complete books and records, the time and effort you put in, whether you depend on the income, changes you make to improve profitability, your expertise, past profits and how much enjoyment is involved. No single factor decides it. This calculator does not decide it either: it only shows what each treatment costs."}}, {"@type": "Question", "name": "Can I choose hobby treatment because it is cheaper?", "acceptedAnswer": {"@type": "Answer", "text": "No. Classification follows the facts, not the tax result. If you run your shop to make a profit, it is a business even in a year when hobby treatment would cost less; if you do not, it is a hobby even if you would prefer to deduct losses. Use the comparison to understand the numbers, not to pick a label."}}, {"@type": "Question", "name": "Can I deduct hobby expenses?", "acceptedAnswer": {"@type": "Answer", "text": "Generally no. IRS Publication 529 (12/2026) lists hobby expenses among the miscellaneous itemized deductions subject to the 2%-of-AGI limit and says you generally can't deduct those. The suspension in Internal Revenue Code section 67 was made permanent by Public Law 119-21. So the calculator counts hobby expenses as $0."}}, {"@type": "Question", "name": "Can I subtract cost of goods sold from hobby income?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, under Treasury Regulation 1.183-1(e): a taxpayer may determine gross income from the activity by subtracting the cost of goods sold from gross receipts, as long as they do so consistently and follow generally accepted accounting methods. Untick the box in the calculator to see the result without it."}}, {"@type": "Question", "name": "Do I pay self-employment tax on hobby income?", "acceptedAnswer": {"@type": "Answer", "text": "Self-employment tax applies to net earnings from a trade or business. Hobby income is reported on Schedule 1 (line 8j in Publication 525) and is not business income, so the calculator applies no self-employment tax to it. As a business, SE tax is 15.3% of 92.35% of your profit when that amount is $400 or more."}}, {"@type": "Question", "name": "What is the 3-out-of-5-years rule?", "acceptedAnswer": {"@type": "Answer", "text": "Internal Revenue Code section 183(d) presumes an activity is engaged in for profit if it makes a profit in 3 or more of 5 consecutive tax years (2 of 7 for horse breeding, training, showing or racing). It is a presumption, not the only test: an activity can be a business without meeting it."}}, {"@type": "Question", "name": "Why can the business column show negative tax?", "acceptedAnswer": {"@type": "Answer", "text": "When expenses are larger than receipts, a business has a loss on Schedule C that reduces your other taxable income (for example wages). The negative number is the tax saved at your marginal rate, simplified: loss limitation rules can apply to large losses."}}, {"@type": "Question", "name": "What does the calculator leave out?", "acceptedAnswer": {"@type": "Answer", "text": "The qualified business income deduction (which can lower tax on business profit further), state rules that differ from federal, the Social Security wage base cap, credits, and loss limits. It treats the deduction for half of SE tax as lowering income tax at the same marginal rate you enter. It is an estimate to compare the two treatments, not a return."}}, {"@type": "Question", "name": "Will I get a Form 1099-K for hobby sales?", "acceptedAnswer": {"@type": "Answer", "text": "Only above the reporting threshold. The IRS says payment apps and online marketplaces must report payments on Form 1099-K when the total you receive for goods or services through the platform is more than $20,000 and more than 200 transactions. Either way the income is reportable: the IRS adds that you must report income whether or not you receive a Form 1099-K, including personal items such as clothing or furniture sold at a gain. Money from friends and family as a gift or repayment of a personal expense should not be on a 1099-K and isn't taxable income. If you did get one, the 1099-K reconciliation calculator separates personal items, duplicate forms and refunds from the gross amount in box 1a (it is built for Schedule C, so for a hobby use it to check the receipts figure)."}}, {"@type": "Question", "name": "Is anything saved or sent?", "acceptedAnswer": {"@type": "Answer", "text": "No. Everything runs in your browser and nothing is stored or emailed: reloading the page resets it."}}]}</script>
+<script src="../scripts/hobby_business.js"></script>
+<script src="../scripts/hobby_business_ui.js"></script>
+</body>
+</html>
