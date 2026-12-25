@@ -4,7 +4,7 @@
    - Schedule A (only if you itemize): the qualified expenses above LIMIT, plus nonathletic supplies for health or physical education courses.
    - The same expense can't be deducted on both schedules. */
 (function (g) {
-  var LIMIT = 350; // 2026 amount, IRS Pub 529 (12/2026) example; see page sources
+  var LIMIT = 350; // 2026 amount: Rev. Proc. 2025-32 sec. 3.12 (also 350 for 2027: Rev. Proc. 2026-35 sec. 3.13)
   function num(v) { var n = parseFloat(String(v == null ? '' : v).replace(/[$,\s]/g, '')); return isFinite(n) && n > 0 ? n : 0; }
   function r2(x) { return Math.round(x * 100) / 100; }
   // p: {role:true/false (listed job), level:'k12'|'early'|'other', hours:number, expenses, peNonathletic, reimbursed, savingsUsed}
