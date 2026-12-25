@@ -229,7 +229,7 @@ function calc(){
   const yv=$('yield').value,city=yv.startsWith('city:')?CITY[yv.slice(5)]:null,mount=$('orient').selectedOptions[0].dataset.p;
   // Con una città: resa del montaggio scelto letta direttamente da PVGIS (niente fattore di Roma).
   const yld=city?city.y.s30:yv==='custom'?num('yieldCustom'):parseFloat(yv);
-  const panelW=num('panelW'),invW=num('invW'),cost=num('cost'),life=Math.round(num('life'))||1;
+  const panelW=num('panelW'),invW=num('invW'),cost=num('cost'),life=Math.min(40,Math.round(num('life'))||1);
   $('wLimit').style.display=invW>800?'block':'none';
   const factor=(city?city.y[mount]/city.y.s30:parseFloat($('orient').value))*(1-Math.min(num('shade'),100)/100);
   const rate=num('rate'),esc=num('esc')/100,expVal=num('exportVal');
