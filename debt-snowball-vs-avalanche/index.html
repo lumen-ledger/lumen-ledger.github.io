@@ -46,7 +46,8 @@ footer{padding:20px;font-size:.82rem;color:#5b6770}
 {"@type":"Question","name":"Which method saves more interest?","acceptedAnswer":{"@type":"Answer","text":"With the same monthly budget, the avalanche normally costs less interest, because extra money goes where the rate is highest. How much it saves depends on your debts: in the first example on this page the gap is $42.71 over 27 months; in the second it is $1,596.87 and 3 months."}},
 {"@type":"Question","name":"How much does the roll-over itself save?","acceptedAnswer":{"@type":"Answer","text":"More than the choice of order, in most cases. In the first example the gap between snowball and avalanche is $42.71, while either method saves about $2,520 to $2,570 of interest and 31 months compared with paying only the minimums ($4,741.48, 58 months)."}},
 {"@type":"Question","name":"When do snowball and avalanche give the same result?","acceptedAnswer":{"@type":"Answer","text":"When the smallest balance also has the highest APR, and so on down the list, both methods follow the same order and the results are identical. The gap grows when a small debt has a low rate and a large debt has a high rate."}},
-{"@type":"Question","name":"How is interest calculated here?","acceptedAnswer":{"@type":"Answer","text":"Each month: balance times APR divided by 12, rounded to the cent, then payments. No promotional rates, fees or new purchases. Card issuers often compute interest on a daily balance, so your statements will differ a little; use the results to compare the two orders, not as a payoff quote."}}
+{"@type":"Question","name":"What APR should I enter?","acceptedAnswer":{"@type":"Answer","text":"The APR printed on each statement. As a rough benchmark, the Federal Reserve G.19 release of 7 December 2026 puts the average rate on credit card accounts assessed interest at 22.36% (Q3 2026, commercial banks)."}},
+{"@type":"Question","name":"How is interest calculated here?","acceptedAnswer":{"@type":"Answer","text":"Each month: balance times APR divided by 12, rounded to the cent, then payments. No promotional rates, fees or new purchases. Many card issuers compute interest daily on the average daily balance (CFPB), so your statements will differ a little; use the results to compare the two orders, not as a payoff quote."}}
 ]}
 </script>
 </head>
@@ -83,6 +84,7 @@ footer{padding:20px;font-size:.82rem;color:#5b6770}
 </table>
 <p>In the first example the store card is both the smallest and the most expensive debt, so the two orders differ only between card A and card B: $42.71 apart. In the second, the small debt is cheap and the big one is at 29.99%: the avalanche saves $1,596.87 and 3 months, but its first account closes at month 33 instead of month 8.</p>
 <p>For scale: paying only the minimums, with no extra and no roll-over, the first example takes 58 months and $4,741.48 of interest; the second takes 325 months (over 27 years) and $85,889.70, because the $300 minimum barely covers the card's interest. Every result box above shows this baseline for your own debts.</p>
+<p>The size of the extra matters more than the order. In the first example, raising the extra from $200 to $300 a month ($800 in total) gives 23 months and $1,792.88 of interest with the avalanche ($1,827.24 with the snowball): $383.24 and 4 months saved, nine times the $42.71 gap between the two orders. Try changing the extra field above before you worry about which order to pick.</p>
 
 <h2 id="faq">FAQ</h2>
 <h3>What is the difference between the debt snowball and the debt avalanche?</h3>
@@ -93,11 +95,20 @@ footer{padding:20px;font-size:.82rem;color:#5b6770}
 <p>More than the choice of order, in most cases. In the first example the gap between snowball and avalanche is $42.71, while either method saves about $2,520 to $2,570 of interest and 31 months compared with paying only the minimums ($4,741.48, 58 months). The calculator shows the minimums-only line under both methods so you can see both effects.</p>
 <h3>When do snowball and avalanche give the same result?</h3>
 <p>When the smallest balance also has the highest APR, and so on down the list, both methods follow the same order and the results are identical. The gap grows when a small debt has a low rate and a large debt has a high rate.</p>
+<h3>What APR should I enter?</h3>
+<p>The APR printed on each statement (for cards, the purchase APR, unless the balance is on a cash advance or a promotional rate). If you only want a rough idea: the Federal Reserve's G.19 release of 7 December 2026 puts the average rate on credit card accounts that were charged interest at 22.36% (Q3 2026, commercial banks). A card above that is a strong avalanche target.</p>
 <h3>How is interest calculated here?</h3>
-<p>Each month: balance times APR divided by 12, rounded to the cent, then payments. No promotional rates, fees or new purchases. Card issuers often compute interest on a daily balance, so your statements will differ a little; use the results to compare the two orders, not as a payoff quote.</p>
+<p>Each month: balance times APR divided by 12, rounded to the cent, then payments. No promotional rates, fees or new purchases. Many card issuers compute interest daily on the average daily balance (CFPB), so your statements will differ a little; use the results to compare the two orders, not as a payoff quote.</p>
 
 <p>Planning to put a tax refund toward debt? Check <a href="../tax-forms-arrival-dates-2027/">when your W-2 and 1099s must arrive</a> so you can file as soon as everything is in.</p>
 <p>Paid by the job or by the month in different amounts? The <a href="../irregular-income-budget-calculator/">irregular income calculator</a> turns your last 12 months into a steady monthly amount, so the extra debt payment above stays realistic.</p>
+
+<h2 id="sources">Sources (checked 25 December 2026)</h2>
+<ul>
+<li>Federal Reserve, <a href="https://www.federalreserve.gov/releases/g19/current/default.htm">G.19 Consumer Credit</a>, release of 7 December 2026: credit card plans, accounts assessed interest, 22.36% (2026 Q3); all accounts 21.19%.</li>
+<li>Consumer Financial Protection Bureau, <a href="https://www.consumerfinance.gov/ask-cfpb/how-does-my-credit-card-company-calculate-the-amount-of-interest-i-owe-en-51/">How does my credit card company calculate the amount of interest I owe?</a>: many issuers calculate interest daily on the average daily balance.</li>
+<li>All example figures: this page's engine (<a href="../scripts/debt_payoff.js">debt_payoff.js</a>), re-run on 25 December 2026.</li>
+</ul>
 
 <h2 id="spreadsheet">Prefer a spreadsheet?</h2>
 <p>The free <a href="../download/debt-payoff-planner.xlsx" download>Debt Payoff Planner (.xlsx)</a> uses the same rules for up to 10 debts, with a month-by-month schedule. Also available <a href="https://lumenledger.gumroad.com/l/debt-payoff-planner">on Gumroad, pay what you want</a> (from $0). Related: <a href="../holiday-budget-planner/#card-interest">what holiday spending on a credit card costs in interest</a> · <a href="../download/bill-calendar-2027.xlsx">Bill Calendar &amp; Monthly Budget 2027</a> · <a href="../download/sinking-funds-tracker.xlsx">Sinking Funds Tracker</a> (monthly set-aside for yearly costs, so they do not end up on a card). Planning a wedding? <a href="../wedding-cost-per-guest-calculator/">How many guests your budget covers</a>. Looking for the monthly extra? The <a href="https://lumenledger.gumroad.com/l/subscription-audit-2027">Subscription Audit 2027 ($4)</a> lists every recurring charge with its monthly and yearly cost and the last day to cancel it, so you can see what cancelling frees up for debt.</p>
