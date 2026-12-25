@@ -30,6 +30,7 @@ const S={
  'B Nord, ringhiera Est/Ovest, 800 W, 700 EUR, base 150 W':{zone:'nord',mount:'e90',base:150},
  'C Sud, staffe Sud 30 gradi, 800 W, 600 EUR, base 300 W, shift 1, ombra 5%':{zone:'sud',mount:'s30',base:300,shift:1,cost:600,shade:5},
  'D come A con detrazione 50% in 10 anni':{...A,detr:50},
+ 'D2 come A con detrazione 36% in 10 anni (aliquota 2027 legge in vigore al 25/12/2026)':{...A,detr:36},
  'E Centro, ringhiera Sud, 400 W, 400 EUR':{...A,panelW:400,cost:400},
  'F come A, prezzo 0,22':{...A,rate:0.22},
  'G come A, base 100 W (casa vuota di giorno), shift 0':{...A,base:100,shift:0},
