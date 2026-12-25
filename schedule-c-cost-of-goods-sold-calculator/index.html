@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index,follow">
+<title>Schedule C cost of goods sold calculator (lines 35-42) for resellers</title>
+<meta name="description" content="Fill in Schedule C Part III line by line: beginning inventory, purchases, personal use, freight-in, ending inventory. Cost of goods sold and gross profit for Etsy, eBay and resellers. Free.">
+<link rel="canonical" href="https://lumen-ledger.github.io/schedule-c-cost-of-goods-sold-calculator/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Lumen &amp; Ledger">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Schedule C cost of goods sold calculator (lines 35-42) for resellers">
+<meta property="og:description" content="Fill in Schedule C Part III line by line: beginning inventory, purchases, personal use, freight-in, ending inventory. Cost of goods sold and gross profit for Etsy, eBay and resellers. Free.">
+<meta property="og:url" content="https://lumen-ledger.github.io/schedule-c-cost-of-goods-sold-calculator/">
+<meta name="twitter:card" content="summary">
+<style>
+:root{--navy:#0F2A3D;--sun:#F2B33D;--paper:#F7F5EF;--line:#d9d4c7;--warn:#C2452D}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--paper);color:var(--navy)}
+header{background:var(--navy);color:#fff;padding:32px 20px}
+.wrap{max-width:760px;margin:0 auto}
+header h1{margin:0;font-size:1.7rem}
+header p{margin:8px 0 0;color:#d6dde2}
+nav{font-size:.9rem;margin-bottom:10px}nav a{color:var(--sun)}
+main{padding:24px 20px}
+h2{font-size:1.15rem;margin:28px 0 6px}
+h3{font-size:1rem;margin:16px 0 2px}
+ul,ol{padding-left:20px}
+table{border-collapse:collapse;width:100%;font-size:.93rem;margin:10px 0}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:middle}
+th{background:#ece8dc}
+td input{width:100%;font:inherit;font-size:.9rem;padding:4px}
+.note{border-left:4px solid var(--warn);background:#fff;padding:10px 14px;font-size:.93rem}
+.box{border:1px solid var(--line);background:#fff;padding:14px 16px}
+.box label{display:block;font-size:.9rem;margin-top:8px}
+.box textarea{width:100%;font:inherit;padding:6px;min-height:140px}
+.box input[type=number]{width:100%;max-width:160px;padding:6px;font:inherit}
+button{font:inherit;padding:8px 14px;margin:10px 8px 0 0;border:1px solid var(--navy);background:var(--navy);color:#fff;cursor:pointer;border-radius:3px}
+button.light{background:#fff;color:var(--navy)}
+button.s{padding:2px 9px;margin:0 2px}
+.err{color:var(--warn)}
+.lock{color:var(--warn);font-weight:700}
+footer{padding:20px;font-size:.82rem;color:#5b6770}
+.out{font-size:1.05rem}.big{font-size:1.5rem;font-weight:700}
+select{font:inherit;padding:6px}
+.res td.n{text-align:right}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <nav><a href="../">Lumen &amp; Ledger</a> · <a href="#calc">Calculator</a> · <a href="#lines">Line by line</a> · <a href="#count">Year-end count</a> · <a href="#faq">FAQ</a></nav>
+  <h1>Schedule C cost of goods sold calculator</h1>
+  <p>Work out Part III of Schedule C (lines 35 to 42) the way the IRS lays it out: what you had at the start of the year, what you bought, what you still have on December 31. For Etsy and eBay sellers, resellers and small shops. Runs in your browser: no email, nothing saved.</p>
+</div></header>
+<main class="wrap">
+
+<p class="note">General information, not tax advice. Line descriptions follow IRS Publication 334 (2025), chapter 6, and the Instructions for Schedule C (2026), both read on 19 December 2026. Your figures, your accounting method and your return are your responsibility; ask a tax professional when in doubt.</p>
+
+<h2 id="calc">Your numbers for the tax year</h2>
+<div class="box">
+  <label for="begin">Line 35 · Inventory at beginning of year, at your cost ($): usually last year's closing inventory, 0 in your first year</label>
+  <input id="begin" type="number" min="0" step="0.01" value="1200">
+  <label for="purchases">Merchandise bought for sale during the year ($)</label>
+  <input id="purchases" type="number" min="0" step="0.01" value="6400">
+  <label for="purchaseReturns">Returns and allowances on those purchases ($)</label>
+  <input id="purchaseReturns" type="number" min="0" step="0.01" value="150">
+  <label for="personal">Cost of items you took for personal or family use ($)</label>
+  <input id="personal" type="number" min="0" step="0.01" value="250">
+  <label for="labor">Line 37 · Cost of labor, not counting yourself ($): resellers usually 0</label>
+  <input id="labor" type="number" min="0" step="0.01" value="0">
+  <label for="materials">Line 38 · Materials and supplies used to make goods ($): resellers usually 0</label>
+  <input id="materials" type="number" min="0" step="0.01" value="0">
+  <label for="other">Line 39 · Other costs: freight-in on items bought for resale, containers ($)</label>
+  <input id="other" type="number" min="0" step="0.01" value="180">
+  <label for="end">Line 41 · Inventory at end of year, at your cost ($): what is unsold on the last day of your tax year</label>
+  <input id="end" type="number" min="0" step="0.01" value="1500">
+  <p style="font-size:.9rem;margin:14px 0 0"><b>Optional</b>: for gross profit and a cross-check</p>
+  <label for="gross">Gross receipts, line 1 ($)</label>
+  <input id="gross" type="number" min="0" step="0.01" value="14000">
+  <label for="salesReturns">Returns and allowances to customers, line 2 ($)</label>
+  <input id="salesReturns" type="number" min="0" step="0.01" value="300">
+  <label for="soldCost">What the items you sold cost you, from your order log ($)</label>
+  <input id="soldCost" type="number" min="0" step="0.01" value="5700">
+  <button type="button" class="light" id="pub334">Load the IRS Publication 334 example</button>
+  <div id="res" class="out" aria-live="polite"></div>
+</div>
+<p style="font-size:.9rem">How it is calculated: line 36 = purchases − purchase returns − personal withdrawals. Line 40 = lines 35 + 36 + 37 + 38 + 39. Line 42 = line 40 − line 41. Gross profit = (line 1 − line 2) − line 42. The check compares line 42 with the sum of the item costs in your order log; it is a sanity check, not an IRS line.</p>
+
+<h2>Worked example</h2>
+<p>A reseller starts the year with $1,200 of unsold stock (last year's closing inventory). They buy $6,400 of items for resale, send $150 back to a supplier and keep $250 worth for themselves, so line 36 is $6,000. They pay $180 in freight-in on wholesale lots (line 39). Line 40 is $1,200 + $6,000 + $180 = $7,380. On December 31 the unsold stock cost $1,500 (line 41), so <b>cost of goods sold is $5,880</b>. With $14,000 of sales and $300 of refunds, gross profit is $13,700 − $5,880 = $7,820. The items in the order log cost $5,700: the $180 gap is exactly the freight-in, which is not in the per-order costs.</p>
+<p>The button above loads the illustration from IRS Publication 334, chapter 7: inventory at beginning of year $37,845, purchases $285,900 less $2,650 withdrawn for personal use, inventory at end of year $32,955, giving cost of goods sold of $288,140; with gross receipts of $400,000 and returns and allowances of $14,940, gross profit is $96,920.</p>
+
+<h2 id="lines">Part III line by line</h2>
+<ul>
+<li><b>Line 35, beginning inventory:</b> "Opening inventory will usually be identical to the closing inventory of the year before. You must explain any difference in a schedule attached to your return." (Pub 334)</li>
+<li><b>Line 36, purchases less personal use:</b> "If you are a merchant, use the cost of all merchandise you bought for sale." Deduct purchase returns and allowances, and the cost of anything you took for yourself or your family.</li>
+<li><b>Line 37, labor:</b> do not include amounts paid to yourself. Small merchandisers usually have no labor costs that belong here.</li>
+<li><b>Line 38, materials and supplies:</b> for goods you manufacture or make.</li>
+<li><b>Line 39, other costs:</b> freight-in, express-in and cartage-in on merchandise you buy for sale, containers, and for producers some overhead.</li>
+<li><b>Line 40:</b> lines 35 through 39 added up: the cost of the goods available for sale during the year.</li>
+<li><b>Line 41, ending inventory:</b> the value of closing inventory; it usually becomes next year's beginning inventory.</li>
+<li><b>Line 42:</b> line 40 minus line 41 = cost of goods sold, entered also on line 4.</li>
+</ul>
+<p>Line 33 asks how you value inventory: "at cost, the lower of cost or market, or any other method approved by the IRS" (Schedule C instructions 2026). This calculator assumes you value at cost.</p>
+
+<h2 id="count">The year-end count, in four steps</h2>
+<ol>
+<li><b>On the last day of your tax year</b> (for most sellers Thursday, 31 December 2026), list every item you still have for sale, listed or not, with what you paid for it.</li>
+<li><b>Remove what is gone:</b> items sold, lost, broken or kept for yourself (personal items come out of purchases, as on line 36).</li>
+<li><b>Add the cost column:</b> that total is line 41, and usually next year's line 35. Keep the list with your records.</li>
+<li><b>Compare with your order log:</b> enter the cost of the items you sold in the optional field above. A large gap means a missing purchase, a miscount, or costs (like freight-in) that are not in the log.</li>
+</ol>
+<p class="box"><b>Keeping this for every order?</b> The <a href="https://lumenledger.gumroad.com/l/online-seller-profit-tracker">Etsy &amp; eBay Profit Tracker 2027</a> ($7, Excel / Google Sheets) records the cost of goods on every order with all platform fees, keeps an inventory tab of unsold items at your cost, and has a Schedule C Part III tab that fills lines 35-42 from that inventory and your Dashboard, with the same cross-check as this page. Want only the fee math? The <a href="https://lumenledger.gumroad.com/l/etsy-ebay-fee-calculator">free fee calculator spreadsheet</a>.</p>
+
+<h2 id="faq">FAQ</h2>
+<h3>How do I calculate cost of goods sold for Schedule C?</h3>
+<p>Start with your inventory at the beginning of the year (line 35), add purchases minus items you took for personal use (line 36), labor, materials and other costs such as freight-in (lines 37-39). That total is line 40, the cost of goods available for sale. Subtract your inventory at the end of the year (line 41); what is left is cost of goods sold (line 42), which also goes on line 4.</p>
+<h3>What should beginning inventory be?</h3>
+<p>Usually the closing inventory from last year's return. IRS Publication 334 says opening inventory will usually be identical to the closing inventory of the year before, and any difference must be explained in a schedule attached to your return. If this is your first year, it is normally zero.</p>
+<h3>I am a reseller. Do I fill in labor and materials?</h3>
+<p>Usually not. Publication 334 notes that labor costs are usually part of cost of goods sold only in manufacturing or mining, and small merchandisers usually have none; never include what you paid yourself. Materials and supplies (line 38) are for goods you make. A reseller typically uses lines 35, 36, 39 (for example freight-in on items bought for resale) and 41.</p>
+<h3>Where do shipping costs go?</h3>
+<p>Freight-in, the shipping you pay to receive merchandise you bought for sale, is part of cost of goods sold (Publication 334, line 39 other costs). Postage you pay to ship orders to buyers is a selling expense, not cost of goods sold. The 2026 Schedule C instructions say to "include on this line your expenses for office supplies and postage" for line 18; they do not list a separate line for shipping labels bought through a marketplace, so keep those receipts and ask a tax professional if you are unsure where yours belong.</p>
+<h3>How do customer refunds and returned items fit in?</h3>
+<p>Refunds are not part of cost of goods sold. The 2026 Schedule C instructions put them on line 2: "A sales return is a cash or credit refund you gave to customers who returned defective, damaged, or unwanted products. A sales allowance is a reduction in the selling price of products, instead of a cash or credit refund." If the returned item comes back and is still for sale on the last day of the year, count it in your year-end inventory (line 41) at what it cost you. Example: you refund $40 on an item that cost you $15 and put it back in stock: $40 goes on line 2 and $15 is in line 41 if it is still unsold on December 31.</p>
+<h3>What if I took items from inventory for myself?</h3>
+<p>Remove their cost from purchases. Publication 334: if you withdraw merchandise for your personal or family use, you must exclude this cost from the total amount of merchandise you bought for sale. The calculator subtracts it on line 36.</p>
+<h3>Do I have to keep an inventory at all?</h3>
+<p>Not always. The 2026 Schedule C instructions say a small business taxpayer (average annual gross receipts of $32 million or less for the 3 prior tax years, indexed for inflation, and not a tax shelter) can choose not to keep an inventory, but must still use a method that clearly reflects income: treating inventory as nonincidental materials and supplies, or following the method used in your books and records. Read the instructions or ask a tax professional before switching methods; changing a method of accounting has its own rules.</p>
+<h3>Can cost of goods sold be negative?</h3>
+<p>If line 41 is larger than line 40, the year-end count is higher than everything you had available, which usually means a missing beginning inventory or missing purchases. The calculator flags it so you can check the numbers before filing.</p>
+<h3>Is anything saved or sent?</h3>
+<p>No. Everything runs in your browser and nothing is stored or emailed: reloading the page resets it.</p>
+
+<h2>Sources</h2>
+<ul style="font-size:.9rem">
+<li>IRS, <a href="https://www.irs.gov/publications/p334">Publication 334 (2025), Tax Guide for Small Business</a>, chapter 6 "Figuring Cost of Goods Sold on Schedule C, Lines 35 Through 42" and chapter 7 illustration (page updated 30 April 2026, read 19 December 2026).</li>
+<li>IRS, <a href="https://www.irs.gov/instructions/i1040sc">Instructions for Schedule C (Form 1040) (2026)</a>, line 2 (returns and allowances), line 18 (postage), Part III and small business taxpayer exception (page updated 3 December 2026, read 19 and 25 December 2026).</li>
+</ul>
+<p style="font-size:.9rem">Selling on Etsy, eBay, Mercari or Poshmark? Compare fees with the <a href="../etsy-vs-ebay-profit-calculator/">Etsy vs eBay profit calculator</a>. Waiting for your tax forms? See <a href="../tax-forms-arrival-dates-2027/">when 2026 tax forms arrive</a>. Driving to source stock or to the post office? The <a href="../mileage-deduction-calculator-2026/">mileage deduction calculator</a>.</p>
+</main>
+<footer class="wrap">© 2026 Lumen &amp; Ledger · Text CC BY 4.0, code MIT · <a href="../">Tools</a> · <a href="../about/">About</a> · <a href="../privacy/">Privacy</a> · Contact: lumenledger.tools@proton.me</footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I calculate cost of goods sold for Schedule C?", "acceptedAnswer": {"@type": "Answer", "text": "Start with your inventory at the beginning of the year (line 35), add purchases minus items you took for personal use (line 36), labor, materials and other costs such as freight-in (lines 37-39). That total is line 40, the cost of goods available for sale. Subtract your inventory at the end of the year (line 41); what is left is cost of goods sold (line 42), which also goes on line 4."}}, {"@type": "Question", "name": "What should beginning inventory be?", "acceptedAnswer": {"@type": "Answer", "text": "Usually the closing inventory from last year's return. IRS Publication 334 says opening inventory will usually be identical to the closing inventory of the year before, and any difference must be explained in a schedule attached to your return. If this is your first year, it is normally zero."}}, {"@type": "Question", "name": "I am a reseller. Do I fill in labor and materials?", "acceptedAnswer": {"@type": "Answer", "text": "Usually not. Publication 334 notes that labor costs are usually part of cost of goods sold only in manufacturing or mining, and small merchandisers usually have none; never include what you paid yourself. Materials and supplies (line 38) are for goods you make. A reseller typically uses lines 35, 36, 39 (for example freight-in on items bought for resale) and 41."}}, {"@type": "Question", "name": "Where do shipping costs go?", "acceptedAnswer": {"@type": "Answer", "text": "Freight-in, the shipping you pay to receive merchandise you bought for sale, is part of cost of goods sold (Publication 334, line 39 other costs). Postage you pay to ship orders to buyers is a selling expense, not cost of goods sold. The 2026 Schedule C instructions say to \"include on this line your expenses for office supplies and postage\" for line 18; they do not list a separate line for shipping labels bought through a marketplace, so keep those receipts and ask a tax professional if you are unsure where yours belong."}}, {"@type": "Question", "name": "How do customer refunds and returned items fit in?", "acceptedAnswer": {"@type": "Answer", "text": "Refunds are not part of cost of goods sold. The 2026 Schedule C instructions put them on line 2: \"A sales return is a cash or credit refund you gave to customers who returned defective, damaged, or unwanted products. A sales allowance is a reduction in the selling price of products, instead of a cash or credit refund.\" If the returned item comes back and is still for sale on the last day of the year, count it in your year-end inventory (line 41) at what it cost you. Example: you refund $40 on an item that cost you $15 and put it back in stock: $40 goes on line 2 and $15 is in line 41 if it is still unsold on December 31."}}, {"@type": "Question", "name": "What if I took items from inventory for myself?", "acceptedAnswer": {"@type": "Answer", "text": "Remove their cost from purchases. Publication 334: if you withdraw merchandise for your personal or family use, you must exclude this cost from the total amount of merchandise you bought for sale. The calculator subtracts it on line 36."}}, {"@type": "Question", "name": "Do I have to keep an inventory at all?", "acceptedAnswer": {"@type": "Answer", "text": "Not always. The 2026 Schedule C instructions say a small business taxpayer (average annual gross receipts of $32 million or less for the 3 prior tax years, indexed for inflation, and not a tax shelter) can choose not to keep an inventory, but must still use a method that clearly reflects income: treating inventory as nonincidental materials and supplies, or following the method used in your books and records. Read the instructions or ask a tax professional before switching methods; changing a method of accounting has its own rules."}}, {"@type": "Question", "name": "Can cost of goods sold be negative?", "acceptedAnswer": {"@type": "Answer", "text": "If line 41 is larger than line 40, the year-end count is higher than everything you had available, which usually means a missing beginning inventory or missing purchases. The calculator flags it so you can check the numbers before filing."}}, {"@type": "Question", "name": "Is anything saved or sent?", "acceptedAnswer": {"@type": "Answer", "text": "No. Everything runs in your browser and nothing is stored or emailed: reloading the page resets it."}}]}</script>
+<script src="../scripts/schedc_cogs.js"></script>
+<script src="../scripts/schedc_cogs_ui.js"></script>
+</body>
+</html>

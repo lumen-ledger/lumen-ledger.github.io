@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index,follow">
+<title>1099-NEC threshold checker 2026: the new $2,000 rule</title>
+<meta name="description" content="Paid contractors, a landlord or a lawyer in 2026? List the payments and see who gets a 1099-NEC or 1099-MISC under the new $2,000 threshold, what card and PayPal payments change, and the 2027 deadlines. Free, runs in your browser.">
+<link rel="canonical" href="https://lumen-ledger.github.io/1099-nec-threshold-checker-2026/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Lumen &amp; Ledger">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="1099-NEC threshold checker 2026: the new $2,000 rule">
+<meta property="og:description" content="Paid contractors, a landlord or a lawyer in 2026? List the payments and see who gets a 1099-NEC or 1099-MISC under the new $2,000 threshold, what card and PayPal payments change, and the 2027 deadlines. Free, runs in your browser.">
+<meta property="og:url" content="https://lumen-ledger.github.io/1099-nec-threshold-checker-2026/">
+<meta name="twitter:card" content="summary">
+<style>
+:root{--navy:#0F2A3D;--sun:#F2B33D;--paper:#F7F5EF;--line:#d9d4c7;--warn:#C2452D}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--paper);color:var(--navy)}
+header{background:var(--navy);color:#fff;padding:32px 20px}
+.wrap{max-width:760px;margin:0 auto}
+header h1{margin:0;font-size:1.7rem}
+header p{margin:8px 0 0;color:#d6dde2}
+nav{font-size:.9rem;margin-bottom:10px}nav a{color:var(--sun)}
+main{padding:24px 20px}
+h2{font-size:1.15rem;margin:28px 0 6px}
+h3{font-size:1rem;margin:16px 0 2px}
+ul,ol{padding-left:20px}
+table{border-collapse:collapse;width:100%;font-size:.93rem;margin:10px 0}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:middle}
+th{background:#ece8dc}
+td input{width:100%;font:inherit;font-size:.9rem;padding:4px}
+.note{border-left:4px solid var(--warn);background:#fff;padding:10px 14px;font-size:.93rem}
+.box{border:1px solid var(--line);background:#fff;padding:14px 16px}
+.box label{display:block;font-size:.9rem;margin-top:8px}
+.box textarea{width:100%;font:inherit;padding:6px;min-height:140px}
+.box input[type=number]{width:100%;max-width:160px;padding:6px;font:inherit}
+button{font:inherit;padding:8px 14px;margin:10px 8px 0 0;border:1px solid var(--navy);background:var(--navy);color:#fff;cursor:pointer;border-radius:3px}
+button.light{background:#fff;color:var(--navy)}
+button.s{padding:2px 9px;margin:0 2px}
+.err{color:var(--warn)}
+.lock{color:var(--warn);font-weight:700}
+footer{padding:20px;font-size:.82rem;color:#5b6770}
+.out{font-size:1.05rem}.big{font-size:1.5rem;font-weight:700}
+select{font:inherit;padding:6px}
+.res td.n{text-align:right}
+details{margin-top:10px}summary{cursor:pointer;font-weight:600}
+td select{width:100%;font-size:.85rem;padding:3px}
+.scroll{overflow-x:auto}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <nav><a href="../">Lumen &amp; Ledger</a> · <a href="#calc">Checker</a> · <a href="#rule">The rules</a> · <a href="#dates">Deadlines</a> · <a href="#faq">FAQ</a></nav>
+  <h1>Do I need to send a 1099-NEC for 2026?</h1>
+  <p>For payments made in 2026 the 1099-NEC threshold is $2,000, no longer $600. List who you paid, how and for what: see who gets a 1099-NEC or a 1099-MISC, who does not, and by when. Runs in your browser: no email, nothing saved.</p>
+</div></header>
+<main class="wrap">
+
+<p class="note">General information, not tax advice. Based on the IRS Instructions for Forms 1099-MISC and 1099-NEC (Rev. December 2026) and the Instructions for Form 1099-K (Rev. December 2026), read on 19 December 2026. Covers federal forms only: some states have their own 1099 rules and thresholds. Your return is your responsibility; ask a tax professional when in doubt.</p>
+
+<h2 id="calc">Who you paid in 2026 for your business</h2>
+<p style="font-size:.9rem">One row per payment or per payee: rows with the same payee name are added together. Only business payments count, not personal ones. The example rows can be edited or removed.</p>
+<div class="box">
+  <div class="scroll"><table id="rows"></table></div>
+  <button type="button" id="add">Add a payment</button><button type="button" class="light" id="example">Load the example</button><button type="button" class="light" id="clear">Clear all</button>
+  <div id="res" class="out" aria-live="polite"></div>
+</div>
+
+<h2>Worked example</h2>
+<p>A small online shop paid in 2026: a logo designer $1,950 by bank transfer, a virtual assistant $2,400 by Zelle, a product photographer $2,600 through PayPal goods and services, $180 a month for a storage unit ($2,160) to its individual owner, $3,000 to an accounting firm that is an S corporation and $2,500 to a law firm that is a professional corporation. Result: <b>2 Forms 1099-NEC</b> (virtual assistant $2,400; law firm $2,500, because legal fees are reportable even to a corporation) and <b>1 Form 1099-MISC</b> (storage rent, box 1). Nothing for the designer (under $2,000), the photographer (PayPal reports it on a 1099-K) or the accounting firm (corporation). Under the old $600 rule the designer would have needed one too.</p>
+
+<h2 id="rule">The rules the checker applies</h2>
+<ul>
+<li><b>1099-NEC, box 1:</b> at least $2,000 paid during the year to a non-employee for services in your trade or business, parts and materials included; fees to attorneys included.</li>
+<li><b>1099-MISC:</b> at least $2,000 in rents (box 1), prizes, awards and other income (box 3) or medical and health care payments (box 6); at least $10 in royalties (box 2); $600 or more of gross proceeds paid to an attorney (box 10); sales of $5,000 or more of consumer products to a buyer for resale (box 7).</li>
+<li><b>Not on these forms:</b> payments by credit card, payment card or third-party network (reported on Form 1099-K by the processor); personal payments; most payments to corporations.</li>
+<li><b>Backup withholding:</b> if you withheld federal income tax under the backup withholding rules, a form is due regardless of the amount. This checker does not handle that case.</li>
+<li><b>Before you file:</b> collect a Form W-9 from each payee who gets a form, for the name and taxpayer identification number.</li>
+</ul>
+
+<h2 id="dates">Deadlines for 2026 payments</h2>
+<table class="res"><tr><th>Form</th><th>Rule</th><th>2027 date</th></tr>
+<tr><td>1099-NEC (paper or e-file)</td><td>January 31</td><td>Monday, February 1, 2027 (January 31 is a Sunday)</td></tr>
+<tr><td>1099-MISC on paper</td><td>February 28</td><td>Monday, March 1, 2027 (February 28 is a Sunday)</td></tr>
+<tr><td>1099-MISC e-filed</td><td>March 31</td><td>Wednesday, March 31, 2027</td></tr></table>
+<p style="font-size:.9rem">Dates are for filing with the IRS; when a due date falls on a Saturday, Sunday or legal holiday, the next business day counts.</p>
+<h3>Copies for the people you paid</h3>
+<p style="font-size:.9rem">Recipient copies follow their own dates (General Instructions for Certain Information Returns, 2025 edition read 25 December 2026; the 2026 edition was not yet out):</p>
+<ul style="font-size:.9rem">
+<li><strong>1099-NEC and most 1099-MISC:</strong> January 31, so <strong>Monday, February 1, 2027</strong>. For the 1099-NEC the recipient copy and the IRS filing share the same day.</li>
+<li><strong>1099-MISC with an amount in box 8 or box 10</strong> (substitute payments, gross proceeds paid to an attorney): February 15, which in 2027 is Presidents' Day (a federal holiday), so <strong>Tuesday, February 16, 2027</strong>.</li>
+</ul>
+<p style="font-size:.9rem">The 2025 instructions apply the same rule (February 2 and February 17, 2026, after a weekend and a holiday). Late or missing forms carry a per-form penalty that grows with the delay: the IRS lists the amounts by year due on its <a href="https://www.irs.gov/payments/information-return-penalties">Information return penalties</a> page (General Instructions, Part O).</p>
+
+<p class="box"><b>Keeping track of what you pay in 2027?</b> The <a href="https://lumenledger.gumroad.com/l/contractor-1099-tracker">Contractor Payments &amp; 1099 Tracker 2027</a> ($5, Excel / Google Sheets) applies the same rules as this checker to every payment you log during the year: per-payee totals, card / PayPal / app payments and most corporations left out, missing W-9s flagged, and a status per payee ("1099-NEC due", "Close to threshold", "Nothing for you to file"). The $2,000 threshold is an editable cell in case the IRS adjusts it for inflation. For the forms you receive, the <a href="https://lumenledger.gumroad.com/l/tax-document-organizer-2026">Tax Document Organizer</a>.</p>
+
+<h2 id="faq">FAQ</h2>
+<h3>Is the 1099-NEC threshold $600 or $2,000 for 2026?</h3>
+<p>$2,000 for payments made in 2026. The IRS Instructions for Forms 1099-MISC and 1099-NEC (Rev. December 2026) say that for tax years beginning after 2025 the minimum reporting threshold increased to $2,000 and may be adjusted for inflation beginning in 2027. The $600 threshold still applies to payments made in 2025 and earlier.</p>
+<h3>When is the 1099-NEC due in 2027?</h3>
+<p>Form 1099-NEC is due on or before January 31 whether you file on paper or electronically. January 31, 2027 is a Sunday, so the deadline moves to Monday, February 1, 2027. Form 1099-MISC is due February 28 on paper or March 31 electronically: in 2027 that is Monday, March 1 or Wednesday, March 31.</p>
+<h3>When do I give the 1099-NEC copy to the contractor?</h3>
+<p>By the same date as the IRS filing: January 31, which in 2027 moves to Monday, February 1 because January 31 is a Sunday. Most 1099-MISC copies are due to recipients on that date too; a 1099-MISC with an amount in box 8 or box 10 (for example gross proceeds paid to an attorney) is due to the recipient by February 15, which in 2027 is Presidents' Day, so Tuesday, February 16.</p>
+<h3>Do I send a 1099-NEC if I paid by PayPal, Venmo or credit card?</h3>
+<p>No for card payments and third-party network payments. The IRS instructions say these must be reported on Form 1099-K by the payment settlement entity under section 6050W and are not subject to reporting on Form 1099-MISC or 1099-NEC. Leave them out of your 1099-NEC total.</p>
+<h3>What about Zelle or a bank transfer?</h3>
+<p>Checks, cash and direct bank transfers count toward the 1099-NEC threshold. The IRS Form 1099-K instructions do not name Zelle; they define a third party settlement organization as a central organization with payees enrolled in its network and say automated clearing houses do not qualify. This checker counts Zelle payments toward the threshold, the cautious reading; ask a tax professional if a Zelle payment is what puts a payee over $2,000.</p>
+<h3>Do I send a 1099 to an LLC or a corporation?</h3>
+<p>Payments to a corporation, including an LLC taxed as a C or S corporation, are generally exempt. The exceptions in the IRS instructions include fees for legal services, gross proceeds paid to an attorney and medical and health care payments. A single-member LLC or an LLC taxed as a partnership is treated like any other payee: ask for a Form W-9 to know which applies.</p>
+<h3>Do I need to e-file?</h3>
+<p>If you file 10 or more information returns in total for the year, counting all types together (W-2s included), you must file electronically (T.D. 9972). The IRS offers a free portal, IRIS, for Forms 1099.</p>
+<h3>Is anything saved or sent?</h3>
+<p>No. Everything runs in your browser and nothing is stored or emailed: reloading the page brings back the example.</p>
+
+<h2>Sources</h2>
+<ul style="font-size:.9rem">
+<li>IRS, <a href="https://www.irs.gov/instructions/i1099mec">Instructions for Forms 1099-MISC and 1099-NEC (Rev. December 2026)</a>: What's New ($2,000 threshold), Reminders (Form 1099-K), Filing dates, Payments to corporations, thresholds by box (read 19 December 2026).</li>
+<li>IRS, <a href="https://www.irs.gov/instructions/i1099k">Instructions for Form 1099-K (Rev. December 2026)</a>: definition of third party settlement organization (read 19 December 2026).</li>
+<li>IRS, <a href="https://www.irs.gov/instructions/i1099gi">General Instructions for Certain Information Returns</a> (2025 edition): Part M, statements to recipients (January 31; February 15 for 1099-MISC boxes 8 and 10; next business day rule), and electronic filing (read 25 December 2026).</li>
+<li>IRS, <a href="https://www.irs.gov/payments/information-return-penalties">Information return penalties</a>: amounts by year due.</li>
+</ul>
+<p style="font-size:.9rem">Which forms arrive when: <a href="../tax-forms-arrival-dates-2027/">tax forms arrival dates 2027</a>. Inventory: the <a href="../schedule-c-cost-of-goods-sold-calculator/">Schedule C cost of goods sold calculator</a>.</p>
+</main>
+<footer class="wrap">© 2026 Lumen &amp; Ledger · Text CC BY 4.0, code MIT · <a href="../">Tools</a> · <a href="../about/">About</a> · <a href="../privacy/">Privacy</a> · Contact: lumenledger.tools@proton.me</footer>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is the 1099-NEC threshold $600 or $2,000 for 2026?", "acceptedAnswer": {"@type": "Answer", "text": "$2,000 for payments made in 2026. The IRS Instructions for Forms 1099-MISC and 1099-NEC (Rev. December 2026) say that for tax years beginning after 2025 the minimum reporting threshold increased to $2,000 and may be adjusted for inflation beginning in 2027. The $600 threshold still applies to payments made in 2025 and earlier."}}, {"@type": "Question", "name": "When is the 1099-NEC due in 2027?", "acceptedAnswer": {"@type": "Answer", "text": "Form 1099-NEC is due on or before January 31 whether you file on paper or electronically. January 31, 2027 is a Sunday, so the deadline moves to Monday, February 1, 2027. Form 1099-MISC is due February 28 on paper or March 31 electronically: in 2027 that is Monday, March 1 or Wednesday, March 31."}}, {"@type": "Question", "name": "When do I give the 1099-NEC copy to the contractor?", "acceptedAnswer": {"@type": "Answer", "text": "By the same date as the IRS filing: January 31, which in 2027 moves to Monday, February 1 because January 31 is a Sunday. Most 1099-MISC copies are due to recipients on that date too; a 1099-MISC with an amount in box 8 or box 10 (for example gross proceeds paid to an attorney) is due to the recipient by February 15, which in 2027 is Presidents' Day, so Tuesday, February 16."}}, {"@type": "Question", "name": "Do I send a 1099-NEC if I paid by PayPal, Venmo or credit card?", "acceptedAnswer": {"@type": "Answer", "text": "No for card payments and third-party network payments. The IRS instructions say these must be reported on Form 1099-K by the payment settlement entity under section 6050W and are not subject to reporting on Form 1099-MISC or 1099-NEC. Leave them out of your 1099-NEC total."}}, {"@type": "Question", "name": "What about Zelle or a bank transfer?", "acceptedAnswer": {"@type": "Answer", "text": "Checks, cash and direct bank transfers count toward the 1099-NEC threshold. The IRS Form 1099-K instructions do not name Zelle; they define a third party settlement organization as a central organization with payees enrolled in its network and say automated clearing houses do not qualify. This checker counts Zelle payments toward the threshold, the cautious reading; ask a tax professional if a Zelle payment is what puts a payee over $2,000."}}, {"@type": "Question", "name": "Do I send a 1099 to an LLC or a corporation?", "acceptedAnswer": {"@type": "Answer", "text": "Payments to a corporation, including an LLC taxed as a C or S corporation, are generally exempt. The exceptions in the IRS instructions include fees for legal services, gross proceeds paid to an attorney and medical and health care payments. A single-member LLC or an LLC taxed as a partnership is treated like any other payee: ask for a Form W-9 to know which applies."}}, {"@type": "Question", "name": "Do I need to e-file?", "acceptedAnswer": {"@type": "Answer", "text": "If you file 10 or more information returns in total for the year, counting all types together (W-2s included), you must file electronically (T.D. 9972). The IRS offers a free portal, IRIS, for Forms 1099."}}, {"@type": "Question", "name": "Is anything saved or sent?", "acceptedAnswer": {"@type": "Answer", "text": "No. Everything runs in your browser and nothing is stored or emailed: reloading the page brings back the example."}}]}</script>
+<script src="../scripts/nec1099.js"></script>
+<script src="../scripts/nec1099_ui.js"></script>
+</body>
+</html>
