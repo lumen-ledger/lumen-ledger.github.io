@@ -23,6 +23,7 @@
     });
     h += '</table><ul>' + r.msg.map(function (m) { return '<li>' + esc(MSG[m]) + '</li>'; }).join('') +
       '<li>The code shows the occupation. Whether your tips count as qualified tips for the deduction on Schedule 1-A also depends on other conditions: see the FAQ below.</li></ul>';
+    h += '<p class="note" style="margin-top:10px"><b>Next step:</b> the <a href="https://lumenledger.gumroad.com/l/tax-document-organizer-2026">Tax Document Organizer</a> ($5, Excel / Google Sheets + printable checklist) lists every form you expect (a W-2 for each employer), fills in its due date and flags what is late.</p>';
     $('res').innerHTML = h;
   }
   function find() {

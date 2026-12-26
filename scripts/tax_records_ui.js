@@ -36,6 +36,7 @@
     if (s.unknown) h += s.unknown + ' row' + (s.unknown > 1 ? 's' : '') + ' with missing or wrong dates.';
     h += '</p>';
     if (s.shred) h += '<p class="note">Before you shred: keep anything that shows the basis of a house or investment you still own, check your state\'s period, and ask whether a lender or insurer needs the papers.</p>';
+    h += '<p class="note" style="margin-top:10px"><b>Next step:</b> the <a href="https://lumenledger.gumroad.com/l/tax-document-organizer-2026">Tax Document Organizer 2026</a> ($5, Excel / Google Sheets / LibreOffice) lists the W-2s, 1099s and 1098s you expect from each employer, bank and broker, flags the late ones, and gives you one place to note when you filed.</p>';
     el('out').innerHTML = h;
   }
   el('ics').addEventListener('click', function () {

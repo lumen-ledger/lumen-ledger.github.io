@@ -41,6 +41,7 @@
         h+='<p>To provide more than half you would need to take over more than '+usd(r.gap-0.01)+' of the costs now paid by your parent or others (new spending also raises total support, so it would take more than '+usd(2*(r.gap-0.01))+'). Support you pay directly (for example rent, medical bills or Medicare premiums you pay) counts as yours; money your parent receives and saves doesn\'t count as their support.</p>';
       if(r.medicalOnly)h+='<p>Only the gross income test fails. Publication 502 still lets you include the <b>medical expenses you paid</b> for a person who would have been your dependent except that their gross income was too high (itemized deduction, Schedule A, over 7.5% of your AGI).</p>';
     }
+    h+='<p class="note" style="margin-top:10px"><b>Next step:</b> the <a href="https://lumenledger.gumroad.com/l/tax-document-organizer-2026">Tax Document Organizer 2026</a> ($5, Excel / Google Sheets + printable checklist) lists which W-2s, 1099s and receipts to collect and shows which ones are late.</p>';
     el('out').innerHTML=h;
   }
   document.querySelectorAll('input,select').forEach(function(i){i.addEventListener('input',run);i.addEventListener('change',run)});

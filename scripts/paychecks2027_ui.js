@@ -42,6 +42,7 @@
       h += '<tr' + (r.extraMonths.indexOf(m) >= 0 ? ' class="new"' : '') + '><td>' + MON[m] + '</td><td class="n">' + ds.length + '</td><td>' + ds.map(function (d) { return nice(d.paid) + (d.moved ? ' <span class="amt">(moved from ' + d.scheduled.slice(5) + ')</span>' : ''); }).join("<br>") + '</td></tr>';
     }
     h += '</table></div></details>';
+    h += '<p class="note" style="margin-top:10px"><b>Next step:</b> the free <a href="https://lumenledger.gumroad.com/l/bill-calendar-2027">Bill Calendar 2027</a> (pay what you want; Excel / Google Sheets) has a Paychecks tab: type your pay dates and it shows which check covers which bill.' + ($("k401").checked ? ' The <a href="https://lumenledger.gumroad.com/l/paycheck-contribution-planner-2027">2027 Paycheck Contribution Planner</a> ($7) spreads the 2027 401(k), IRA and HSA limits over 26 or 27 checks.' : '') + '</p>';
     out.innerHTML = h;
   }
   function ex(f, a, rule) { $("freq").value = f; $("anchor").value = a; $("rule").value = rule; sync(); run(); }

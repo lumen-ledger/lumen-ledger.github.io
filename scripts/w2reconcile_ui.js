@@ -34,6 +34,7 @@
     if (c.roth > 0) notes.push('Roth deferrals (' + W.usd(c.roth) + ') do not lower any box: they stay in boxes 1, 3 and 5.');
     if (any && !notes.length && BX.some(function (k) { return r.boxes[k] && !r.boxes[k].match; })) notes.push('The gap does not match a single common item. Compare the deduction lines of your last pay stub one by one (pre-tax or after-tax?), and check whether the stub is really the last 2026 pay date: a bonus or correction paid in late December may not be on it.');
     if (notes.length) h += '<ul>' + notes.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul>';
+    h += '<p class="note" style="margin-top:10px"><b>Next step:</b> the <a href="https://lumenledger.gumroad.com/l/tax-document-organizer-2026">Tax Document Organizer</a> ($5, Excel / Google Sheets, with a printable checklist) lists every form you expect, one row per employer or payer, fills in its due date and flags what is late.</p>';
     $('res').innerHTML = h;
   }
   function load(k) {

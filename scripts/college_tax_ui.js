@@ -22,6 +22,7 @@
       if (s.taxable > 0) h += '<p>Report: any part already in box 1 of a W-2 (usually line 2) is in Form 1040 line 1a with your wages; the rest goes on Schedule 1 (Form 1040), line 8r. If the student files a return, the taxable part is the student\'s income, not the parent\'s.</p>';
       else h += '<p>Nothing to report as income from this worksheet.</p>';
     }
+    h += '<p class="note" style="margin-top:10px"><b>Next step:</b> the <a href="https://lumenledger.gumroad.com/l/tax-document-organizer-2026">Tax Document Organizer</a> ($5, Excel / Google Sheets) tracks when your 1098-T and 1099-Q should arrive alongside your W-2s and 1099s, and flags what is late.</p>';
     $('s-res').innerHTML = h;
   }
   function runQ() {
@@ -40,6 +41,7 @@
       h += '<p><b>10% additional tax, rough estimate:</b> ' + (q.penaltyBase > 0 ? 'may apply to ' + u(q.penaltyBase) + ' (about ' + u(q.penaltyEstimate) + ')' : 'likely none') +
         (parts.length ? '. Of the taxable earnings, ' + parts.join('; ') : '') + '. Death, disability and military academy are also exceptions. Form 5329 Part II decides the real figure.</p>';
     }
+    h += '<p class="note" style="margin-top:10px"><b>Next step:</b> the <a href="https://lumenledger.gumroad.com/l/tax-document-organizer-2026">Tax Document Organizer</a> ($5, Excel / Google Sheets) tracks when your 1098-T and 1099-Q should arrive alongside your W-2s and 1099s, and flags what is late.</p>';
     $('q-res').innerHTML = h;
   }
   ['s-total', 's-serv', 's-nq', 's-qee', 's-deg'].forEach(function (id) { $(id).addEventListener('input', runS); });

@@ -22,6 +22,7 @@
         h+=it.itemizes?'<p class="good">With '+usd(it.itemizedWith)+' of itemized deductions you are above the '+usd(it.standard)+' standard deduction: the Schedule A part adds <b>'+usd(it.extraDeduction)+'</b> of deductions.</p>'
           :'<p>Your itemized deductions would be '+usd(it.itemizedWith)+', below the '+usd(it.standard)+' standard deduction: take the standard deduction, and the '+usd(r.scheduleA)+' on Schedule A adds nothing.</p>'}
     }
+    h+='<p class="note" style="margin-top:10px"><b>Next step:</b> the <a href="https://lumenledger.gumroad.com/l/tax-document-organizer-2026">Tax Document Organizer 2026</a> ($5, Excel / Google Sheets + printable checklist) lists which W-2s, 1099s and receipts to collect and shows which ones are late.</p>';
     el('out').innerHTML=h;
   }
   document.querySelectorAll('input,select').forEach(function(i){i.addEventListener('input',run);i.addEventListener('change',run)});

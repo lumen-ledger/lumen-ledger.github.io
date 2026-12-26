@@ -17,7 +17,8 @@
       h += '<tr><td><b>' + esc(f.form) + '</b></td><td>' + esc(f.what) + (f.note ? '<br><small>' + esc(f.note) + '</small>' : '') +
         '</td><td>' + (f.due ? esc(f.due) + (f.weekend ? '<br><small>weekend: next business day</small>' : '') : '—') + '</td></tr>';
     });
-    o.innerHTML = h + '</table></div>';
+    h += '</table></div><p class="note" style="margin-top:10px"><b>Next step:</b> the <a href="https://lumenledger.gumroad.com/l/tax-document-organizer-2026">Tax Document Organizer</a> ($5, Excel / Google Sheets) lists every W-2, 1099 and 1098 expected for the year with a received / missing column, so the final return is not filed before the last form arrives.</p>';
+    o.innerHTML = h;
   }
   $('go').addEventListener('click', run);
 })();
