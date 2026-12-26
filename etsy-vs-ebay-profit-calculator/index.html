@@ -205,6 +205,7 @@ footer{padding:20px;font-size:.82rem;color:#5b6770}
     else h+='<p>On this order '+P[0][0]+' and '+P[1][0]+' leave you the same profit.</p>';
     var L=P.filter(function(x){return x[1]<0}).map(function(x){return x[0]});
     if(L.length)h+='<p class="neg">At this price the order loses money on '+(L.length===4?'all four platforms':L.join(' and '))+'.</p>';
+    h+='<p class="note" style="margin-top:10px"><b>Next step:</b> this is one order. To see what every Etsy and eBay order of 2027 really leaves you, the <a href="https://lumenledger.gumroad.com/l/online-seller-profit-tracker">Etsy &amp; eBay Profit Tracker 2027</a> ($7) takes one row per order, works out every fee and shows profit per order and per month, with a running check against the 1099-K threshold.</p>';
     el('out').innerHTML=h;
   }
   ids.forEach(function(i){el(i).addEventListener('input',run);el(i).addEventListener('change',run)});

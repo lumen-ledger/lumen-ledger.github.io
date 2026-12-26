@@ -160,6 +160,7 @@ td.num,th.num{text-align:right;white-space:nowrap}
     var a=p.methods.low3,b0=Math.max(0,n(el('buffer').value)||0);
     h+='<p>With the middle option you pay yourself <b>'+usd(a.pay)+'</b> a month; '+(a.low<0?'starting with '+usd(b0)+' your buffer would have dropped below zero, so start with at least '+usd(a.need)+' or choose a lower paycheck.':'your buffer would never have gone below zero and would end the period at '+usd(a.end)+'.')+'</p>';
     if(p.methods.lowest.pay<=0)h+='<p class="late">Your lowest month is zero or a loss: the lowest-month method gives no paycheck. Use the 3-lowest average and a buffer.</p>';
+    h+='<p class="note" style="margin-top:10px"><b>Next step:</b> to hold a '+usd(a.pay)+' paycheck and the '+(p.setRate*100).toFixed(1)+'% tax set-aside through 2027, the <a href="https://lumenledger.gumroad.com/l/irregular-income-budget-2027">Irregular Income Budget 2027</a> ($7) starts from the same 12-month history and tracks each month: tax set aside to date, buffer, a "raise / hold / cut" signal and the four estimated tax dates. To line bills up with that paycheck, the free <a href="https://lumenledger.gumroad.com/l/bill-calendar-2027">Bill Calendar 2027</a> puts every due date on one page.</p>';
     el('out').innerHTML=h;
   }
   mos.concat([el('rate'),el('w2'),el('buffer'),el('step')]).forEach(function(i){i.addEventListener('input',run);i.addEventListener('change',run)});
