@@ -36,6 +36,7 @@
       else if (g > 0) h += 'the 1099-K is ' + money(g) + ' higher (' + r.recordsGapPct.toFixed(2) + '%). Common reasons: your records are net of refunds or fees, or leave out shipping charged to buyers, or you have more than one shop under the same taxpayer ID. If the 1099-K itself is wrong, ask the issuer for a corrected form.</p>';
       else h += 'the 1099-K is ' + money(-g) + ' lower (' + Math.abs(r.recordsGapPct).toFixed(2) + '%). Common reasons: sales paid outside the platform\'s payment system, or a different date range. Income is reportable even when it is not on a 1099-K.</p>';
     }
+    if (r.line1 > 0) h += '<p class="note" style="margin-top:10px"><b>Next step:</b> next January, skip the rebuild from scattered reports. The <a href="https://lumenledger.gumroad.com/l/online-seller-profit-tracker">Etsy &amp; eBay Profit Tracker 2027</a> ($7) logs every order with fees and item cost as you go and has a Schedule C Part III tab. Filing your 2026 return now? The <a href="https://lumenledger.gumroad.com/l/seller-tax-season-kit-2027">Seller Tax Season Kit</a> ($12 instead of $17) adds the 1099-NEC tracker and the Tax Document Organizer.</p>';
     $('res').innerHTML = h;
   }
   IDS.forEach(function (k) { $(k).addEventListener('input', run); });

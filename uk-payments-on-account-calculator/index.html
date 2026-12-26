@@ -166,6 +166,7 @@ td.num,th.num{text-align:right;white-space:nowrap}
     h+='<br>Balancing payment for 2025-26: <b>'+(r.credit?'none: payments on account were '+m(r.credit)+' more than the tax (here deducted from the 31 January total; check how it shows on your HMRC statement)':m(r.balancing))+'</b>.';
     h+='<br><b>Due by 31 January 2027: '+m(r.jan)+'</b>';
     h+='<br><b>Due by 31 July 2027: '+m(r.jul)+'</b>'+(r.jul?' (set aside '+m(r.monthlyForJuly)+' a month from February)':'');
+    if(r.jul)h+='<p class="note" style="margin-top:10px"><b>Next step:</b> put the '+m(r.monthlyForJuly)+' a month for 31 July next to your other yearly costs. The free <a href="https://lumenledger.gumroad.com/l/sinking-funds-tracker">Sinking Funds Tracker</a> (Excel / Google Sheets, pay what you want, from £0; amounts have no currency symbol, so pounds work as typed) shows how much to move each month.</p>';
     el('out').innerHTML=h;
     var orig=r.poa,o=el('redOut');
     if(!orig){o.textContent='No payments on account to reduce with these figures.';return}

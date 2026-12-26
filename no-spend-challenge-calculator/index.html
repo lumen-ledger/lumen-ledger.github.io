@@ -180,6 +180,7 @@ footer{padding:20px;font-size:.82rem;color:#5b6770}
       h+='</tbody></table>';
       var g=Number(el('goal').value)||0,p=N.periodsToGoal(g,s.total);
       if(g&&p!==null)h+=(p<=1?'That covers your '+m(g)+' goal in this one challenge.':'Reaching your '+m(g)+' goal takes <b>'+p+'</b> challenges of this length if you move what you keep each time.');
+      if(s.total>0)h+='<p class="note" style="margin-top:10px"><b>Next step:</b> give the '+m(s.total)+' a job before it gets spent. The free <a href="https://lumenledger.gumroad.com/l/sinking-funds-tracker">Sinking Funds Tracker</a> (pay what you want, from $0) splits yearly costs you know are coming into a monthly amount to set aside; the <a href="https://lumenledger.gumroad.com/l/money-reset-bundle">2027 Money Reset bundle</a> ($7) adds the bill calendar, debt payoff planner, subscription audit and tax document organizer.</p>';
     }
     el('out').innerHTML=h;
     var c='',W=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];

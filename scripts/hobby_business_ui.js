@@ -30,6 +30,7 @@
     if (r.warnings.indexOf('cogs') >= 0) t += '<p class="err">Cost of goods sold is larger than receipts: check the numbers.</p>';
     if (r.warnings.indexOf('wagebase') >= 0) t += '<p class="err">Above roughly $150,000 of profit the Social Security part of SE tax stops at the yearly wage base: this simple comparison overstates SE tax. Use Schedule SE.</p>';
     if (r.warnings.indexOf('rate') >= 0) t += '<p class="err">Enter your marginal tax rate: with 0% only self-employment tax is compared.</p>';
+    if (r.receipts > 0) t += '<p class="note" style="margin-top:10px"><b>Next step:</b> whichever way your facts point, the first factor the IRS lists is complete books and records. The <a href="https://lumenledger.gumroad.com/l/online-seller-profit-tracker">Etsy &amp; eBay Profit Tracker 2027</a> ($7) logs every order with its fees and item cost and keeps inventory at cost, so receipts and cost of goods are already totalled at tax time.</p>';
     $('res').innerHTML = t;
   }
   IDS.forEach(function (k) { $(k).addEventListener('input', run); });
