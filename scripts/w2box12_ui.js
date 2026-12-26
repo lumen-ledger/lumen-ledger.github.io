@@ -25,6 +25,7 @@
     if (s.isNew) notes.push('Codes TA, TP and TT appear for the first time on W-2s for 2026: see the section on the new codes below.');
     if (items.length > 4) notes.push('The IRS lets employers enter at most four items in box 12 of Copy A: if you count more than four, ask your employer where the rest are reported.');
     if (notes.length) h += '<ul>' + notes.map(function (n) { return '<li>' + n + '</li>'; }).join('') + '</ul>';
+    h += '<p class="note" style="margin-top:10px"><b>Next step:</b> waiting for other forms? The <a href="https://lumenledger.gumroad.com/l/tax-document-organizer-2026">Tax Document Organizer</a> ($5) lists every W-2, 1099 and 1098 you expect, fills in its due date and flags what is late.' + (s.deferrals > 0 ? ' Setting your 2027 401(k) amount? The <a href="https://lumenledger.gumroad.com/l/paycheck-contribution-planner-2027">Paycheck Contribution Planner 2027</a> ($7) works out the amount per paycheck and turns red over the IRS limit.' : '') + '</p>';
     $('res').innerHTML = h;
   }
   $('codes').addEventListener('input', run);

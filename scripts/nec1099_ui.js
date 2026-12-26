@@ -60,6 +60,7 @@
     if (r.misc) h += '<p><b>1099-MISC:</b> file with the IRS by Monday, March 1, 2027 on paper, or Wednesday, March 31, 2027 if you e-file.</p>';
     if (r.efile) h += '<p class="err">' + r.forms + ' forms: with 10 or more information returns in total (W-2s included) you must e-file, for example through the free IRS IRIS portal.</p>';
     else if (r.forms) h += '<p>' + r.forms + ' form' + (r.forms === 1 ? '' : 's') + ' here. You must e-file only if all your information returns together, W-2s included, reach 10.</p>';
+    if (r.forms) h += '<p class="note" style="margin-top:10px"><b>Next step:</b> for a longer list of payees, the <a href="https://lumenledger.gumroad.com/l/contractor-1099-tracker">Contractor Payments &amp; 1099 Tracker 2027</a> ($5) applies the same rules to every payment: per-payee totals, card and PayPal payments left out, missing W-9s flagged and a status per payee. Set the tax year cell to 2026 to finish this year&#39;s forms by February 1, 2027.</p>';
     $('res').innerHTML = h;
   }
   $('rows').addEventListener('input', onEdit);
