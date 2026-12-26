@@ -46,6 +46,7 @@
       else if (g > 0) h += 'Line 42 is ' + money(g) + ' higher: items lost, damaged, given away or not counted at year end, or freight-in and other costs that are not in the order log. Worth a look before filing.</p>';
       else h += 'Line 42 is ' + money(-g) + ' lower: some sold items may not be in purchases or beginning inventory, or the year-end count includes items already sold.</p>';
     }
+    if (r.l42) h += '<p class="note" style="margin-top:10px"><b>Next step:</b> this year, skip the January reconstruction. The <a href="https://lumenledger.gumroad.com/l/online-seller-profit-tracker">Etsy &amp; eBay Profit Tracker 2027</a> ($7) logs every order with its fees and item cost and has a Schedule C Part III tab, so beginning inventory, purchases and line 42 are already totalled. Filing 2026 now? The <a href="https://lumenledger.gumroad.com/l/seller-tax-season-kit-2027">Seller Tax Season Kit</a> ($12) adds the 1099-NEC Tracker and the Tax Document Organizer.</p>';
     $('res').innerHTML = h;
   }
   IDS.forEach(function (k) { $(k).addEventListener('input', run); });

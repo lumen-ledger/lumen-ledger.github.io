@@ -40,6 +40,7 @@
     if (tips.length) h += '<p>' + tips.join('<br>') + (r.irs.ifFiledNow || r.payee.ifFiledNow ? '<br>If you send what is missing in time: <b>' + usd(r.totalIfFiledNow) + '</b> in total.' : '') + '</p>';
     if (r.irs.status.notYet || r.payee.status.notYet) h += '<p style="font-size:.9rem">"Not filed" rows are priced at the not-filed rate ($340), as if nothing is ever sent.</p>';
     h += '<p style="font-size:.9rem">Estimate only, not a bill: the IRS decides the amount. No penalty applies to a failure you can show was due to reasonable cause and not to willful neglect.</p>';
+    h += '<p class="note" style="margin-top:10px"><b>Next step:</b> the cheapest penalty is the one you never get. The <a href="https://lumenledger.gumroad.com/l/contractor-1099-tracker">Contractor Payments &amp; 1099-NEC Tracker 2027</a> ($5) adds up what you paid each payee against the $2,000 threshold, leaves card and PayPal payments out, flags missing W-9s and shows the deadlines (February 1, 2027 for 2026 1099-NECs).</p>';
     $('res').innerHTML = h;
   }
   ['form', 'count', 'paper', 'irsnot', 'irs', 'paynot', 'pay', 'small', 'asof'].forEach(function (id) { $(id).addEventListener('input', run); $(id).addEventListener('change', run); });

@@ -59,6 +59,7 @@
       '<tr><td>Bought to resell (inventory): never covered, goes through cost of goods sold</td><td class="n">' + money(r.inventory) + '</td></tr></table>';
     if (r.unmatched) h += '<p class="err">' + money(r.unmatched) + ' of delivery or installation is on an invoice label with no items above. Charges billed on a separate invoice do not have to be added to the item cost; check the labels if they are on the same invoice.</p>';
     if (r.capitalize) h += '<p>Items over the limit are not covered at all: the safe harbor does not let you deduct the first ' + money(r.limit) + ' of a bigger purchase.</p>';
+    if (r.expensed || r.capitalize) h += '<p class="note" style="margin-top:10px"><b>Next step:</b> keep each invoice with its category as you buy. The <a href="https://lumenledger.gumroad.com/l/online-seller-profit-tracker">Etsy &amp; eBay Profit Tracker 2027</a> ($7) has an Other expenses tab with a category and a note on every line, plus a Schedule C Part III tab for inventory, so equipment, supplies and stock stay apart.</p>';
     $('res').innerHTML = h;
   }
   function stmt() {

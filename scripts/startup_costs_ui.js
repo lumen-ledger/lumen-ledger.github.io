@@ -30,6 +30,7 @@
       });
       h += '</table></details>';
     }
+    h += '<p class="note" style="margin-top:10px"><b>Next step:</b> the line between startup costs, equipment and supplies is easier to draw while you spend. The <a href="https://lumenledger.gumroad.com/l/online-seller-profit-tracker">Etsy &amp; eBay Profit Tracker 2027</a> ($7) has an Other expenses tab with a category and a note on every line, so each purchase is labelled before tax time.</p>';
     $('res').innerHTML = h;
   }
   IDS.forEach(function (k) { $(k).addEventListener('input', run); $(k).addEventListener('change', run); });
