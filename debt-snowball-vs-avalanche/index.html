@@ -47,6 +47,7 @@ footer{padding:20px;font-size:.82rem;color:#5b6770}
 {"@type":"Question","name":"How much does the roll-over itself save?","acceptedAnswer":{"@type":"Answer","text":"More than the choice of order, in most cases. In the first example the gap between snowball and avalanche is $42.71, while either method saves about $2,520 to $2,570 of interest and 31 months compared with paying only the minimums ($4,741.48, 58 months)."}},
 {"@type":"Question","name":"When do snowball and avalanche give the same result?","acceptedAnswer":{"@type":"Answer","text":"When the smallest balance also has the highest APR, and so on down the list, both methods follow the same order and the results are identical. The gap grows when a small debt has a low rate and a large debt has a high rate."}},
 {"@type":"Question","name":"Is a balance transfer worth the fee?","acceptedAnswer":{"@type":"Answer","text":"When the interest you avoid during the promo is larger than the fee. In the example on this page a 5% fee ($250) on $5,000 saves $958.51 at $250 a month, because the 22.36% card would have charged $1,314.52 over 26 months. The fee wins less often when the promo is short or the balance would be paid off in a few months anyway."}},
+{"@type":"Question","name":"How much extra do I need to pay to be debt-free by a set date?","acceptedAnswer":{"@type":"Answer","text":"Pick the month in the Goal field and the calculator searches for the smallest whole-dollar extra that clears every debt by then. For the four example debts on this page ($16,100 in total, $500 of minimums), being debt-free in 12 months takes $918 a month on top of the minimums with the avalanche ($1,418 in total, $911.68 of interest) or $919 with the snowball; 24 months takes $253 with the avalanche. The same engine and assumptions as the main result apply: no new charges, fees or promotional rates."}},
 {"@type":"Question","name":"What APR should I enter?","acceptedAnswer":{"@type":"Answer","text":"The APR printed on each statement. As a rough benchmark, the Federal Reserve G.19 release of 7 December 2026 puts the average rate on credit card accounts assessed interest at 22.36% (Q3 2026, commercial banks)."}},
 {"@type":"Question","name":"How is interest calculated here?","acceptedAnswer":{"@type":"Answer","text":"Each month: balance times APR divided by 12, rounded to the cent, then payments. No promotional rates, fees or new purchases. Many card issuers compute interest daily on the average daily balance (CFPB), so your statements will differ a little; use the results to compare the two orders, not as a payoff quote."}}
 ]}
@@ -66,6 +67,10 @@ footer{padding:20px;font-size:.82rem;color:#5b6770}
   <table id="debts"><thead><tr><th>Name</th><th>Balance ($)</th><th>APR (%)</th><th>Minimum ($/month)</th></tr></thead><tbody></tbody></table>
   <p style="font-size:.9rem">Up to 8 debts. Rows without a balance are ignored.</p>
   <label>Extra on top of all minimums ($/month)<input id="extra" type="number" min="0" step="10" value="200" inputmode="decimal"></label>
+  <fieldset id="goal" style="border:0;padding:0;margin:8px 0 0"><legend style="font-weight:600">Goal: debt-free by (optional)</legend>
+    <label>Month<select id="goal-m" aria-label="Goal month"></select></label>
+    <label>Year<select id="goal-y" aria-label="Goal year"></select></label>
+  </fieldset>
   <div id="out" class="out" aria-live="polite"></div>
 </div>
 
@@ -112,6 +117,8 @@ footer{padding:20px;font-size:.82rem;color:#5b6770}
 <p>More than the choice of order, in most cases. In the first example the gap between snowball and avalanche is $42.71, while either method saves about $2,520 to $2,570 of interest and 31 months compared with paying only the minimums ($4,741.48, 58 months). The calculator shows the minimums-only line under both methods so you can see both effects.</p>
 <h3>When do snowball and avalanche give the same result?</h3>
 <p>When the smallest balance also has the highest APR, and so on down the list, both methods follow the same order and the results are identical. The gap grows when a small debt has a low rate and a large debt has a high rate.</p>
+<h3>How much extra do I need to pay to be debt-free by a set date?</h3>
+<p>Pick the month in the Goal field and the calculator searches for the smallest whole-dollar extra that clears every debt by then. For the four example debts on this page ($16,100 in total, $500 of minimums), being debt-free in 12 months takes $918 a month on top of the minimums with the avalanche ($1,418 in total, $911.68 of interest) or $919 with the snowball; 24 months takes $253 with the avalanche. The same engine and assumptions as the main result apply: no new charges, fees or promotional rates.</p>
 <h3>What APR should I enter?</h3>
 <p>The APR printed on each statement (for cards, the purchase APR, unless the balance is on a cash advance or a promotional rate). If you only want a rough idea: the Federal Reserve's G.19 release of 7 December 2026 puts the average rate on credit card accounts that were charged interest at 22.36% (Q3 2026, commercial banks). A card above that is a strong avalanche target.</p>
 <h3>How is interest calculated here?</h3>
@@ -150,6 +157,24 @@ footer{padding:20px;font-size:.82rem;color:#5b6770}
   var MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   function when(m){var d=new Date();d.setDate(1);d.setMonth(d.getMonth()+m);return MO[d.getMonth()]+' '+d.getFullYear()}
   function first(r){return Math.min.apply(null,r.closed)}
+  var gm=document.getElementById('goal-m'),gy=document.getElementById('goal-y'),now=new Date(),Y0=now.getFullYear();
+  gm.innerHTML='<option value="">-</option>'+MO.map(function(x,i){return '<option value="'+i+'">'+x+'</option>'}).join('');
+  for(var y=Y0;y<=Y0+10;y++)gy.innerHTML+='<option>'+y+'</option>';
+  gm.value='11';gy.value=String(now.getMonth()>=9?Y0+1:Y0);
+  function goal(debts,ex,a){
+    if(gm.value==='')return '';
+    var T=(parseInt(gy.value,10)-Y0)*12+(parseInt(gm.value,10)-now.getMonth()),lab=MO[+gm.value]+' '+gy.value;
+    if(T<1)return '<p class="late">Goal: pick a month after this one.</p>';
+    var xa=D.extraFor(debts,'avalanche',T),xs=D.extraFor(debts,'snowball',T),ra=D.run(debts,xa,'avalanche'),rs=D.run(debts,xs,'snowball');
+    var h='<h3 style="margin:14px 0 6px">Debt-free by '+lab+' ('+T+' month'+(T>1?'s':'')+')</h3>';
+    if(xa===0)return h+'<p>Your minimums alone already clear these debts by '+lab+' with the avalanche order ('+ra.months+' months).</p>';
+    h+='<table><tr><th></th><th>Snowball</th><th>Avalanche</th></tr>'+
+      '<tr><td>Extra needed each month</td><td><b>'+money(xs)+'</b></td><td><b>'+money(xa)+'</b></td></tr>'+
+      '<tr><td>Total monthly budget</td><td>'+money(rs.budget)+'</td><td>'+money(ra.budget)+'</td></tr>'+
+      '<tr><td>Debt-free in</td><td>'+rs.months+' months ('+when(rs.months)+')</td><td>'+ra.months+' months ('+when(ra.months)+')</td></tr>'+
+      '<tr><td>Total interest</td><td>'+money(rs.interest)+'</td><td>'+money(ra.interest)+'</td></tr></table>';
+    h+='<p>'+(ex>=xa?'Your extra of '+money(ex)+' already meets this goal with the avalanche.':'That is '+money(xa-ex)+' a month more than the '+money(ex)+' you entered above (avalanche). With '+money(ex)+' you are debt-free in '+a.months+' months ('+when(a.months)+').')+' Amounts are rounded up to the next whole dollar.</p>';
+    return h}
   function calc(){
     var debts=[],warn=[];
     tb.querySelectorAll('tr').forEach(function(tr,i){var v=tr.querySelectorAll('input');
@@ -176,6 +201,7 @@ footer{padding:20px;font-size:.82rem;color:#5b6770}
     var d=Math.round((s.interest-a.interest)*100)/100,dm=s.months-a.months;
     if(Math.abs(d)<0.01&&dm===0)h+='<p>Both orders give the same result for these debts.</p>';
     else h+='<p>'+(d>=0?'The avalanche saves <b>'+money(d)+'</b>':'The snowball saves <b>'+money(-d)+'</b>')+' in interest'+(dm!==0?'; debt-free '+Math.abs(dm)+' month'+(Math.abs(dm)>1?'s':'')+' sooner with the '+(dm>0?'avalanche':'snowball'):'')+'. First debt closed: month '+first(s)+' (snowball) vs month '+first(a)+' (avalanche).</p>';
+    h+=goal(debts,ex,a);
     var mo=D.run(debts,0,'minimums');
     h+=mo.ok?'<p>Baseline, minimums only (no extra, no roll-over): '+mo.months+' months, '+money(mo.interest)+' interest. The avalanche saves '+money(Math.round((mo.interest-a.interest)*100)/100)+' and '+(mo.months-a.months)+' months against it.</p>':'<p>Baseline, minimums only (no extra, no roll-over): not paid off within 50 years.</p>';
     h+='<p class="note" style="margin-top:10px"><b>Next step:</b> to follow this plan month by month, the free <a href="../download/debt-payoff-planner.xlsx" download>Debt Payoff Planner (.xlsx)</a> runs the same rules for up to 10 debts and shows, month by month, the minimum and extra payment for each debt and the balance left. Planning your whole January reset? The <a href="https://lumenledger.gumroad.com/l/money-reset-bundle">2027 Money Reset bundle ($7)</a> adds the Bill Calendar, Sinking Funds Tracker and Subscription Audit.</p>';

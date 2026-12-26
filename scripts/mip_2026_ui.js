@@ -9,6 +9,7 @@
     var r=M.calc({status:el('status').value,agi:el('agi').value,kind:kind,reg:el('reg').value,up:el('up').value,month:el('month').value,term:el('term').value,issued2026:el('i26').checked,other:el('other').value,qualified:el('q').checked});
     if(!r.qualified){el('out').innerHTML='<p class="bad">Only mortgage insurance on a contract issued after 2006, on a loan to buy, build or substantially improve your first or second home and secured by it, goes on line 8d.</p>';return}
     var u=r.upfront;
+    if(!String(el('agi').value).replace(/[$,\s]/g,'')){el('out').textContent='Enter your 2026 AGI (Form 1040 line 11b): the income limit depends on it.';return}
     if(!r.premiums&&u.rule!=='notissued'){el('out').textContent='Enter the mortgage insurance you paid in 2026 (box 5 of Form 1098).';return}
     var h='<table><tbody>';
     if(u.rule==='spread')h+='<tr><td>Upfront premium for 2026 ('+u.months+' of '+u.period+' months)</td><td class="num">'+usd(u.amount)+'</td></tr>';

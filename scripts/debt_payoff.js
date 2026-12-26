@@ -39,6 +39,17 @@
     }
     return { ok: true, months: m, interest: r2(interest), closed: closed, order: ord, budget: budget, paid: r2(debts.reduce(function (s, d) { return s + d.bal; }, 0) + interest) };
   }
-  var api = { run: run, order: order };
+  // smallest whole-dollar extra (on top of all minimums) that clears every debt within `months` months
+  // with the given method; null if months < 1. Debt-free month is non-increasing in extra, so bisection works.
+  function extraFor(debts, method, months) {
+    if (!(months >= 1)) return null;
+    var fits = function (x) { var r = run(debts, x, method, months); return r.ok && r.months <= months; };
+    if (fits(0)) return 0;
+    var hi = Math.ceil(debts.reduce(function (s, d) { return s + d.bal * (1 + d.apr / 1200); }, 0)) + 1;
+    var lo = 0; // fits(lo) false, fits(hi) true
+    while (hi - lo > 1) { var mid = Math.floor((lo + hi) / 2); if (fits(mid)) hi = mid; else lo = mid; }
+    return hi;
+  }
+  var api = { run: run, order: order, extraFor: extraFor };
   if (typeof module !== 'undefined') module.exports = api; else root.DebtPayoff = api;
 })(this);
