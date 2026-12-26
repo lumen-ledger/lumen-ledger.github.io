@@ -157,6 +157,7 @@ footer{padding:20px;font-size:.82rem;color:#5b6770}
     else h+='<p>'+(d>=0?'The avalanche saves <b>'+money(d)+'</b>':'The snowball saves <b>'+money(-d)+'</b>')+' in interest'+(dm!==0?'; debt-free '+Math.abs(dm)+' month'+(Math.abs(dm)>1?'s':'')+' sooner with the '+(dm>0?'avalanche':'snowball'):'')+'. First debt closed: month '+first(s)+' (snowball) vs month '+first(a)+' (avalanche).</p>';
     var mo=D.run(debts,0,'minimums');
     h+=mo.ok?'<p>Baseline, minimums only (no extra, no roll-over): '+mo.months+' months, '+money(mo.interest)+' interest. The avalanche saves '+money(Math.round((mo.interest-a.interest)*100)/100)+' and '+(mo.months-a.months)+' months against it.</p>':'<p>Baseline, minimums only (no extra, no roll-over): not paid off within 50 years.</p>';
+    h+='<p class="note" style="margin-top:10px"><b>Next step:</b> to follow this plan month by month, the free <a href="../download/debt-payoff-planner.xlsx" download>Debt Payoff Planner (.xlsx)</a> runs the same rules for up to 10 debts and lists each month\'s payment per debt, so you can tick payments as you make them. Planning your whole January reset? The <a href="https://lumenledger.gumroad.com/l/money-reset-bundle">2027 Money Reset bundle ($7)</a> adds the Bill Calendar, Sinking Funds Tracker and Subscription Audit.</p>';
     o.innerHTML=h}
   document.querySelector('main').addEventListener('input',calc);
   calc();
