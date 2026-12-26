@@ -178,6 +178,7 @@ td.num,th.num{text-align:right;white-space:nowrap}
     if(r.rows.business.miles||r.parkingTolls)h+='<p>Business total (miles + parking and tolls): <b>'+usd(r.businessTotal)+'</b>.</p>';
     if(r.rows.business.gain>0)h+='<p>Using 76 cents for July - December adds '+usd(r.rows.business.gain)+' to the business deduction compared with 72.5 cents for the whole year ('+usd(r.rows.business.atJanRate)+').</p>';
     if(r.rows.medical.miles||r.rows.charity.miles)h+='<p>Medical and charity amounts are itemized deductions with their own limits: see the FAQ.</p>';
+    if(r.businessTotal>0)h+='<p class="note" style="margin-top:10px"><b>Next step:</b> keep the mileage log behind this '+usd(r.businessTotal)+' with your return papers: the <a href="https://lumenledger.gumroad.com/l/tax-document-organizer-2026">Tax Document Organizer</a> ($5) has it on the checklist of records to gather before you file. Selling online? Add the total as one row in the &lsquo;Other expenses&rsquo; tab of the <a href="https://lumenledger.gumroad.com/l/online-seller-profit-tracker">Online Seller Profit Tracker</a> ($7) so your profit for the year already includes it.</p>';
     el('out').innerHTML=h;
   }
   el('dosplit').addEventListener('click',function(){var s=M.split(el('tot').value,el('pct').value);

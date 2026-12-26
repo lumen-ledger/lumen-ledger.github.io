@@ -146,6 +146,7 @@ td.num,th.num{text-align:right;white-space:nowrap}
     if(g===null)h+='<br>With nothing going to savings the goal is never reached.';
     else if(g.weeks===0)h+='<br>Goal already reached.';
     else h+='<br>Goal reached in <b>'+g.weeks+' weeks</b> (about '+(g.weeks/52*12).toFixed(1)+' months): '+m(g.fromKid)+' saved by the child'+(g.fromMatch?' + '+m(g.fromMatch)+' parent match':'')+', jar total '+m(g.total)+'.';
+    if(g&&g.weeks>0)h+='<p class="note" style="margin-top:10px"><b>Next step:</b> those '+g.weeks+' weeks only work if every payment is written down. The <a href="https://lumenledger.gumroad.com/l/kids-allowance-chore-tracker">Kids Allowance &amp; Chore Tracker</a> ($5) keeps a running ledger for up to 4 kids with spend, save and give jar balances, the parent match and the weeks left to each goal, plus a printable chore chart.</p>';
     o.innerHTML=h;
   }
   ['rule','custom','a1','a2','a3','a4'].forEach(function(id){el(id).addEventListener('input',fam);el(id).addEventListener('change',fam)});
