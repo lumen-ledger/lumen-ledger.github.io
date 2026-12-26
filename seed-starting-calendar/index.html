@@ -40,9 +40,11 @@ footer{padding:20px;font-size:.82rem;color:#5b6770}
 h3{font-size:1rem;margin:18px 0 4px}
 td.num,th.num{text-align:right;white-space:nowrap}
 td.d{white-space:nowrap}
+.act{margin-top:12px;padding:8px 14px;font:inherit;background:var(--navy);color:#fff;border:0;border-radius:4px;cursor:pointer}
+.act:disabled{opacity:.5;cursor:default}
 .tag{display:inline-block;font-size:.8rem;padding:0 6px;border-radius:3px;background:#ece8dc}
 @media(max-width:600px){body{overflow-wrap:break-word}table{display:block;overflow-x:auto;max-width:100%}input,select,textarea{font-size:16px!important}}</style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "When should I start seeds indoors?", "acceptedAnswer": {"@type": "Answer", "text": "Count back from your average last spring frost date. With a last frost of April 15, 2027, UNH Extension timings give: onion and leek January 7-21, peppers February 18 to March 4, tomatoes February 25 to March 18, broccoli February 4 to March 4, zucchini and other squash April 1-8. Enter your own frost date in the calculator to get the dates for 34 crops."}}, {"@type": "Question", "name": "How many weeks before the last frost do you start tomatoes?", "acceptedAnswer": {"@type": "Answer", "text": "UNH Extension lists 6-8 weeks from seed to transplant and setting tomatoes out 1-2 weeks after the last frost, so seeds go in roughly 4-7 weeks before the frost date. For a last frost of April 15 that is February 25 to March 18."}}, {"@type": "Question", "name": "Where do I find my last frost date?", "acceptedAnswer": {"@type": "Answer", "text": "NOAA's National Centers for Environmental Information publish the average date of the last 32°F spring freeze based on 1991-2020 climate normals, with an interactive map on climate.gov. It is an average: in about half of the years the last frost comes later, so many gardeners add a week or two of safety margin (the calculator's shift option)."}}, {"@type": "Question", "name": "Which seeds should not be started indoors?", "acceptedAnswer": {"@type": "Answer", "text": "In the UNH Extension table, beans, parsnips, radishes, turnips, beets, carrots, corn and peas are sown directly outdoors, by date or by soil temperature (for example carrots and corn when the soil reaches 60°F). Potatoes and sweetpotatoes are planted from seed potatoes and slips, not seed."}}, {"@type": "Question", "name": "What seeds can I start indoors in January?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on your frost date. With an average last frost of April 15, 2027, the UNH Extension timings put onion and leek at January 7-21, parsley January 14-28, celery January 21 to February 4 and spinach from January 21; tomatoes and peppers wait until late February. With a last frost of May 15 nothing is due in January: onion and leek start February 6-20. With a last frost of March 15 most cool-season crops (cabbage, kale, broccoli, lettuce) and even peppers and tomatoes start in January. Type your own frost date in the calculator above."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "When should I start seeds indoors?", "acceptedAnswer": {"@type": "Answer", "text": "Count back from your average last spring frost date. With a last frost of April 15, 2027, UNH Extension timings give: onion and leek January 7-21, peppers February 18 to March 4, tomatoes February 25 to March 18, broccoli February 4 to March 4, zucchini and other squash April 1-8. Enter your own frost date in the calculator to get the dates for 34 crops."}}, {"@type": "Question", "name": "How many weeks before the last frost do you start tomatoes?", "acceptedAnswer": {"@type": "Answer", "text": "UNH Extension lists 6-8 weeks from seed to transplant and setting tomatoes out 1-2 weeks after the last frost, so seeds go in roughly 4-7 weeks before the frost date. For a last frost of April 15 that is February 25 to March 18."}}, {"@type": "Question", "name": "Where do I find my last frost date?", "acceptedAnswer": {"@type": "Answer", "text": "NOAA's National Centers for Environmental Information publish the average date of the last 32°F spring freeze based on 1991-2020 climate normals, with an interactive map on climate.gov. It is an average: in about half of the years the last frost comes later, so many gardeners add a week or two of safety margin (the calculator's shift option)."}}, {"@type": "Question", "name": "Which seeds should not be started indoors?", "acceptedAnswer": {"@type": "Answer", "text": "In the UNH Extension table, beans, parsnips, radishes, turnips, beets, carrots, corn and peas are sown directly outdoors, by date or by soil temperature (for example carrots and corn when the soil reaches 60°F). Potatoes and sweetpotatoes are planted from seed potatoes and slips, not seed."}}, {"@type": "Question", "name": "What seeds can I start indoors in January?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on your frost date. With an average last frost of April 15, 2027, the UNH Extension timings put onion and leek at January 7-21, parsley January 14-28, celery January 21 to February 4 and spinach from January 21; tomatoes and peppers wait until late February. With a last frost of May 15 nothing is due in January: onion and leek start February 6-20. With a last frost of March 15 most cool-season crops (cabbage, kale, broccoli, lettuce) and even peppers and tomatoes start in January. Type your own frost date in the calculator above."}}, {"@type": "Question", "name": "How many seeds should I start per plant?", "acceptedAnswer": {"@type": "Answer", "text": "Divide the plants you want by the germination rate and add a margin for losses. For 6 tomato plants with 80% germination and 25% spare you sow 10 seeds (6 × 1.25 ÷ 0.80 = 9.4, rounded up). With old seed that tests at 50% the same 6 plants need 15 seeds. The seed count calculator does the arithmetic."}}, {"@type": "Question", "name": "Can I put the seed starting dates in my phone calendar?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Enter your frost date in the calculator and press \"Add these dates to your calendar (.ics)\": you get one all-day entry for each task (start indoors, harden off, set out, sow outdoors) for the crops shown, which you can import into Google Calendar, Apple Calendar or Outlook. Nothing is uploaded: the file is made in your browser."}}]}</script>
 </head>
 <body>
 <header><div class="wrap">
@@ -63,8 +65,22 @@ td.d{white-space:nowrap}
 </div>
 <div class="out" id="due" aria-live="polite"></div>
 <div id="planOut"></div>
+<button class="act" id="ics" type="button">Add these dates to your calendar (.ics)</button>
+<p style="font-size:.88rem;margin:6px 0 0">One all-day entry per task (start indoors, harden off, set out, sow outdoors) for the crops shown above; choose "Only crops started indoors" first if you want fewer entries. The file is made in your browser and opens in Google Calendar, Apple Calendar and Outlook.</p>
 </div>
 <p class="box" style="margin-top:14px"><b>Spreadsheet version:</b> the <a href="https://lumenledger.gumroad.com/l/seed-starting-planner-2027">Seed Starting Planner 2027</a> ($5, Excel / Google Sheets / LibreOffice) uses the same timings and adds a week-by-week calendar, a "due today" column, timings you can edit to match your seed packets, rows for your own crops, a sowing log with germination rate and a seed inventory.</p>
+
+<h2 id="how-many">How many seeds to sow</h2>
+<p>Not every seed comes up, and some seedlings are lost when they are pricked out or set out. Sow for the plants you want, plus a spare margin, divided by the germination rate.</p>
+<div class="box">
+<div class="grid">
+<label>Plants you want<input id="hmPlants" type="number" min="1" max="10000" inputmode="numeric" value="6"></label>
+<label>Germination rate (%)<input id="hmGerm" type="number" min="1" max="100" inputmode="numeric" value="80"></label>
+<label>Spare plants for losses (%)<input id="hmSpare" type="number" min="0" max="200" inputmode="numeric" value="25"></label>
+</div>
+<div class="out" id="hmOut" aria-live="polite"></div>
+</div>
+<p>Formula: seeds = plants × (1 + spare %) ÷ germination rate, rounded up. Example: 6 tomato plants with 80% germination and 25% spare: 6 × 1.25 ÷ 0.80 = 9.4, so sow <b>10 seeds</b>. If the packet shows no germination rate, or the seeds are a few years old, test them: put 10 seeds on a damp paper towel, keep it warm and moist, and count how many sprout; 7 out of 10 is 70%.</p>
 
 <h2 id="examples">Example: when to start common seeds for three frost dates</h2>
 <p>Start-indoors windows calculated with the UNH Extension timings and no safety margin. Your own average frost date may be earlier or later than these three examples: see the <a href="#faq">FAQ</a> for where to look it up.</p>
@@ -92,6 +108,10 @@ td.d{white-space:nowrap}
 
 <h3>What seeds can I start indoors in January?</h3>
 <p>It depends on your frost date. With an average last frost of April 15, 2027, the UNH Extension timings put onion and leek at January 7-21, parsley January 14-28, celery January 21 to February 4 and spinach from January 21; tomatoes and peppers wait until late February. With a last frost of May 15 nothing is due in January: onion and leek start February 6-20. With a last frost of March 15 most cool-season crops (cabbage, kale, broccoli, lettuce) and even peppers and tomatoes start in January. Type your own frost date in the calculator above.</p>
+<h3>How many seeds should I start per plant?</h3>
+<p>Divide the plants you want by the germination rate and add a margin for losses. For 6 tomato plants with 80% germination and 25% spare you sow 10 seeds (6 × 1.25 ÷ 0.80 = 9.4, rounded up). With old seed that tests at 50% the same 6 plants need 15 seeds. The <a href="#how-many">seed count calculator</a> does the arithmetic.</p>
+<h3>Can I put the seed starting dates in my phone calendar?</h3>
+<p>Yes. Enter your frost date in the calculator and press "Add these dates to your calendar (.ics)": you get one all-day entry for each task (start indoors, harden off, set out, sow outdoors) for the crops shown, which you can import into Google Calendar, Apple Calendar or Outlook. Nothing is uploaded: the file is made in your browser.</p>
 <h2 id="related">Related</h2>
 <ul>
 <li><a href="https://lumenledger.gumroad.com/l/seed-starting-planner-2027">Seed Starting Planner 2027</a> (spreadsheet, $5)</li>
@@ -136,8 +156,39 @@ td.d{white-space:nowrap}
     ex+='</tr>';
   });
   el('exTable').innerHTML=ex;
+  function icsDate(i){return i.replace(/-/g,'')}
+  function next(i){var d=new Date(i+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+1);return d.toISOString().slice(0,10)}
+  function icsEvents(p,show){
+    var ev=[];
+    p.rows.forEach(function(r){
+      if(show==='indoor'&&!r.start)return;
+      if(show==='direct'&&r.start)return;
+      if(r.start)ev.push([r.start[0],r.start[1],'Start '+r.crop+' seeds indoors']);
+      if(r.harden)ev.push([r.harden,r.harden,'Harden off '+r.crop+' seedlings']);
+      if(r.setOut)ev.push([r.setOut[0],r.setOut[1],'Set out '+r.crop+' transplants']);
+      if(r.direct)ev.push([r.direct[0],r.direct[1],(/^(Potato|Sweetpotato)/.test(r.crop)?'Plant ':'Sow ')+r.crop+' outdoors']);
+    });
+    return ev;
+  }
+  function ics(){
+    var p=S.plan(el('frost').value,el('shift').value,el('harden').value);if(!p)return;
+    var ev=icsEvents(p,el('show').value);if(!ev.length)return;
+    var now=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
+    var L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Lumen & Ledger//Seed starting calendar//EN','CALSCALE:GREGORIAN'];
+    ev.forEach(function(e,i){L.push('BEGIN:VEVENT','UID:seed-'+icsDate(e[0])+'-'+i+'@lumen-ledger.github.io','DTSTAMP:'+now,'DTSTART;VALUE=DATE:'+icsDate(e[0]),'DTEND;VALUE=DATE:'+icsDate(next(e[1])),'SUMMARY:'+e[2].replace(/([,;\\])/g,'\\$1'),'DESCRIPTION:Frost date '+f(p.frost)+' (UNH Extension timings)','URL:https://lumen-ledger.github.io/seed-starting-calendar/','END:VEVENT')});
+    L.push('END:VCALENDAR');
+    var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([L.join('\r\n')+'\r\n'],{type:'text/calendar'}));a.download='seed-starting-'+p.frost+'.ics';document.body.appendChild(a);a.click();a.remove();
+  }
+  function seeds(pl,g,sp){pl=Math.round(Number(pl));g=Number(g);sp=Number(sp);if(!(pl>=1)||!(g>0&&g<=100)||!(sp>=0))return null;return Math.ceil(pl*(1+sp/100)/(g/100)-1e-9)}
+  function hm(){
+    var n=seeds(el('hmPlants').value,el('hmGerm').value,el('hmSpare').value);
+    el('hmOut').innerHTML=n===null?'Enter plants (1 or more), a germination rate between 1 and 100% and a spare margin of 0% or more.':'Sow <b>'+n+' seeds</b> for '+Math.round(Number(el('hmPlants').value))+' plants.';
+  }
+  window.__seedTest={icsEvents:icsEvents,seeds:seeds};
+  ['hmPlants','hmGerm','hmSpare'].forEach(function(id){el(id).addEventListener('input',hm)});
+  el('ics').addEventListener('click',ics);
   ['frost','shift','harden','show'].forEach(function(id){el(id).addEventListener('input',run);el(id).addEventListener('change',run)});
-  run();
+  run();hm();
 })();
 </script>
 </body>
