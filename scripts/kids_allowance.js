@@ -26,11 +26,17 @@
     var weeks=Math.ceil(c((target-start)/dep)-1e-9);
     return {weeks:weeks,total:c(start+weeks*dep),fromKid:c(weeks*n(weeklySave)),fromMatch:c(weeks*n(weeklySave)*n(matchPct)/100)};
   }
+  // Lump sum (gift or birthday money): split it with the jar percentages, add the save share to the jar, compare weeks to goal.
+  function gift(amount,spend,save,give,target,start,weeklySave,matchPct){
+    var s=split(n(amount),spend,save,give);if(!s)return null;
+    var before=goal(target,start,weeklySave,matchPct),after=goal(target,n(start)+s.save,weeklySave,matchPct);
+    return {split:s,before:before,after:after,weeksSaved:(before&&after)?before.weeks-after.weeks:null};
+  }
   function family(rule,ages,custom){
     var rows=[],tot=0,missing=0;
     for(var i=0;i<ages.length;i++){var a=Math.round(n(ages[i]));if(!a)continue;var w=weekly(rule,a,custom);
       if(w===null){missing++;rows.push({age:a,weekly:null});continue;}tot+=w;rows.push({age:a,weekly:w});}
     var p=periods(tot);p.rows=rows;p.missing=missing;return p;
   }
-  g.KidsAllowance={GL2025:GL2025,weekly:weekly,periods:periods,split:split,goal:goal,family:family};
+  g.KidsAllowance={GL2025:GL2025,weekly:weekly,periods:periods,split:split,goal:goal,gift:gift,family:family};
 })(typeof window!=='undefined'?window:globalThis);
