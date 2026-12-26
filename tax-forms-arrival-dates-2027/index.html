@@ -298,6 +298,7 @@ td.num,th.num{text-align:right;white-space:nowrap}
   function run(){
     var v=el('fdate').value;if(!v){el('fout').textContent='Enter a date.';return}
     var p=v.split('-'),d=new Date(+p[0],+p[1]-1,+p[2]),e=el('fhow').value==='e';
+    /*PRESEASON*/if(d>=new Date(2026,11,1)&&d<new Date(2027,0,26)){el('fout').innerHTML='The IRS has not opened the 2027 filing season yet and has not announced the opening day (the 2026 season opened on Mon, Jan 26, 2026). A return filed before then waits until opening day. '+(e?'E-file: count about 3 weeks from that day, so mid-February at the earliest':'Paper return: count 6 weeks or more from that day, so March at the earliest')+' if the season opens in late January, as in 2026.'+(el('feic').checked?'<br><b>Earned Income Credit:</b> the refund is held until mid-February by law in any case.':'');return}/*END*/
     var r=new Date(d);r.setDate(r.getDate()+(e?21:42));
     var st=new Date(d);st.setDate(st.getDate()+(e?1:28));
     var h='Typical refund: around <b>'+nice(r)+'</b>'+(e?' (3 weeks after e-filing)':' or later (6+ weeks after the IRS receives it)')+'.<br>Where&rsquo;s My Refund status from about '+nice(st)+'.';
