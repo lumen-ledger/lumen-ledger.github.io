@@ -46,17 +46,24 @@ button{font:inherit;padding:8px 14px;background:var(--navy);color:#fff;border:0;
 .cal .off{background:#eeeae0;color:#8a8f93}
 .cal .blank{border:0;background:none}
 .cal .ck{display:block;margin-top:4px;font-size:.75rem;color:#5b6770}
+#rulesForm{border:1px dashed var(--line);margin:12px 0 0;padding:8px 12px}
+#rulesForm legend{font-weight:600;font-size:.95rem}
+.box label.ck2{display:flex;gap:8px;align-items:flex-start;margin-top:6px}
+.box label.ck2 input{width:auto;max-width:none;margin-top:5px}
+.rcard{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;margin-top:10px;font-size:.84rem;border-top:2px solid var(--navy);padding-top:6px}
+.rcard h4{margin:0 0 2px;font-size:.88rem}.rcard ul{margin:0;padding-left:16px}.rcard p{grid-column:1/-1;margin:4px 0 0}
+@media(max-width:600px){.rcard{grid-template-columns:1fr}}
 footer{padding:20px;font-size:.82rem;color:#5b6770}
 @media print{
   body{background:#fff}
   header,footer,main>*:not(#printable){display:none!important}
   #printable{display:block!important}
-  #printable button{display:none}
+  #printable button,#rulesForm,#printable .scr{display:none!important}
   .cal div{min-height:88px}
 }
 @media(max-width:600px){body{overflow-wrap:break-word}table{display:block;overflow-x:auto;max-width:100%}input,select,textarea{font-size:16px!important}}</style>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a no-spend challenge?", "acceptedAnswer": {"@type": "Answer", "text": "A set period, often a weekend, a week or a month, in which you buy only essentials such as housing, utilities, basic groceries, transportation and health care, and skip discretionary purchases you chose in advance, such as dining out, takeout coffee or clothes. There is no official rule set: you write your own list."}}, {"@type": "Question", "name": "How much can a no-spend month save?", "acceptedAnswer": {"@type": "Answer", "text": "It depends only on what you normally spend on the categories you pause. If you usually spend $250 a month on dining out, $80 on coffee and takeout, $200 on shopping and $60 on entertainment, and you expect to skip all of it except 20% of the shopping, a 31-day January keeps about $560.54 in your account. The calculator does this arithmetic with your own numbers."}}, {"@type": "Question", "name": "How many days are in a no-spend January 2027?", "acceptedAnswer": {"@type": "Answer", "text": "January 2027 has 31 days and starts on a Friday: 21 weekdays (Monday to Friday) and 10 weekend days (5 Saturdays and 5 Sundays). A weekdays-only challenge therefore has 21 no-spend days."}}, {"@type": "Question", "name": "Is a one-week no-spend challenge worth it?", "acceptedAnswer": {"@type": "Answer", "text": "With the example amounts above, 7 days keep about $126.57 and 14 days about $253.15. A week is also a cheap test of which rules you can actually keep before trying a month."}}, {"@type": "Question", "name": "What should I do with the money a no-spend challenge saves?", "acceptedAnswer": {"@type": "Answer", "text": "Move it. Money you did not spend is only saved if it leaves your checking account: transfer the amount you actually kept to a goal you picked in advance, such as an emergency fund or an extra debt payment, ideally on a fixed day each week."}}]}
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a no-spend challenge?", "acceptedAnswer": {"@type": "Answer", "text": "A set period, often a weekend, a week or a month, in which you buy only essentials such as housing, utilities, basic groceries, transportation and health care, and skip discretionary purchases you chose in advance, such as dining out, takeout coffee or clothes. There is no official rule set: you write your own list."}}, {"@type": "Question", "name": "How much can a no-spend month save?", "acceptedAnswer": {"@type": "Answer", "text": "It depends only on what you normally spend on the categories you pause. If you usually spend $250 a month on dining out, $80 on coffee and takeout, $200 on shopping and $60 on entertainment, and you expect to skip all of it except 20% of the shopping, a 31-day January keeps about $560.54 in your account. The calculator does this arithmetic with your own numbers."}}, {"@type": "Question", "name": "How many days are in a no-spend January 2027?", "acceptedAnswer": {"@type": "Answer", "text": "January 2027 has 31 days and starts on a Friday: 21 weekdays (Monday to Friday) and 10 weekend days (5 Saturdays and 5 Sundays). A weekdays-only challenge therefore has 21 no-spend days."}}, {"@type": "Question", "name": "Is a one-week no-spend challenge worth it?", "acceptedAnswer": {"@type": "Answer", "text": "With the example amounts above, 7 days keep about $126.57 and 14 days about $253.15. A week is also a cheap test of which rules you can actually keep before trying a month."}}, {"@type": "Question", "name": "What should I do with the money a no-spend challenge saves?", "acceptedAnswer": {"@type": "Answer", "text": "Move it. Money you did not spend is only saved if it leaves your checking account: transfer the amount you actually kept to a goal you picked in advance, such as an emergency fund or an extra debt payment, ideally on a fixed day each week."}}, {"@type": "Question", "name": "Can you buy groceries on a no-spend challenge?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, in the usual versions: Fidelity and InCharge Debt Solutions both list basic groceries among the essentials that stay allowed. What gets paused is the extra around them, such as delivery, takeout and snacks bought on the way. A fixed grocery list for the week keeps the line clear."}}, {"@type": "Question", "name": "What if you slip up during a no-spend challenge?", "acceptedAnswer": {"@type": "Answer", "text": "Write the real amount on that day of the tracker and keep going instead of starting over. The total you move at the end counts what you actually kept, so one coffee costs a few dollars, not the whole month. If the same gray area keeps coming up, decide it on the rules card for the next challenge."}}]}
 </script>
 </head>
 <body>
@@ -105,9 +112,22 @@ footer{padding:20px;font-size:.82rem;color:#5b6770}
 <p style="margin:0" id="calTitle"></p>
 <div class="cal" id="cal"></div>
 <p style="font-size:.85rem;margin:8px 0 0">Grey days are not no-spend days under the rule you picked. Each white day: tick the box if you bought nothing off your list, write what you kept. Total at the end: <span id="calGoal"></span></p>
-<button type="button" id="print">Print this tracker (1 page)</button>
+<fieldset id="rulesForm"><legend>Your rules (printed under the calendar)</legend>
+<p style="margin:0;font-size:.88rem">Essentials stay allowed. The categories you filled in above are paused. Decide the gray areas now: tick the ones you will allow.</p>
+<label class="ck2"><input type="checkbox" id="g0"> A gift I already promised (birthday, wedding)</label>
+<label class="ck2"><input type="checkbox" id="g1"> A work or school lunch with other people</label>
+<label class="ck2"><input type="checkbox" id="g2" checked> Subscriptions that renew this month (cancel before the date if not)</label>
+<label class="ck2"><input type="checkbox" id="g3" checked> Replacing something essential that breaks</label>
+<label class="ck2"><input type="checkbox" id="g4"> Gas or fares for trips just for fun</label>
+<label for="dest">The money I keep goes to</label>
+<input id="dest" maxlength="60" placeholder="emergency fund, card payment...">
+<label for="day">Transfer day</label>
+<select id="day"><option>Sunday</option><option>Monday</option><option>Friday</option><option value="end">the last day</option></select>
+</fieldset>
+<div id="rcard" class="rcard"></div>
+<button type="button" id="print">Print tracker + rules (1 page)</button>
 </div>
-<p>The tracker follows the period and rule you set in the calculator. Printing hides everything else on the page; choose "Save as PDF" in the print dialog for a file.</p>
+<p>The tracker follows the period and rule you set in the calculator; the rules card under it lists what stays allowed, what is paused and where the money goes. Printing hides everything else on the page; choose "Save as PDF" in the print dialog for a file.</p>
 
 <h2 id="rules">Write your rules before day 1</h2>
 <p>There is no official version of the challenge, so the rules are yours. Fidelity describes it as "committing to buying just the essentials"; InCharge Debt Solutions, a nonprofit credit counseling agency, as pausing "selected discretionary purchases for a set time". Both list roughly the same essentials that stay allowed:</p>
@@ -135,6 +155,11 @@ footer{padding:20px;font-size:.82rem;color:#5b6770}
 <p>With the example amounts, 7 days keep about $126.57 and 14 days about $253.15. A week is also a cheap test of which rules you can actually keep before trying a month.</p>
 <h3>What should I do with the money a no-spend challenge saves?</h3>
 <p>Move it. Money you did not spend is only saved if it leaves your checking account: transfer the amount you actually kept to a goal you picked in advance, such as an emergency fund or an extra debt payment, ideally on a fixed day each week.</p>
+
+<h3>Can you buy groceries on a no-spend challenge?</h3>
+<p>Yes, in the usual versions: Fidelity and InCharge Debt Solutions both list basic groceries among the essentials that stay allowed. What gets paused is the extra around them, such as delivery, takeout and snacks bought on the way. A fixed grocery list for the week keeps the line clear.</p>
+<h3>What if you slip up during a no-spend challenge?</h3>
+<p>Write the real amount on that day of the tracker and keep going instead of starting over. The total you move at the end counts what you actually kept, so one coffee costs a few dollars, not the whole month. If the same gray area keeps coming up, decide it on the rules card for the next challenge.</p>
 
 <h2 id="related">Related</h2>
 <ul>
@@ -189,9 +214,15 @@ footer{padding:20px;font-size:.82rem;color:#5b6770}
     days.forEach(function(d){var on=isOn(d,rule);c+='<div'+(on?'':' class="off"')+'><b>'+(d.day===1||d===days[0]?MON[d.month-1].slice(0,3)+' ':'')+d.day+'</b>'+(on?'<span class="ck">&#9744; no spend<br>kept $____</span>':'')+'</div>'});
     el('cal').innerHTML=c;
     el('calTitle').innerHTML='<b>No-spend tracker: '+label+'</b> · goal: '+(s.rows.length?m(s.total)+' kept':'____');
-    el('calGoal').textContent='$________ moved to ________';
+    el('calGoal').textContent='$________ moved to '+(el('dest').value.trim()?el('dest').value.trim():'________');
+    var GA=['A gift already promised','Work or school lunch with others','Subscriptions renewing this month','Replacing an essential that breaks','Gas or fares for fun trips'],al=['Housing, utilities, insurance','Basic groceries, household supplies','Transportation, health care','Minimum debt payments, childcare, pet care'],pa=[];
+    cats.forEach(function(c){var v=Number(c.monthly);if(v>0&&Number(c.cut)!==0)pa.push(c.name+(Number(c.cut)<100&&Number(c.cut)>0?' ('+Number(c.cut)+'% skipped)':''))});
+    if(!pa.length)pa.push('________________');
+    for(var k=0;k<5;k++)(el('g'+k).checked?al:pa).push(GA[k]+(el('g'+k).checked?' (decided in advance)':''));
+    var dv=el('day').value,dest=el('dest').value.trim();
+    el('rcard').innerHTML='<div><h4>Still allowed</h4><ul><li>'+al.map(esc).join('</li><li>')+'</li></ul></div><div><h4>Paused</h4><ul><li>'+pa.map(esc).join('</li><li>')+'</li></ul></div><p><b>Money kept goes to:</b> '+(dest?esc(dest):'________________')+', moved '+(dv==='end'?'on the last day':'every '+esc(dv))+'. <b>If I slip:</b> write the real amount on that day and keep going; the total counts what I actually kept.</p>';
   }
-  ['mode','month','start','len','rule','goal','m0','m1','m2','m3','m4','m5','c0','c1','c2','c3','c4','c5'].forEach(function(id){el(id).addEventListener('input',run);el(id).addEventListener('change',run)});
+  ['mode','month','start','len','rule','goal','m0','m1','m2','m3','m4','m5','c0','c1','c2','c3','c4','c5','g0','g1','g2','g3','g4','dest','day'].forEach(function(id){el(id).addEventListener('input',run);el(id).addEventListener('change',run)});
   el('print').addEventListener('click',function(){window.print()});
   run();
 })();
