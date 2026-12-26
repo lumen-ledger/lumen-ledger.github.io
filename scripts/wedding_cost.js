@@ -27,8 +27,16 @@
     if(m<1)m=1;
     return {need:c(need),months:m,perMonth:Math.ceil(need/m-1e-9)};
   }
+  // invitations to send so that the expected "yes" count reaches the target; decline rates (%) are the user's own estimates
+  function invites(target,shareTravel,declLocal,declTravel){
+    var T=Math.round(n(target)),s=Math.min(100,n(shareTravel))/100,dl=Math.min(100,n(declLocal))/100,dt=Math.min(100,n(declTravel))/100;
+    var d=s*dt+(1-s)*dl;
+    if(!T||d>=1)return null;
+    var I=Math.ceil(T/(1-d)-1e-9);
+    return {target:T,decline:c(d*100),invites:I,expectedYes:Math.round(I*(1-d)),travelInvites:Math.round(I*s),extraIfAllYes:I-T};
+  }
   function table(fixed,perHead,pct,list){
     var r=[];for(var i=0;i<list.length;i++){var p=plan(fixed,perHead,list[i],pct);r.push({guests:list[i],total:p.total,perGuest:p.perGuest})}return r;
   }
-  g.WeddingCost={plan:plan,maxGuests:maxGuests,monthly:monthly,table:table,KNOT:{year:2025,cost:34000,guests:117,perGuest:292}};
+  g.WeddingCost={plan:plan,maxGuests:maxGuests,monthly:monthly,table:table,invites:invites,KNOT:{year:2025,cost:34000,guests:117,perGuest:292}};
 })(typeof window!=='undefined'?window:globalThis);
