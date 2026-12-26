@@ -83,8 +83,9 @@ td.num,th.num{text-align:right;white-space:nowrap}
 <label>Days to allow for the mail<input id="mail" type="number" min="0" max="30" step="1" inputmode="numeric" value="7"></label>
 </div>
 <div class="out" id="out" aria-live="polite"></div>
+<p style="margin-top:12px"><button id="ics" type="button">Download reminders for my forms (.ics)</button> One reminder on each due date, one when the mail allowance has passed, and for a W-2 or 1099-R one on March 1, 2027 (when the IRS says you may call). Opens in Google Calendar, Apple Calendar or Outlook.</p>
 </div>
-<p>Nothing you tick leaves your browser.</p>
+<p>Nothing you tick leaves your browser: the calendar file is built on your device.</p>
 
 <h2 id="dates">All dates: tax year 2026 forms</h2>
 <table><thead><tr><th>Form</th><th>Reports</th><th>Sent by</th><th>Must be sent by</th></tr></thead><tbody><tr><td><b>W-2</b></td><td>Wages, tips and tax withheld</td><td>Each employer</td><td>Mon, Feb 1, 2027</td></tr><tr><td><b>1099-NEC</b></td><td>Freelance / contractor pay</td><td>Each client that paid you as a contractor</td><td>Mon, Feb 1, 2027</td></tr><tr><td><b>1099-K</b></td><td>Payments through card processors, payment apps, marketplaces</td><td>Payment platform</td><td>Mon, Feb 1, 2027</td></tr><tr><td><b>1099-MISC</b></td><td>Rents, royalties, prizes, other income</td><td>Payer</td><td>Mon, Feb 1, 2027</td></tr><tr><td><b>1099-G</b></td><td>Unemployment pay; state or local tax refund</td><td>State agency</td><td>Mon, Feb 1, 2027</td></tr><tr><td><b>1099-INT</b></td><td>Bank and bond interest</td><td>Each bank or broker</td><td>Mon, Feb 1, 2027</td></tr><tr><td><b>1099-DIV</b></td><td>Dividends and capital gain distributions</td><td>Broker or fund company</td><td>Mon, Feb 1, 2027</td></tr><tr><td><b>1099-B</b></td><td>Proceeds from selling stocks, bonds, funds</td><td>Broker</td><td>Tue, Feb 16, 2027</td></tr><tr><td><b>1099-DA</b></td><td>Proceeds from selling digital assets through a broker</td><td>Crypto broker or exchange</td><td>Tue, Feb 16, 2027</td></tr><tr><td><b>1099-S</b></td><td>Proceeds from a real estate sale</td><td>Closing agent or title company</td><td>Tue, Feb 16, 2027</td></tr><tr><td><b>1099-R</b></td><td>Pension, annuity, IRA or 401(k) distributions</td><td>Plan administrator or IRA custodian</td><td>Mon, Feb 1, 2027</td></tr><tr><td><b>1099-SA</b></td><td>HSA distributions</td><td>HSA custodian</td><td>Mon, Feb 1, 2027</td></tr><tr><td><b>1099-Q</b></td><td>529 plan or Coverdell distributions</td><td>Plan manager</td><td>Mon, Feb 1, 2027</td></tr><tr><td><b>1098</b></td><td>Mortgage interest paid</td><td>Mortgage servicer</td><td>Mon, Feb 1, 2027</td></tr><tr><td><b>1098-E</b></td><td>Student loan interest paid</td><td>Loan servicer</td><td>Mon, Feb 1, 2027</td></tr><tr><td><b>1098-VLI</b></td><td>Car loan interest paid (new for 2026; only if $600 or more)</td><td>Auto lender</td><td>Mon, Feb 1, 2027</td></tr><tr><td><b>1098-T</b></td><td>Tuition paid</td><td>College or university</td><td>Mon, Feb 1, 2027</td></tr><tr><td><b>1095-A</b></td><td>Health Insurance Marketplace coverage</td><td>HealthCare.gov or state Marketplace</td><td>Mon, Feb 1, 2027</td></tr><tr><td><b>SSA-1099</b></td><td>Social Security benefits paid</td><td>Social Security Administration</td><td>Mailed in January; online copy from Mon, Feb 1, 2027</td></tr><tr><td><b>1095-B</b></td><td>Health coverage from an insurer or government program</td><td>Insurer, Medicaid/Medicare or small employer</td><td>Tue, Mar 2, 2027 (or on request)</td></tr><tr><td><b>1095-C</b></td><td>Health coverage offered by a large employer</td><td>Employer with 50+ full-time staff</td><td>Tue, Mar 2, 2027 (or on request)</td></tr><tr><td><b>5498</b></td><td>IRA contributions and year-end value</td><td>IRA custodian</td><td>Tue, Jun 1, 2027</td></tr></tbody></table>
@@ -287,6 +288,13 @@ td.num,th.num{text-align:right;white-space:nowrap}
   }
   boxes.concat([el('today'),el('mail')]).forEach(function(i){i.addEventListener('input',run);i.addEventListener('change',run)});
   run();
+  el('ics').addEventListener('click',function(){
+    var sel=boxes.filter(function(b){return b.checked}).map(function(b){return b.value});
+    if(!sel.length){el('out').textContent='Tick the forms you expect, then download the reminders.';return}
+    var stamp=iso(new Date()).replace(/-/g,'');
+    var blob=new Blob([T.ics(sel,el('mail').value,stamp)],{type:'text/calendar'});
+    var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='tax-forms-2027-reminders.ics';document.body.appendChild(a);a.click();a.remove();
+  });
 })();
 </script>
 <script>

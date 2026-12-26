@@ -44,5 +44,37 @@
     out.sort(function (a, b) { return a.due < b.due ? -1 : a.due > b.due ? 1 : 0; });
     return out;
   }
-  g.TaxForms = { FORMS: FORMS, status: status, check: check };
+  // iCalendar reminders for the selected forms: due day, first day past the mail allowance,
+  // and (W-2 / 1099-R only) March 1, 2027, when the IRS says you may call about a missing form.
+  var PAGE = 'https://lumen-ledger.github.io/tax-forms-arrival-dates-2027/';
+  function isoAdd(iso, n) { var t = new Date(day(iso) + n * 864e5); return t.getUTCFullYear() + '-' + ('0' + (t.getUTCMonth() + 1)).slice(-2) + '-' + ('0' + t.getUTCDate()).slice(-2); }
+  function esc(s) { return String(s).replace(/[\\;,]/g, function (c) { return '\\' + c; }).replace(/\r?\n/g, '\\n'); }
+  function fold(line) { var o = []; while (line.length > 74) { o.push(line.slice(0, 74)); line = ' ' + line.slice(74); } o.push(line); return o.join('\r\n'); }
+  function ics(selected, mailDays, stamp) {
+    var m = Math.max(0, Math.floor(+mailDays || 0)), byDue = {}, byLate = {}, L = [], n = 0;
+    FORMS.forEach(function (f) {
+      if (selected.indexOf(f[0]) < 0) return;
+      (byDue[f[3]] = byDue[f[3]] || []).push(f[0]);
+      var l = isoAdd(f[3], m + 1); (byLate[l] = byLate[l] || []).push(f[0]);
+    });
+    function ev(iso, summary, desc) {
+      L.push('BEGIN:VEVENT', 'UID:taxforms-' + (++n) + '-' + stamp + '@lumen-ledger.github.io', 'DTSTAMP:' + stamp + 'T000000Z',
+        'DTSTART;VALUE=DATE:' + iso.replace(/-/g, ''), 'DTEND;VALUE=DATE:' + isoAdd(iso, 1).replace(/-/g, ''),
+        'SUMMARY:' + esc(summary), 'DESCRIPTION:' + esc(desc), 'URL:' + PAGE, 'TRANSP:TRANSPARENT', 'END:VEVENT');
+    }
+    Object.keys(byDue).sort().forEach(function (d) {
+      ev(d, 'Tax forms due to you today: ' + byDue[d].join(', '),
+        'Last day for payers to send these tax year 2026 forms. Many post them online first: check the payer\'s website or app. Dates and next steps: ' + PAGE);
+    });
+    Object.keys(byLate).sort().forEach(function (d) {
+      ev(d, 'Not arrived yet? ' + byLate[d].join(', '),
+        'Deadline plus ' + m + ' day' + (m === 1 ? '' : 's') + ' for the mail has passed. Check the payer\'s website or app, then contact the payer (for a W-2 or 1099-R also your IRS online account). What to do: ' + PAGE + '#missing');
+    });
+    var irs = selected.filter(function (x) { return x === 'W-2' || x === '1099-R'; });
+    if (irs.length) ev('2027-03-01', 'Still missing your ' + irs.join(' or ') + '? You may call the IRS',
+      'If you contacted the employer or payer and the form is still missing at the end of February, the IRS says you may call 800-829-1040; it contacts the payer and sends you Form 4852. Details: ' + PAGE + '#missing');
+    var out = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Lumen & Ledger//Tax forms dates//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH'].concat(L, ['END:VCALENDAR']);
+    return out.map(fold).join('\r\n') + '\r\n';
+  }
+  g.TaxForms = { FORMS: FORMS, status: status, check: check, ics: ics };
 })(typeof window !== 'undefined' ? window : globalThis);
